@@ -1,0 +1,14 @@
+[
+  {
+    "width": 1440,
+    "frameRemoved": true,
+    "noPortraitRequest": true,
+    "aboutView": "readingNook"
+  },
+  {
+    "width": 390,
+    "frameRemoved": true,
+    "noPortraitRequest": true,
+    "aboutView": "readingNook"
+  }
+]

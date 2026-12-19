@@ -1,0 +1,68 @@
+{
+  "audits": [
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "metrics": {
+        "calls": 350,
+        "triangles": 835383,
+        "peakCalls": 350,
+        "peakTriangles": 835383,
+        "textures": 31,
+        "geometries": 239,
+        "activeFrameMs": 12.700000002980232,
+        "frames": 2,
+        "paperProgress": 0
+      },
+      "smallTargets": [],
+      "gradients": [],
+      "radii": [
+        "8px",
+        "0px"
+      ]
+    },
+    {
+      "width": 1280,
+      "scrollWidth": 1280,
+      "metrics": {
+        "calls": 350,
+        "triangles": 835383,
+        "peakCalls": 350,
+        "peakTriangles": 835383,
+        "textures": 31,
+        "geometries": 239,
+        "activeFrameMs": 39.80000000074506,
+        "frames": 2,
+        "paperProgress": 0
+      },
+      "smallTargets": [],
+      "gradients": [],
+      "radii": [
+        "8px",
+        "0px"
+      ]
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "metrics": {
+        "calls": 350,
+        "triangles": 461235,
+        "peakCalls": 350,
+        "peakTriangles": 461235,
+        "textures": 31,
+        "geometries": 239,
+        "activeFrameMs": 16.266666665673256,
+        "frames": 3,
+        "paperProgress": 0
+      },
+      "smallTargets": [],
+      "gradients": [],
+      "radii": [
+        "8px",
+        "0px"
+      ]
+    }
+  ],
+  "errors": []
+}

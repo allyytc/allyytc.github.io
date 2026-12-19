@@ -1,0 +1,32 @@
+{
+  "camera": {
+    "view": "communityPinboard",
+    "position": [
+      -0.40582094466428664,
+      4.909824166060503,
+      9.111088510050143
+    ],
+    "target": [
+      -1.8000000536441805,
+      2.050000083446503,
+      -2.4512499570846558
+    ],
+    "zoom": 348.4848484848485,
+    "azimuth": 0.12,
+    "polar": 1.33,
+    "minZoom": 156.81818181818184,
+    "maxZoom": 1463.6363636363637,
+    "transitioning": false
+  },
+  "metrics": {
+    "calls": 897,
+    "triangles": 1629691,
+    "peakCalls": 897,
+    "peakTriangles": 1629691,
+    "textures": 51,
+    "geometries": 237,
+    "activeFrameMs": 7.199999988079071,
+    "frames": 2,
+    "paperProgress": 0
+  }
+}

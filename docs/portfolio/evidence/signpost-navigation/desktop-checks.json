@@ -1,0 +1,36 @@
+{
+  "data": {
+    "boards": [
+      {
+        "id": "AboutSign",
+        "y": 1.826
+      },
+      {
+        "id": "ContactSign",
+        "y": 1.3268
+      },
+      {
+        "id": "ResumeSign",
+        "y": 0.9428
+      },
+      {
+        "id": "ProjectsSign",
+        "y": 0.5588
+      },
+      {
+        "id": "CommunitySign",
+        "y": 0.17479999999999996
+      }
+    ],
+    "shelfHits": []
+  },
+  "clicks": [
+    "AboutSign",
+    "ContactSign",
+    "ResumeSign",
+    "ProjectsSign",
+    "CommunitySign"
+  ],
+  "axe": [],
+  "errors": []
+}

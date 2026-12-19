@@ -1,0 +1,14 @@
+{
+  "errors": [],
+  "metrics": {
+    "calls": 1,
+    "triangles": 2,
+    "peakCalls": 337,
+    "peakTriangles": 832730,
+    "textures": 29,
+    "geometries": 219,
+    "activeFrameMs": 12.066666667660078,
+    "frames": 3,
+    "paperProgress": 0
+  }
+}

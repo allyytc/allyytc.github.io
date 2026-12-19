@@ -1,0 +1,38 @@
+{
+  "errors": [],
+  "placement": {
+    "local": [
+      -0.08000016212463379,
+      0.5799999684095383,
+      -5.960464477539063e-8
+    ],
+    "before": [
+      -3.390000104904175,
+      0.5799999684095383,
+      1.0999999642372131
+    ],
+    "after": [
+      -2.990000104904175,
+      0.5799999684095383,
+      1.0999999642372131
+    ],
+    "depthTest": true,
+    "removedWash": true,
+    "reducedMotionIntensity": 2.2
+  },
+  "flicker": {
+    "opacity": 0.6822479244729436,
+    "light": 2.0197582920522636
+  },
+  "mobileMetrics": {
+    "calls": 350,
+    "triangles": 460533,
+    "peakCalls": 350,
+    "peakTriangles": 460533,
+    "textures": 32,
+    "geometries": 236,
+    "activeFrameMs": 12.75,
+    "frames": 2,
+    "paperProgress": 0
+  }
+}

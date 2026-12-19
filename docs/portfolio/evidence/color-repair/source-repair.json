@@ -1,0 +1,74 @@
+[
+  {
+    "stableId": "FloorBoards",
+    "sourceParts": 79,
+    "weldedVertices": 0,
+    "triangles": 14852,
+    "tile": [
+      0,
+      0,
+      1024,
+      1536
+    ]
+  },
+  {
+    "stableId": "Desk",
+    "sourceParts": 19,
+    "weldedVertices": 4237,
+    "triangles": 14130,
+    "tile": [
+      1024,
+      0,
+      1024,
+      1024
+    ]
+  },
+  {
+    "stableId": "WindowBench",
+    "sourceParts": 2,
+    "weldedVertices": 0,
+    "triangles": 9512,
+    "tile": [
+      1024,
+      1024,
+      1024,
+      512
+    ]
+  },
+  {
+    "stableId": "SkillsCabinet",
+    "sourceParts": 2,
+    "weldedVertices": 600,
+    "triangles": 349,
+    "tile": [
+      0,
+      1536,
+      512,
+      512
+    ]
+  },
+  {
+    "stableId": "ExperienceShelf",
+    "sourceParts": 1,
+    "weldedVertices": 280,
+    "triangles": 184,
+    "tile": [
+      512,
+      1536,
+      512,
+      512
+    ]
+  },
+  {
+    "stableId": "WallClock",
+    "sourceParts": 16,
+    "weldedVertices": 224,
+    "triangles": 2688,
+    "tile": [
+      1024,
+      1536,
+      1024,
+      512
+    ]
+  }
+]

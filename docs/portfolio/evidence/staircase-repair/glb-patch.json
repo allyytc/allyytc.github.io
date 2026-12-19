@@ -1,0 +1,26 @@
+[
+  {
+    "source": "public/models/loft-studio-v7g.glb",
+    "output": "public/models/loft-studio-stairs-repaired.glb",
+    "bytes": 3660948,
+    "sha256": "70cd298607d3da42344c898142d70a80c2fce9fd4364f1b154a474266000d073",
+    "changedMesh": 52,
+    "allNodesUnchanged": true,
+    "allOtherMeshesUnchanged": true,
+    "originalBinaryPrefixIdentical": true,
+    "originalMaterialsAndTexturesRetained": true,
+    "replacementTriangles": 550
+  },
+  {
+    "source": "public/models/loft-studio-v7g-compact.glb",
+    "output": "public/models/loft-studio-stairs-repaired-compact.glb",
+    "bytes": 2570716,
+    "sha256": "a9a1ad51179cc391951d3d97618d96d7f677eea603f8f9e59eb506926fb1f75a",
+    "changedMesh": 52,
+    "allNodesUnchanged": true,
+    "allOtherMeshesUnchanged": true,
+    "originalBinaryPrefixIdentical": true,
+    "originalMaterialsAndTexturesRetained": true,
+    "replacementTriangles": 550
+  }
+]

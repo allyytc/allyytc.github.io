@@ -1,0 +1,531 @@
+.sticker-book-dialog {
+  --g-ink:#3b2a20;
+  --g-muted:#5e4a3c;
+  --g-page:#f6efe3;
+  --g-card:#fffaf2;
+  --g-box:#eadcc6;
+  --g-accent:#6f5240;
+  --g-accent-on-dark:#d9bfa3;
+  width:min(1200px,100vw - 32px);
+  max-width:none;
+  max-height:calc(100svh - 20px);
+  color:var(--g-ink);
+  font:600 var(--body-text-size)/1.75 var(--font-family);
+  scrollbar-width:thin;
+  scrollbar-color:var(--g-accent) transparent;
+  background:0 0;
+  border:0;
+  margin:auto;
+  padding:26px 8px 30px;
+  overflow:hidden auto}
+.sticker-book-dialog::backdrop {
+  -webkit-backdrop-filter:blur(3px);
+  backdrop-filter:blur(3px);
+  background:#1c120c99}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book {
+  --book-cover:#61412f;
+  --book-paper:#f4e8cf;
+  max-width:1240px;
+  color:var(--g-ink);
+  margin:0 auto}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-heading {
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:8px 24px;
+  margin-bottom:28px;
+  display:flex}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-heading h3 {
+  font-size:var(--page-title-size);
+  letter-spacing:-.02em;
+  margin:0;
+  font-weight:800;
+  line-height:1.1}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-heading p {
+  color:var(--g-muted);
+  font-size:var(--small-text-size);
+  margin:0}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book--standalone>:is(.sticker-book-heading,.sticker-book-credit) {
+  clip-path:inset(50%);
+  white-space:nowrap;
+  width:1px;
+  height:1px;
+  margin:-1px;
+  padding:0;
+  position:absolute;
+  overflow:hidden}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-cover {
+  background:var(--book-cover);
+  border:2px solid var(--g-ink);
+  isolation:isolate;
+  border-radius:16px 24px 24px 16px;
+  padding:16px 150px 16px 54px;
+  position:relative;
+  box-shadow:inset 0 2px 1px #e6c69b66,inset -3px 0 3px #28180e55,1px 5px #493020,2px 10px #3c281c,3px 14px #2e2018,4px 18px 5px #1c120c66,8px 28px 32px #1c120c66}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-cover:before {
+  content:"";
+  pointer-events:none;
+  border:1px dashed #d3ae7a55;
+  border-radius:10px 18px 18px 10px;
+  position:absolute;
+  inset:10px 8px 10px 10px}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-spine {
+  pointer-events:none;
+  background:linear-gradient(90deg,#342217,#79543c 23%,#8c6449 40%,#513524 87%,#291c15);
+  border-radius:14px 5px 5px 14px;
+  width:46px;
+  position:absolute;
+  inset:1px auto 1px 0;
+  box-shadow:inset 2px 0 2px #e2bb8555,5px 0 8px #25180e66}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-close {
+  z-index:40;
+  border:2px solid var(--g-ink);
+  background:var(--g-card);
+  width:44px;
+  height:44px;
+  color:var(--g-ink);
+  border-radius:50%;
+  place-items:center;
+  padding:9px;
+  display:grid;
+  position:absolute;
+  top:-20px;
+  right:-4px;
+  box-shadow:0 3px #3b2a2059}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-close svg {
+  width:24px;
+  height:24px}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-stage {
+  perspective:1800px;
+  isolation:isolate;
+  position:relative}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-stage:before {
+  content:"";
+  z-index:-1;
+  pointer-events:none;
+  background:repeating-linear-gradient(0deg,#bca98a 0 1px,#eee0c6 1px 3px,#d9c8a8 3px 4px);
+  border:1px solid #ac9675;
+  border-radius:3px 10px 16px 4px;
+  position:absolute;
+  inset:5px 0 -13px 4px;
+  box-shadow:2px 4px #e9d9b9,3px 7px #a28a68,5px 11px 10px #25180e66}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-leaf {
+  --sheet-ink:var(--g-ink);
+  color:var(--sheet-ink);
+  background-color:var(--book-paper);
+  transform-origin:0;
+  border-radius:4px 10px 16px 4px;
+  padding:30px 32px 24px 42px;
+  position:relative;
+  box-shadow:inset 1px 1px #fffaf255,-8px 0 14px #291b1240,1px 2px 2px #3b2a2033}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-leaf:before {
+  content:"";
+  pointer-events:none;
+  background:linear-gradient(90deg,#291b124d,#fffaf218 40%,#0000);
+  border-radius:4px 0 0 4px;
+  width:36px;
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:0}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-leaf:after {
+  content:"";
+  pointer-events:none;
+  background:linear-gradient(135deg,#0000 49%,#fffaf299 50%,#3b2a2033 100%);
+  border-radius:0 0 16px;
+  width:25px;
+  height:25px;
+  position:absolute;
+  bottom:0;
+  right:0}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-leaf--cocoa {
+  --sheet-ink:#fffaf2;
+  background-color:#8b6043}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-leaf--sand {
+  background-color:#e5d0af}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-leaf--paper {
+  background-color:#f4e8cf}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-turn-plane {
+  z-index:2;
+  transform-origin:0;
+  transform-style:preserve-3d;
+  pointer-events:none;
+  will-change:transform;
+  position:absolute;
+  inset:0}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-turn-plane>.sticker-book-leaf {
+  backface-visibility:hidden;
+  height:100%}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-turn-back {
+  backface-visibility:hidden;
+  border-radius:4px 10px 16px 4px;
+  position:absolute;
+  inset:0;
+  transform:rotateY(180deg);
+  box-shadow:inset -14px 0 20px #3b2a2020}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-stage[data-turn=forward] .sticker-book-turn-plane {
+  animation:.4s cubic-bezier(.3,.1,.25,1) both sticker-turn-forward}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-stage[data-turn=backward] .sticker-book-turn-plane {
+  animation:.4s cubic-bezier(.3,.1,.25,1) both sticker-turn-backward}
+@keyframes sticker-turn-forward {
+  0% {
+  transform:rotateY(0)}
+to {
+  transform:rotateY(-95deg)}
+}
+@keyframes sticker-turn-backward {
+  0% {
+  transform:rotateY(-95deg)}
+to {
+  transform:rotateY(0)}
+}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-page-heading {
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:14px;
+  min-height:90px;
+  display:flex}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-page-heading h4 {
+  color:inherit;
+  font-size:var(--section-title-size);
+  letter-spacing:-.015em;
+  margin:0;
+  font-weight:800;
+  line-height:1.15}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-page-heading .sticker-book-event-title {
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px 18px;
+  display:flex}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-year {
+  letter-spacing:.02em;
+  white-space:nowrap;
+  border:1px solid;
+  border-radius:.28em;
+  align-items:center;
+  padding:.18em .48em .22em;
+  font-size:.58em;
+  line-height:1;
+  display:inline-flex}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-page-heading p {
+  font-size:var(--body-text-size);
+  margin:7px 0 0}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-collage {
+  height:clamp(300px,44svh,470px);
+  margin:24px 0 16px;
+  position:relative}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-cutout {
+  left:var(--sticker-x);
+  top:var(--sticker-y);
+  width:var(--sticker-width);
+  height:var(--sticker-height);
+  transform:rotate(var(--sticker-angle));
+  margin:0;
+  position:absolute}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-cutout:nth-child(3) {
+  z-index:2}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-cutout img {
+  object-fit:contain;
+  filter:none;
+  pointer-events:none;
+  width:100%;
+  height:100%;
+  display:block}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-collage[data-sticker-count="6"] {
+  --sticker-rest-scale:1.32}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-cutout img {
+  transform:scale(var(--sticker-rest-scale,1));
+  transform-origin:50% 60%;
+  transition:transform .18s ease-out}
+@media (hover:hover) and (pointer:fine) {
+  :is(.portfolio-dialog,.sticker-book-dialog) .sticker-cutout:hover {
+  z-index:5}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-cutout:hover img {
+  transform:scale(calc(var(--sticker-rest-scale,1) * 1.08));
+  animation:.44s ease-in-out both sticker-hover-wobble}
+}
+@keyframes sticker-hover-wobble {
+  0% {
+  transform:scale(var(--sticker-rest-scale,1)) rotate(0deg)}
+30% {
+  transform:scale(calc(var(--sticker-rest-scale,1) * 1.08)) rotate(-3deg)}
+65% {
+  transform:scale(calc(var(--sticker-rest-scale,1) * 1.08)) rotate(2deg)}
+to {
+  transform:scale(calc(var(--sticker-rest-scale,1) * 1.08)) rotate(0deg)}
+}
+@media (prefers-reduced-motion:reduce) {
+  :is(.portfolio-dialog,.sticker-book-dialog) .sticker-cutout img {
+  transition:none}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-cutout:hover img {
+  transform:scale(var(--sticker-rest-scale,1));
+  filter:none;
+  animation:none}
+}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-tabs {
+  z-index:25;
+  gap:12px;
+  width:138px;
+  display:grid;
+  position:absolute;
+  top:54px;
+  right:12px}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-tabs button {
+  border:2px solid var(--g-ink);
+  min-height:62px;
+  color:var(--g-ink);
+  text-align:left;
+  font:800 var(--small-text-size)/1.3 var(--font-family);
+  background:#d9bfa3;
+  border-left:0;
+  border-radius:0 15px 15px 0;
+  padding:10px 12px;
+  box-shadow:0 3px #3b2a2040}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-tabs .sticker-book-tab--cocoa {
+  color:#fffaf2;
+  background:#8b6043}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-tabs .sticker-book-tab--sand {
+  background:#e5d0af}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-tabs .sticker-book-tab--paper {
+  background:#f4e8cf}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-credit {
+  color:var(--g-muted);
+  font-size:var(--small-text-size);
+  margin:24px 0 0}
+.sticker-book-dialog :is(button,a,[tabindex]):focus-visible {
+  outline:3px solid var(--g-accent-on-dark);
+  outline-offset:3px}
+.sticker-book-dialog .sticker-book-stage:focus-visible {
+  outline-offset:-3px}
+@media (width<=1000px) {
+  :is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-cover {
+  padding:72px 14px 16px 46px}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-tabs {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:6px;
+  width:auto;
+  display:grid;
+  top:12px;
+  left:46px;
+  right:14px}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-tabs button {
+  text-align:center;
+  border-left:2px solid var(--g-ink);
+  border-radius:10px 10px 0 0;
+  min-height:48px;
+  padding:8px}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-leaf {
+  padding:24px 24px 20px 32px}
+}
+@media (width<=600px) {
+  .sticker-book-dialog {
+  width:calc(100vw - 8px);
+  max-height:calc(100svh - 12px);
+  padding:26px 4px 12px}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-cover {
+  border-radius:12px;
+  padding:72px 8px 16px 25px}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-spine {
+  width:23px}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-cover:before {
+  left:12px}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-tabs {
+  gap:4px;
+  left:25px;
+  right:8px}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-tabs button {
+  min-height:48px;
+  padding:6px 4px;
+  font-size:12px}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-leaf {
+  padding:22px 12px 14px 20px}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-page-heading {
+  flex-direction:column;
+  justify-content:flex-start;
+  gap:4px;
+  min-height:96px}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-page-heading h4 {
+  font-size:var(--h3-font-size)}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-page-heading p {
+  font-size:var(--small-text-size)}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-collage {
+  width:94%;
+  height:clamp(340px,100vw,460px);
+  margin:18px auto}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-cutout {
+  left:var(--phone-x);
+  top:var(--phone-y);
+  width:var(--phone-width);
+  height:var(--phone-height);
+  transform:rotate(var(--phone-angle))}
+}
+@media (prefers-reduced-motion:reduce) {
+  :is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-turn-plane,:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-stage>.sticker-book-leaf {
+  animation:none!important}
+}
+.sticker-book-dialog .sticker-book-leaf :is(button,a):focus-visible {
+  outline-color:var(--sheet-ink)}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-page-heading {
+  color:#714730;
+  text-align:center;
+  background-color:#c99b7e;
+  background-image:linear-gradient(#f7e5cd88 1px,#0000 1px),linear-gradient(90deg,#f7e5cd88 1px,#0000 1px);
+  background-size:24px 24px;
+  border-bottom:2px solid #f7e5cd;
+  border-radius:4px 10px 0 0;
+  justify-content:center;
+  align-items:center;
+  min-height:120px;
+  margin:-30px -32px 0 -42px;
+  padding:22px 32px 22px 42px}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-page-heading>div {
+  width:100%}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-page-heading h4 {
+  letter-spacing:.015em;
+  text-shadow:0 1px #fffaf233;
+  font-family:Chalkboard SE,Comic Sans MS,cursive;
+  font-weight:700}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-page-heading .sticker-book-event-title {
+  justify-content:center;
+  gap:10px}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-year {
+  font-size:1em;
+  line-height:inherit;
+  letter-spacing:inherit;
+  border:0;
+  border-radius:0;
+  padding:0}
+@media (width<=1000px) {
+  :is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-page-heading {
+  min-height:114px;
+  margin:-24px -24px 0 -32px;
+  padding:20px 24px 20px 32px}
+}
+@media (width<=600px) {
+  :is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-page-heading {
+  background-size:18px 18px;
+  justify-content:center;
+  min-height:118px;
+  margin:-22px -12px 0 -20px;
+  padding:18px 12px 18px 20px}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-book-page-heading h4 {
+  letter-spacing:.02em;
+  font-size:22px}
+}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-outline-definitions {
+  pointer-events:none;
+  position:absolute;
+  overflow:hidden}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-sheet-doodles {
+  pointer-events:none;
+  fill:none;
+  stroke:#fffdf8;
+  stroke-width:2px;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  opacity:.85;
+  width:100%;
+  height:100%;
+  position:absolute;
+  inset:0}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-sheet-doodles :is(path,circle) {
+  vector-effect:non-scaling-stroke}
+:is(.portfolio-dialog,.sticker-book-dialog) .sticker-cutout img {
+  position:relative}
+
+
+
+
+:is(.portfolio-dialog, .sticker-book-dialog) .sticker-cutout[data-sticker-id="eweek-stickers/E-week_Sleeping_Beaver.png"] { --sticker-rest-scale: 1.32; }
+
+/* Illustrated paper ribbon replaces the printed grid title strip. */
+:is(.portfolio-dialog, .sticker-book-dialog) .sticker-book-page-heading { padding: 0 12px; background: none; border-bottom: 0; color: #65422f; }
+:is(.portfolio-dialog, .sticker-book-dialog) .sticker-book-page-heading h4 { width: 100%; line-height: 0; text-shadow: none; }
+:is(.portfolio-dialog, .sticker-book-dialog) .sticker-title-ribbon { display: block; width: 100%; max-width: 900px; height: 120px; margin: auto; overflow: visible; }
+:is(.portfolio-dialog, .sticker-book-dialog) .sticker-title-ribbon :is(path, text) { stroke-linejoin: round; stroke-linecap: round; }
+:is(.portfolio-dialog, .sticker-book-dialog) .sticker-title-ribbon > path,
+:is(.portfolio-dialog, .sticker-book-dialog) .sticker-title-ribbon g path { stroke: #79573e; stroke-width: 2.7; }
+:is(.portfolio-dialog, .sticker-book-dialog) .sticker-ribbon-tails { fill: #e6cfaa; }
+:is(.portfolio-dialog, .sticker-book-dialog) .sticker-title-ribbon .sticker-ribbon-fold { fill: #b99a72; }
+:is(.portfolio-dialog, .sticker-book-dialog) .sticker-ribbon-face { fill: #fff5dc; }
+:is(.portfolio-dialog, .sticker-book-dialog) .sticker-title-ribbon text { fill: #65422f; font-family: "Chalkboard SE", "Comic Sans MS", cursive; font-size: 47px; font-weight: 700; letter-spacing: 1px; }
+:is(.portfolio-dialog, .sticker-book-dialog) .sticker-ribbon-stars { fill: #e6bd79; }
+@media (max-width: 1000px) {
+  :is(.portfolio-dialog, .sticker-book-dialog) .sticker-book-page-heading { padding: 0 8px; }
+  :is(.portfolio-dialog, .sticker-book-dialog) .sticker-title-ribbon { height: 114px; }
+}
+@media (max-width: 600px) {
+  :is(.portfolio-dialog, .sticker-book-dialog) .sticker-book-page-heading { padding: 0; }
+  :is(.portfolio-dialog, .sticker-book-dialog) .sticker-title-ribbon { height: 118px; }
+}
+
+:is(.portfolio-dialog, .sticker-book-dialog) .sticker-book-cover { padding-bottom: 28px; }
+
+:is(.portfolio-dialog, .sticker-book-dialog) :is(.sticker-book-leaf--sand, .sticker-book-leaf--paper) .sticker-sheet-doodles { stroke: #79573e; }
+
+/* Bookmarks use a quiet size change, without the global press ripple or shifting text. */
+:is(.portfolio-dialog, .sticker-book-dialog) .sticker-book-tabs button { transform: scale(1); transform-origin: left center; transition: transform 160ms ease-out; animation: none; filter: none; }
+:is(.portfolio-dialog, .sticker-book-dialog) .sticker-book-tabs button:is(:hover, :active) { filter: none; }
+:is(.portfolio-dialog, .sticker-book-dialog) .sticker-book-tabs button:is([aria-selected=true], :active) { transform: scale(1.04); }
+:is(.portfolio-dialog, .sticker-book-dialog) .sticker-book-tabs .press-ripple { display: none; }
+@media (max-width: 1000px) {
+  :is(.portfolio-dialog, .sticker-book-dialog) .sticker-book-tabs button { transform-origin: center bottom; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.portfolio-dialog, .sticker-book-dialog) .sticker-book-tabs button { transition: none; }
+}
+
+/* Startup Hub's own fourth collection uses a solid peach sheet. */
+:is(.portfolio-dialog, .sticker-book-dialog) .sticker-book-leaf--peach { background-color: #ead0bd; }
+:is(.portfolio-dialog, .sticker-book-dialog) .sticker-book-tabs .sticker-book-tab--peach { background: #ead0bd; }
+:is(.portfolio-dialog, .sticker-book-dialog) .sticker-book-leaf--peach .sticker-sheet-doodles { stroke: #79573e; }
+@media (max-width: 1000px) {
+  :is(.portfolio-dialog, .sticker-book-dialog) .sticker-book-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  :is(.portfolio-dialog, .sticker-book-dialog) .sticker-book-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  :is(.portfolio-dialog, .sticker-book-dialog) .sticker-book-cover { padding-top: 128px; }
+  }
+
+/* New artwork has no baked white border; this contour travels with the sticker. */
+:is(.portfolio-dialog, .sticker-book-dialog) .sticker-cutout[data-sticker-id^="startup-hub-stickers/"] img { filter: url(#sticker-artwork-white-border); }
+
+/* Collection navigation sits beside the notebook as a separate column. */
+.sticker-book-dialog { width: min(1360px, calc(100vw - 32px)); }
+:is(.portfolio-dialog, .sticker-book-dialog) .sticker-book { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 24px; max-width: 1344px; align-items: start; }
+:is(.portfolio-dialog, .sticker-book-dialog) .sticker-book-heading,
+:is(.portfolio-dialog, .sticker-book-dialog) .sticker-book-credit { grid-column: 1 / -1; }
+:is(.portfolio-dialog, .sticker-book-dialog) .sticker-book-cover { min-width: 0; padding: 16px 24px 28px 54px; }
+:is(.portfolio-dialog, .sticker-book-dialog) .sticker-book-navigation { padding: 30px 8px 8px; }
+:is(.portfolio-dialog, .sticker-book-dialog) .sticker-book-tabs { position: static; width: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+:is(.portfolio-dialog, .sticker-book-dialog) .sticker-book-tabs button { min-height: 64px; padding: 12px 14px; border: 2px solid var(--g-ink); border-radius: 14px; text-align: left; transform-origin: center; }
+@media (max-width: 1000px) {
+  :is(.portfolio-dialog, .sticker-book-dialog) .sticker-book { grid-template-columns: minmax(0, 1fr) 180px; gap: 20px; }
+  :is(.portfolio-dialog, .sticker-book-dialog) .sticker-book-cover { padding: 16px 18px 28px 46px; }
+}
+@media (max-width: 700px) {
+  :is(.portfolio-dialog, .sticker-book-dialog) .sticker-book { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  :is(.portfolio-dialog, .sticker-book-dialog) .sticker-book-navigation { padding: 0 8px 8px; }
+  :is(.portfolio-dialog, .sticker-book-dialog) .sticker-book-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  :is(.portfolio-dialog, .sticker-book-dialog) .sticker-book-tabs button { min-height: 56px; text-align: center; }
+}
+@media (max-width: 600px) {
+  .sticker-book-dialog { width: calc(100vw - 8px); }
+  :is(.portfolio-dialog, .sticker-book-dialog) .sticker-book-cover { padding: 16px 8px 28px 25px; }
+  :is(.portfolio-dialog, .sticker-book-dialog) .sticker-book-tabs button { font-size: 13px; }
+}
+
+:is(.portfolio-dialog, .sticker-book-dialog) .sticker-book-collage[data-sticker-count="3"] { --sticker-rest-scale: 1.12; }
+@media (max-width: 600px) {
+  :is(.portfolio-dialog, .sticker-book-dialog) .sticker-book-collage[data-sticker-count="3"] { --sticker-rest-scale: 1.08; }
+}
+
+:is(.portfolio-dialog, .sticker-book-dialog) .sticker-book-collage:is([data-sticker-count="4"], [data-sticker-count="5"]) { --sticker-rest-scale: 1.1; }
+
+:is(.portfolio-dialog, .sticker-book-dialog) .sticker-book-cover { perspective: 1800px; }
+
+:is(.portfolio-dialog, .sticker-book-dialog) .sticker-book-leaf { overflow: clip; }
+/* American Nuclear Society collection (owner request, 2026-12-19): a soft reactor-pool blue sheet. */
+:is(.portfolio-dialog, .sticker-book-dialog) .sticker-book-leaf--sky { background-color: #d9e4e6; }
+:is(.portfolio-dialog, .sticker-book-dialog) .sticker-book-tabs .sticker-book-tab--sky { background: #d9e4e6; }
+:is(.portfolio-dialog, .sticker-book-dialog) .sticker-book-leaf--sky .sticker-sheet-doodles { stroke: #5b7480; }

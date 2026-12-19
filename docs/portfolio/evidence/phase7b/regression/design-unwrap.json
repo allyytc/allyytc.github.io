@@ -1,0 +1,32 @@
+{
+  "camera": {
+    "view": "designCorner",
+    "position": [
+      -1.5999717263018116,
+      5.700018356373285,
+      10.800024730008468
+    ],
+    "target": [
+      -5.6,
+      1.1,
+      1.8
+    ],
+    "zoom": 249.9995009788923,
+    "azimuth": 0.4182243295792291,
+    "polar": 1.1338468501841121,
+    "minZoom": 112.5,
+    "maxZoom": 1050,
+    "transitioning": false
+  },
+  "metrics": {
+    "calls": 294,
+    "triangles": 663926,
+    "peakCalls": 893,
+    "peakTriangles": 1629643,
+    "textures": 51,
+    "geometries": 235,
+    "activeFrameMs": 17.70294117647059,
+    "frames": 170,
+    "paperProgress": 0
+  }
+}

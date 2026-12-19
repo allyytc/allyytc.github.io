@@ -1,0 +1,41 @@
+[
+  {
+    "width": 1280,
+    "axe": [],
+    "overflow": false,
+    "menuOrder": [
+      "ContactEmail & profiles↗",
+      "ResumeOpen the PDF↗",
+      "ProjectsSoftware & case studies↗",
+      "CommunityLeadership & event stories↗",
+      "AboutBackground & education↗",
+      "DesignUnwrap & visual work↗",
+      "ExperienceCareer archive↗",
+      "SkillsTools & demonstrated work↗",
+      "Sticker bookOriginal artwork collections↗",
+      "GitHubCode & contributions↗",
+      "LinkedInProfessional profile↗"
+    ]
+  },
+  {
+    "width": 390,
+    "axe": [],
+    "overflow": false,
+    "menuOrder": [
+      "ContactEmail & profiles↗",
+      "ResumeOpen the PDF↗",
+      "ProjectsSoftware & case studies↗",
+      "CommunityLeadership & event stories↗",
+      "AboutBackground & education↗",
+      "DesignUnwrap & visual work↗",
+      "ExperienceCareer archive↗",
+      "SkillsTools & demonstrated work↗",
+      "Sticker bookOriginal artwork collections↗",
+      "GitHubCode & contributions↗",
+      "LinkedInProfessional profile↗"
+    ]
+  },
+  {
+    "fallback": "Contact, Resume, Experience, Skills and name → About work without 3D"
+  }
+]

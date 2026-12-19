@@ -1,0 +1,30 @@
+import { expect, test } from '@playwright/test'
+
+test('project images expand on hover and keyboard focus; View opens the case study', async ({ page }) => {
+  await page.goto('/#projects')
+  const row = page.getByRole('region', { name: 'Hackathon projects' })
+  const er = row.locator('article').filter({ has: page.getByRole('button', { name: 'ER Overwatch', exact: true }) })
+  await er.hover({ position: { x: 30, y: 60 } })
+  await expect(er).toHaveAttribute('data-expanded', 'true')
+  const unwrap = row.locator('article').filter({ has: page.getByRole('button', { name: 'Unwrap', exact: true }) })
+  await unwrap.hover({ position: { x: 30, y: 60 } })
+  await expect(unwrap).toHaveAttribute('data-expanded', 'true')
+  await expect(er).toHaveAttribute('data-expanded', 'false')
+  await page.getByRole('button', { name: 'ER Overwatch', exact: true }).focus()
+  await expect(er).toHaveAttribute('data-expanded', 'true')
+  await page.getByRole('button', { name: 'View ER Overwatch', exact: true }).click()
+  await expect(page.locator('.case-overview')).toBeVisible()
+})
+
+test('touching the top of a card selects its preview without opening the project', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' })
+  const page = await context.newPage()
+  await page.goto('http://127.0.0.1:5173/#projects')
+  const card = page.getByRole('region', { name: 'Website projects' }).locator('article').last()
+  await card.scrollIntoViewIfNeeded()
+  await card.tap({ position: { x: 30, y: 40 } })
+  await expect(card).toHaveAttribute('data-expanded', 'true')
+  await expect(page.locator('.case-overview')).toHaveCount(0)
+  await expect(card.getByRole('button', { name: /View Corvallis/ })).toBeVisible()
+  await context.close()
+})

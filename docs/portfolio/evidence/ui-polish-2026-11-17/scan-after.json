@@ -1,0 +1,218 @@
+[
+ {
+  "file": "src/content/case-studies/combocraft.ts",
+  "line": 568,
+  "category": "emoji",
+  "severity": "P1",
+  "fix": "Emoji in UI -> one line-icon set",
+  "text": "\"🏆 1st Place, QuackHacks 2025\""
+ },
+ {
+  "file": "src/content/case-studies/er-overwatch.ts",
+  "line": 387,
+  "category": "emoji",
+  "severity": "P1",
+  "fix": "Emoji in UI -> one line-icon set",
+  "text": "\"🏆 1st Place Overall, QuackHacks 2026\""
+ },
+ {
+  "file": "src/content/case-studies/korbit.ts",
+  "line": 9,
+  "category": "emoji",
+  "severity": "P1",
+  "fix": "Emoji in UI -> one line-icon set",
+  "text": "\"🏆 1st Place SpaceXAI Track, DubHacks 2026\""
+ },
+ {
+  "file": "src/studio/editor/EditorPanel.tsx",
+  "line": 89,
+  "category": "emoji",
+  "severity": "P1",
+  "fix": "Emoji in UI -> one line-icon set",
+  "text": "{warningsFor(item.entry.id).map((w, i) => <p key={i} className=\"ce-warn\">⚠ {w.text}</p>)}"
+ },
+ {
+  "file": "src/studio/editor/EditorPanel.tsx",
+  "line": 94,
+  "category": "emoji",
+  "severity": "P1",
+  "fix": "Emoji in UI -> one line-icon set",
+  "text": "{o.label}{s.layout.objects[o.id]?.hidden ? ' ✕ deleted' : s.layout.objects[o.id] ? ' •' : ''}{warningsFor(o.id).length ? ' ⚠' : ''}{o.locked && !s.unlocked.includes(o.id) ? ' 🔒' : ''}</button>)}</div>"
+ },
+ {
+  "file": "src/studio/editor/EditorPanel.tsx",
+  "line": 98,
+  "category": "emoji",
+  "severity": "P1",
+  "fix": "Emoji in UI -> one line-icon set",
+  "text": "{s.showWarnings && s.warnings.slice(0, 6).map((w, i) => <p key={i} className=\"ce-warn\">⚠ {w.text}</p>)}"
+ },
+ {
+  "file": "src/content/community.ts",
+  "line": 16,
+  "category": "fake-stats",
+  "severity": "P1",
+  "fix": "Possibly invented statistic -> delete unless there is a real source",
+  "text": "\"As Vice President of Outreach for the College of Engineering Student Council, I'm the voice for 10K+ engineering students in faculty discussions and university-level decisions - from curriculum chang"
+ },
+ {
+  "file": "src/content/community.ts",
+  "line": 597,
+  "category": "fake-stats",
+  "severity": "P1",
+  "fix": "Possibly invented statistic -> delete unless there is a real source",
+  "text": "\"Across the 24-hour event drawing 500+ students from universities across the country, I contributed across marketing, design, and operations - from running social campaigns and designing stickers, to "
+ },
+ {
+  "file": "src/content/community.ts",
+  "line": 953,
+  "category": "fake-stats",
+  "severity": "P1",
+  "fix": "Possibly invented statistic -> delete unless there is a real source",
+  "text": "\"overview\": \"Oregon's largest annual hackathon - 500+ students, 24 hours, and sponsor challenges across multiple tracks.\","
+ },
+ {
+  "file": "src/content/community.ts",
+  "line": 963,
+  "category": "fake-stats",
+  "severity": "P1",
+  "fix": "Possibly invented statistic -> delete unless there is a real source",
+  "text": "\"BeaverHacks is Oregon's largest annual hackathon, hosted by Oregon State University and drawing 500+ students from universities across the country. Over 24 hours, teams of up to four tackle sponsor-b"
+ },
+ {
+  "file": "src/content/community.ts",
+  "line": 1080,
+  "category": "fake-stats",
+  "severity": "P1",
+  "fix": "Possibly invented statistic -> delete unless there is a real source",
+  "text": "\"Designed event stickers distributed to all 500+ attendees.\""
+ },
+ {
+  "file": "src/content/community.ts",
+  "line": 1132,
+  "category": "fake-stats",
+  "severity": "P1",
+  "fix": "Possibly invented statistic -> delete unless there is a real source",
+  "text": "\"Designed the full sticker collection for BeaverHacks 2026 - including stickers distributed to all 500+ attendees, an exclusive design for volunteers, and two limited designs for team members only. Al"
+ },
+ {
+  "file": "src/content/community.ts",
+  "line": 3066,
+  "category": "fake-stats",
+  "severity": "P1",
+  "fix": "Possibly invented statistic -> delete unless there is a real source",
+  "text": "\"Through student leadership roles across engineering, entrepreneurship, and hackathons, I've helped run campus-wide events for 500+ attendees, advocate for 10K+ engineering students, and ship real pro"
+ },
+ {
+  "file": "src/content/community.ts",
+  "line": 3089,
+  "category": "fake-stats",
+  "severity": "P1",
+  "fix": "Possibly invented statistic -> delete unless there is a real source",
+  "text": "\"overview\": \"Oregon's largest annual hackathon - 500+ students, 24 hours, multiple sponsor tracks. Build, compete, and connect with industry.\","
+ },
+ {
+  "file": "src/studio/contactShadows.ts",
+  "line": 20,
+  "category": "blob-decor",
+  "severity": "P2",
+  "fix": "Abstract blob/orb decoration -> real photo or nothing",
+  "text": "const blob = new Mesh(new PlaneGeometry(Math.max(size.x, .35) * 1.28, Math.max(size.z, .35) * 1.28), material)"
+ },
+ {
+  "file": "src/studio/forestFloor.ts",
+  "line": 8,
+  "category": "blob-decor",
+  "severity": "P2",
+  "fix": "Abstract blob/orb decoration -> real photo or nothing",
+  "text": "const blob = (x: number, y: number, r: number, color: string) => { for (const ox of [-size, 0, size]) for (const oy of [-size, 0, size]) { const g = ctx.createRadialGradient(x + ox, y + oy, 0, x + ox,"
+ },
+ {
+  "file": "src/studio/editor/EditorPanel.tsx",
+  "line": 26,
+  "category": "slop-copy",
+  "severity": "P2",
+  "fix": "AI marketing cliché -> concrete benefit (see deslop-copy)",
+  "text": "const locked = Boolean(item?.entry.locked && !s.unlocked.includes(item.entry.id))"
+ },
+ {
+  "file": "src/studio/editor/EditorPanel.tsx",
+  "line": 78,
+  "category": "slop-copy",
+  "severity": "P2",
+  "fix": "AI marketing cliché -> concrete benefit (see deslop-copy)",
+  "text": "<h3>{item.entry.label}{locked && <button onClick={() => store.unlock(item.entry.id, true)}>Unlock</button>}</h3>"
+ },
+ {
+  "file": "src/studio/editor/EditorPanel.tsx",
+  "line": 94,
+  "category": "slop-copy",
+  "severity": "P2",
+  "fix": "AI marketing cliché -> concrete benefit (see deslop-copy)",
+  "text": "{o.label}{s.layout.objects[o.id]?.hidden ? ' ✕ deleted' : s.layout.objects[o.id] ? ' •' : ''}{warningsFor(o.id).length ? ' ⚠' : ''}{o.locked && !s.unlocked.includes(o.id) ? ' 🔒' : ''}</button>)}</div>"
+ },
+ {
+  "file": "src/studio/editor/EditorPanel.tsx",
+  "line": 116,
+  "category": "slop-copy",
+  "severity": "P2",
+  "fix": "AI marketing cliché -> concrete benefit (see deslop-copy)",
+  "text": "const isLocked = (id: string) => Boolean(byId.get(id)?.locked) && !getState().unlocked.includes(id)"
+ },
+ {
+  "file": "src/studio/editor/EditorScene.tsx",
+  "line": 18,
+  "category": "slop-copy",
+  "severity": "P2",
+  "fix": "AI marketing cliché -> concrete benefit (see deslop-copy)",
+  "text": "const snap = useEditor(s => s.snap), full = useEditor(s => s.fullRotation), heightUnlock = useEditor(s => s.heightUnlock), unlocked = useEditor(s => s.unlocked)"
+ },
+ {
+  "file": "src/studio/editor/EditorScene.tsx",
+  "line": 40,
+  "category": "slop-copy",
+  "severity": "P2",
+  "fix": "AI marketing cliché -> concrete benefit (see deslop-copy)",
+  "text": "const locked = Boolean(item?.entry.locked && !unlocked.includes(item.entry.id))"
+ },
+ {
+  "file": "src/studio/editor/store.ts",
+  "line": 15,
+  "category": "slop-copy",
+  "severity": "P2",
+  "fix": "AI marketing cliché -> concrete benefit (see deslop-copy)",
+  "text": "dragging: boolean; version: number; unlocked: string[]; warnings: Warning[]; showWarnings: boolean; message: string; dirty: boolean"
+ },
+ {
+  "file": "src/studio/editor/store.ts",
+  "line": 21,
+  "category": "slop-copy",
+  "severity": "P2",
+  "fix": "AI marketing cliché -> concrete benefit (see deslop-copy)",
+  "text": "dragging: false, version: 0, unlocked: [], warnings: [], showWarnings: true, message: '', dirty: false,"
+ },
+ {
+  "file": "src/studio/editor/store.ts",
+  "line": 41,
+  "category": "slop-copy",
+  "severity": "P2",
+  "fix": "AI marketing cliché -> concrete benefit (see deslop-copy)",
+  "text": "const locked = id ? byId.get(id)?.locked && !state.unlocked.includes(id) : false"
+ },
+ {
+  "file": "src/studio/editor/store.ts",
+  "line": 42,
+  "category": "slop-copy",
+  "severity": "P2",
+  "fix": "AI marketing cliché -> concrete benefit (see deslop-copy)",
+  "text": "set({ selectedId: id, message: id ? (locked ? `${byId.get(id)!.label} is locked architecture. Use “Unlock” to move it.` : byId.get(id)!.label) : '' })"
+ },
+ {
+  "file": "src/studio/editor/store.ts",
+  "line": 45,
+  "category": "slop-copy",
+  "severity": "P2",
+  "fix": "AI marketing cliché -> concrete benefit (see deslop-copy)",
+  "text": "unlock(id: string, on: boolean) { set({ unlocked: on ? [...state.unlocked, id] : state.unlocked.filter(value => value !== id) }) },"
+ }
+]

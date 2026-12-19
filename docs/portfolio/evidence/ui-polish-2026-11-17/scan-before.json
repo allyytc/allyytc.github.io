@@ -1,0 +1,386 @@
+[
+ {
+  "file": "src/content/case-studies/combocraft.ts",
+  "line": 568,
+  "category": "emoji",
+  "severity": "P1",
+  "fix": "Emoji in UI -> one line-icon set",
+  "text": "\"🏆 1st Place, QuackHacks 2025\""
+ },
+ {
+  "file": "src/content/case-studies/er-overwatch.ts",
+  "line": 387,
+  "category": "emoji",
+  "severity": "P1",
+  "fix": "Emoji in UI -> one line-icon set",
+  "text": "\"🏆 1st Place Overall, QuackHacks 2026\""
+ },
+ {
+  "file": "src/content/case-studies/korbit.ts",
+  "line": 9,
+  "category": "emoji",
+  "severity": "P1",
+  "fix": "Emoji in UI -> one line-icon set",
+  "text": "\"🏆 1st Place SpaceXAI Track, DubHacks 2026\""
+ },
+ {
+  "file": "src/studio/editor/EditorPanel.tsx",
+  "line": 89,
+  "category": "emoji",
+  "severity": "P1",
+  "fix": "Emoji in UI -> one line-icon set",
+  "text": "{warningsFor(item.entry.id).map((w, i) => <p key={i} className=\"ce-warn\">⚠ {w.text}</p>)}"
+ },
+ {
+  "file": "src/studio/editor/EditorPanel.tsx",
+  "line": 94,
+  "category": "emoji",
+  "severity": "P1",
+  "fix": "Emoji in UI -> one line-icon set",
+  "text": "{o.label}{s.layout.objects[o.id]?.hidden ? ' ✕ deleted' : s.layout.objects[o.id] ? ' •' : ''}{warningsFor(o.id).length ? ' ⚠' : ''}{o.locked && !s.unlocked.includes(o.id) ? ' 🔒' : ''}</button>)}</div>"
+ },
+ {
+  "file": "src/studio/editor/EditorPanel.tsx",
+  "line": 98,
+  "category": "emoji",
+  "severity": "P1",
+  "fix": "Emoji in UI -> one line-icon set",
+  "text": "{s.showWarnings && s.warnings.slice(0, 6).map((w, i) => <p key={i} className=\"ce-warn\">⚠ {w.text}</p>)}"
+ },
+ {
+  "file": "src/content/community.ts",
+  "line": 16,
+  "category": "fake-stats",
+  "severity": "P1",
+  "fix": "Possibly invented statistic -> delete unless there is a real source",
+  "text": "\"As Vice President of Outreach for the College of Engineering Student Council, I'm the voice for 10K+ engineering students in faculty discussions and university-level decisions - from curriculum chang"
+ },
+ {
+  "file": "src/content/community.ts",
+  "line": 597,
+  "category": "fake-stats",
+  "severity": "P1",
+  "fix": "Possibly invented statistic -> delete unless there is a real source",
+  "text": "\"Across the 24-hour event drawing 500+ students from universities across the country, I contributed across marketing, design, and operations - from running social campaigns and designing stickers, to "
+ },
+ {
+  "file": "src/content/community.ts",
+  "line": 953,
+  "category": "fake-stats",
+  "severity": "P1",
+  "fix": "Possibly invented statistic -> delete unless there is a real source",
+  "text": "\"overview\": \"Oregon's largest annual hackathon - 500+ students, 24 hours, and sponsor challenges across multiple tracks.\","
+ },
+ {
+  "file": "src/content/community.ts",
+  "line": 963,
+  "category": "fake-stats",
+  "severity": "P1",
+  "fix": "Possibly invented statistic -> delete unless there is a real source",
+  "text": "\"BeaverHacks is Oregon's largest annual hackathon, hosted by Oregon State University and drawing 500+ students from universities across the country. Over 24 hours, teams of up to four tackle sponsor-b"
+ },
+ {
+  "file": "src/content/community.ts",
+  "line": 1080,
+  "category": "fake-stats",
+  "severity": "P1",
+  "fix": "Possibly invented statistic -> delete unless there is a real source",
+  "text": "\"Designed event stickers distributed to all 500+ attendees.\""
+ },
+ {
+  "file": "src/content/community.ts",
+  "line": 1132,
+  "category": "fake-stats",
+  "severity": "P1",
+  "fix": "Possibly invented statistic -> delete unless there is a real source",
+  "text": "\"Designed the full sticker collection for BeaverHacks 2026 - including stickers distributed to all 500+ attendees, an exclusive design for volunteers, and two limited designs for team members only. Al"
+ },
+ {
+  "file": "src/content/community.ts",
+  "line": 3066,
+  "category": "fake-stats",
+  "severity": "P1",
+  "fix": "Possibly invented statistic -> delete unless there is a real source",
+  "text": "\"Through student leadership roles across engineering, entrepreneurship, and hackathons, I've helped run campus-wide events for 500+ attendees, advocate for 10K+ engineering students, and ship real pro"
+ },
+ {
+  "file": "src/content/community.ts",
+  "line": 3089,
+  "category": "fake-stats",
+  "severity": "P1",
+  "fix": "Possibly invented statistic -> delete unless there is a real source",
+  "text": "\"overview\": \"Oregon's largest annual hackathon - 500+ students, 24 hours, multiple sponsor tracks. Build, compete, and connect with industry.\","
+ },
+ {
+  "file": "src/studio/contactShadows.ts",
+  "line": 20,
+  "category": "blob-decor",
+  "severity": "P2",
+  "fix": "Abstract blob/orb decoration -> real photo or nothing",
+  "text": "const blob = new Mesh(new PlaneGeometry(Math.max(size.x, .35) * 1.28, Math.max(size.z, .35) * 1.28), material)"
+ },
+ {
+  "file": "src/studio/forestFloor.ts",
+  "line": 8,
+  "category": "blob-decor",
+  "severity": "P2",
+  "fix": "Abstract blob/orb decoration -> real photo or nothing",
+  "text": "const blob = (x: number, y: number, r: number, color: string) => { for (const ox of [-size, 0, size]) for (const oy of [-size, 0, size]) { const g = ctx.createRadialGradient(x + ox, y + oy, 0, x + ox,"
+ },
+ {
+  "file": "src/midnight-spruce.css",
+  "line": 21,
+  "category": "glass",
+  "severity": "P2",
+  "fix": "Glassmorphism -> solid surface + 1px border (a sticky header may be fine)",
+  "text": ".midnight-cabin .camera-toolbar button{background:var(--world-panel);color:var(--world-parchment);border:1px solid var(--world-edge);font-size:11px;min-height:44px;padding:9px 13px;backdrop-filter:blu"
+ },
+ {
+  "file": "src/midnight-spruce.css",
+  "line": 31,
+  "category": "glass",
+  "severity": "P2",
+  "fix": "Glassmorphism -> solid surface + 1px border (a sticky header may be fine)",
+  "text": ".midnight-cabin .quick-view-drawer{position:absolute;bottom:64px;left:0;width:460px;max-width:calc(100vw - 40px);max-height:min(680px,calc(100svh - 170px));overflow:auto;padding:18px;background:var(--"
+ },
+ {
+  "file": "src/midnight-spruce.css",
+  "line": 51,
+  "category": "glass",
+  "severity": "P2",
+  "fix": "Glassmorphism -> solid surface + 1px border (a sticky header may be fine)",
+  "text": ".portfolio-dialog::backdrop{background:#071b18a6;backdrop-filter:blur(6px)}"
+ },
+ {
+  "file": "src/styles.css",
+  "line": 52,
+  "category": "glass",
+  "severity": "P2",
+  "fix": "Glassmorphism -> solid surface + 1px border (a sticky header may be fine)",
+  "text": ".portfolio-dialog::backdrop { background: #34432a45; backdrop-filter: blur(5px); }"
+ },
+ {
+  "file": "src/studio/editor/EditorPanel.tsx",
+  "line": 26,
+  "category": "slop-copy",
+  "severity": "P2",
+  "fix": "AI marketing cliché -> concrete benefit (see deslop-copy)",
+  "text": "const locked = Boolean(item?.entry.locked && !s.unlocked.includes(item.entry.id))"
+ },
+ {
+  "file": "src/studio/editor/EditorPanel.tsx",
+  "line": 78,
+  "category": "slop-copy",
+  "severity": "P2",
+  "fix": "AI marketing cliché -> concrete benefit (see deslop-copy)",
+  "text": "<h3>{item.entry.label}{locked && <button onClick={() => store.unlock(item.entry.id, true)}>Unlock</button>}</h3>"
+ },
+ {
+  "file": "src/studio/editor/EditorPanel.tsx",
+  "line": 94,
+  "category": "slop-copy",
+  "severity": "P2",
+  "fix": "AI marketing cliché -> concrete benefit (see deslop-copy)",
+  "text": "{o.label}{s.layout.objects[o.id]?.hidden ? ' ✕ deleted' : s.layout.objects[o.id] ? ' •' : ''}{warningsFor(o.id).length ? ' ⚠' : ''}{o.locked && !s.unlocked.includes(o.id) ? ' 🔒' : ''}</button>)}</div>"
+ },
+ {
+  "file": "src/studio/editor/EditorPanel.tsx",
+  "line": 116,
+  "category": "slop-copy",
+  "severity": "P2",
+  "fix": "AI marketing cliché -> concrete benefit (see deslop-copy)",
+  "text": "const isLocked = (id: string) => Boolean(byId.get(id)?.locked) && !getState().unlocked.includes(id)"
+ },
+ {
+  "file": "src/studio/editor/EditorScene.tsx",
+  "line": 18,
+  "category": "slop-copy",
+  "severity": "P2",
+  "fix": "AI marketing cliché -> concrete benefit (see deslop-copy)",
+  "text": "const snap = useEditor(s => s.snap), full = useEditor(s => s.fullRotation), heightUnlock = useEditor(s => s.heightUnlock), unlocked = useEditor(s => s.unlocked)"
+ },
+ {
+  "file": "src/studio/editor/EditorScene.tsx",
+  "line": 40,
+  "category": "slop-copy",
+  "severity": "P2",
+  "fix": "AI marketing cliché -> concrete benefit (see deslop-copy)",
+  "text": "const locked = Boolean(item?.entry.locked && !unlocked.includes(item.entry.id))"
+ },
+ {
+  "file": "src/studio/editor/store.ts",
+  "line": 15,
+  "category": "slop-copy",
+  "severity": "P2",
+  "fix": "AI marketing cliché -> concrete benefit (see deslop-copy)",
+  "text": "dragging: boolean; version: number; unlocked: string[]; warnings: Warning[]; showWarnings: boolean; message: string; dirty: boolean"
+ },
+ {
+  "file": "src/studio/editor/store.ts",
+  "line": 21,
+  "category": "slop-copy",
+  "severity": "P2",
+  "fix": "AI marketing cliché -> concrete benefit (see deslop-copy)",
+  "text": "dragging: false, version: 0, unlocked: [], warnings: [], showWarnings: true, message: '', dirty: false,"
+ },
+ {
+  "file": "src/studio/editor/store.ts",
+  "line": 41,
+  "category": "slop-copy",
+  "severity": "P2",
+  "fix": "AI marketing cliché -> concrete benefit (see deslop-copy)",
+  "text": "const locked = id ? byId.get(id)?.locked && !state.unlocked.includes(id) : false"
+ },
+ {
+  "file": "src/studio/editor/store.ts",
+  "line": 42,
+  "category": "slop-copy",
+  "severity": "P2",
+  "fix": "AI marketing cliché -> concrete benefit (see deslop-copy)",
+  "text": "set({ selectedId: id, message: id ? (locked ? `${byId.get(id)!.label} is locked architecture. Use “Unlock” to move it.` : byId.get(id)!.label) : '' })"
+ },
+ {
+  "file": "src/studio/editor/store.ts",
+  "line": 45,
+  "category": "slop-copy",
+  "severity": "P2",
+  "fix": "AI marketing cliché -> concrete benefit (see deslop-copy)",
+  "text": "unlock(id: string, on: boolean) { set({ unlocked: on ? [...state.unlocked, id] : state.unlocked.filter(value => value !== id) }) },"
+ },
+ {
+  "file": "src/midnight-spruce.css",
+  "line": 11,
+  "category": "big-radius",
+  "severity": "P3",
+  "fix": "Oversized radius -> one value, 6-8px",
+  "text": ".midnight-cabin .site-header nav{gap:6px;padding:4px 8px;background:var(--world-panel);border:1px solid var(--world-edge);border-radius:30px;color:var(--world-parchment);font-size:13px}"
+ },
+ {
+  "file": "src/midnight-spruce.css",
+  "line": 45,
+  "category": "big-radius",
+  "severity": "P3",
+  "fix": "Oversized radius -> one value, 6-8px",
+  "text": ".midnight-cabin .scene-fallback{inset:22% 15%;background:var(--world-panel);border:1px solid var(--world-edge);border-radius:20px}"
+ },
+ {
+  "file": "src/studio/editor/editor.css",
+  "line": 2,
+  "category": "big-radius",
+  "severity": "P3",
+  "fix": "Oversized radius -> one value, 6-8px",
+  "text": ".ce-open{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:30;padding:7px 14px;border-radius:20px;border:1px dashed #c59a60;background:#0f2420e8;color:#f0e5d2;font:600 12px/1 system-"
+ },
+ {
+  "file": "src/styles.css",
+  "line": 16,
+  "category": "big-radius",
+  "severity": "P3",
+  "fix": "Oversized radius -> one value, 6-8px",
+  "text": ".site-header nav a { padding: 10px 19px; border: 1px solid #c4cdba; border-radius: 24px; }"
+ },
+ {
+  "file": "src/styles.css",
+  "line": 35,
+  "category": "big-radius",
+  "severity": "P3",
+  "fix": "Oversized radius -> one value, 6-8px",
+  "text": ".hotspot-tooltip span { display: block; padding: 10px 17px; border-radius: 30px; background: #fffdf5; border: 1px solid #c8ceb9; color: #425139; font-size: 12px; box-shadow: 0 8px 20px #4c462414; }"
+ },
+ {
+  "file": "src/styles.css",
+  "line": 51,
+  "category": "big-radius",
+  "severity": "P3",
+  "fix": "Oversized radius -> one value, 6-8px",
+  "text": ".portfolio-dialog { color: #3e4836; background: #faf7ef; border: 1px solid #dbdfce; border-radius: 22px; padding: 0; width: min(760px, calc(100vw - 32px)); max-height: min(86vh, 950px); box-shadow: 0 "
+ },
+ {
+  "file": "src/styles.css",
+  "line": 67,
+  "category": "big-radius",
+  "severity": "P3",
+  "fix": "Oversized radius -> one value, 6-8px",
+  "text": ".tags li { border: 1px solid #d4dbc5; border-radius: 20px; padding: 4px 10px; font-size: 10px; color: #6b7b58; }"
+ },
+ {
+  "file": "src/styles.css",
+  "line": 77,
+  "category": "big-radius",
+  "severity": "P3",
+  "fix": "Oversized radius -> one value, 6-8px",
+  "text": ".primary-link { display: inline-block; padding: 13px 23px; border-radius: 24px; color: #fffdf3; background: #667c51; font-size: 13px; font-weight: 800; }"
+ },
+ {
+  "file": "src/styles.css",
+  "line": 97,
+  "category": "big-radius",
+  "severity": "P3",
+  "fix": "Oversized radius -> one value, 6-8px",
+  "text": ".action-card { min-width: 205px; padding: 10px 17px; border-radius: 25px; gap: 10px; }"
+ },
+ {
+  "file": "src/styles.css",
+  "line": 128,
+  "category": "big-radius",
+  "severity": "P3",
+  "fix": "Oversized radius -> one value, 6-8px",
+  "text": ".camera-toolbar button,.studio-destinations button,.focus-card button,.dialog-back{border:1px solid #d7dccd;background:#f8f6ed;color:#465442;border-radius:22px;padding:10px 15px;font:inherit;cursor:po"
+ },
+ {
+  "file": "src/styles.css",
+  "line": 139,
+  "category": "big-radius",
+  "severity": "P3",
+  "fix": "Oversized radius -> one value, 6-8px",
+  "text": ".camera-hint{width:max-content;max-width:calc(100% - 16px);margin:0 auto 4px;padding-left:14px;border-radius:24px;background:rgba(248,246,237,.94);box-shadow:0 1px 8px #4654420a;font-size:12px!importa"
+ },
+ {
+  "file": "src/styles.css",
+  "line": 147,
+  "category": "big-radius",
+  "severity": "P3",
+  "fix": "Oversized radius -> one value, 6-8px",
+  "text": ".site-header nav .contact-trigger{padding:10px 19px;border:1px solid #c4cdba;border-radius:24px}"
+ },
+ {
+  "file": "src/styles.css",
+  "line": 153,
+  "category": "big-radius",
+  "severity": "P3",
+  "fix": "Oversized radius -> one value, 6-8px",
+  "text": ".panel-categories{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 24px}.panel-categories button,.related-links>*{border:1px solid #d6decb;border-radius:22px;min-height:44px;padding:10px 15px;font-si"
+ },
+ {
+  "file": "src/styles.css",
+  "line": 155,
+  "category": "big-radius",
+  "severity": "P3",
+  "fix": "Oversized radius -> one value, 6-8px",
+  "text": ".project-card{padding:20px 0}.project-card .text-link{min-height:44px;padding:8px 0}.project-detail{padding:4px 0 16px}.project-detail .tags{margin-bottom:28px}.project-detail h3{font-size:36px}.unwra"
+ },
+ {
+  "file": "src/styles.css",
+  "line": 183,
+  "category": "big-radius",
+  "severity": "P3",
+  "fix": "Oversized radius -> one value, 6-8px",
+  "text": ".quick-view-disclosure{position:relative;max-width:920px;margin:18px auto 28px;border:1px solid var(--studio-line);border-radius:20px;background:var(--studio-cream);box-shadow:0 8px 28px #35432a05;scr"
+ },
+ {
+  "file": "src/App.tsx",
+  "line": 103,
+  "category": "glyph-icon",
+  "severity": "P3",
+  "fix": "Dingbat used as icon (✓ ✕ ♡ ★) -> SVG icon; fine inside prose",
+  "text": "<a href=\"#\" className=\"wordmark\" aria-label=\"Ally Chen home\"><span className=\"leaf-mark\" aria-hidden=\"true\">❧</span> Ally Chen<span className=\"wordmark-dot\">.</span></a>"
+ },
+ {
+  "file": "src/App.tsx",
+  "line": 119,
+  "category": "glyph-icon",
+  "severity": "P3",
+  "fix": "Dingbat used as icon (✓ ✕ ♡ ★) -> SVG icon; fine inside prose",
+  "text": "<div className=\"stage-corner\"><span className=\"tiny-leaf\" aria-hidden=\"true\">✧</span> Midnight Spruce · Creative cabin</div>"
+ }
+]

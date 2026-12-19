@@ -1,0 +1,36 @@
+{
+  "errors": [],
+  "models": [
+    "http://127.0.0.1:5173/models/loft-studio-stairs-repaired.glb",
+    "http://127.0.0.1:5173/models/midnight-cabin-world-7e.glb",
+    "http://127.0.0.1:5173/models/midnight-spruce-trees.glb"
+  ],
+  "mobileModels": [
+    "http://127.0.0.1:5173/models/loft-studio-stairs-repaired-compact.glb",
+    "http://127.0.0.1:5173/models/midnight-cabin-world-7e.glb",
+    "http://127.0.0.1:5173/models/midnight-spruce-trees.glb"
+  ],
+  "metrics": {
+    "calls": 1,
+    "triangles": 2,
+    "peakCalls": 351,
+    "peakTriangles": 834869,
+    "textures": 32,
+    "geometries": 239,
+    "activeFrameMs": 37.06666666766008,
+    "frames": 3,
+    "paperProgress": 0
+  },
+  "mobileMetrics": {
+    "calls": 351,
+    "triangles": 460721,
+    "peakCalls": 351,
+    "peakTriangles": 460721,
+    "textures": 32,
+    "geometries": 239,
+    "activeFrameMs": 16.799999997019768,
+    "frames": 2,
+    "paperProgress": 0
+  },
+  "navigation": "Projects and Resume passed"
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "source": "public/models/loft-studio-stairs-repaired.glb",
+    "output": "public/models/loft-studio-colors-repaired.glb",
+    "bytes": 4689976,
+    "sha256": "7c822d3ed2f511945a65af0bd552fb3c57467e84568a231c1f5b8407802d9262",
+    "changedMeshes": [
+      16,
+      24,
+      28,
+      49,
+      56,
+      58
+    ],
+    "groups": [
+      "Desk",
+      "ExperienceShelf",
+      "FloorBoards",
+      "SkillsCabinet",
+      "WallClock",
+      "WindowBench"
+    ],
+    "allNodesUnchanged": true,
+    "otherMeshesAndMaterialsUnchanged": true,
+    "originalBinaryPrefixIdentical": true,
+    "atlas": [
+      2048,
+      2048
+    ],
+    "sharedAdditionalMaterials": 1
+  },
+  {
+    "source": "public/models/loft-studio-stairs-repaired-compact.glb",
+    "output": "public/models/loft-studio-colors-repaired-compact.glb",
+    "bytes": 3480388,
+    "sha256": "a93c6011ca8e873c4ee19b7792409b2f13d87da57149907b7ae3afd5220fc269",
+    "changedMeshes": [
+      16,
+      24,
+      28,
+      49,
+      56,
+      58
+    ],
+    "groups": [
+      "Desk",
+      "ExperienceShelf",
+      "FloorBoards",
+      "SkillsCabinet",
+      "WallClock",
+      "WindowBench"
+    ],
+    "allNodesUnchanged": true,
+    "otherMeshesAndMaterialsUnchanged": true,
+    "originalBinaryPrefixIdentical": true,
+    "atlas": [
+      1024,
+      1024
+    ],
+    "sharedAdditionalMaterials": 1
+  }
+]

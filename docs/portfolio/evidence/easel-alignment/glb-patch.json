@@ -1,0 +1,10 @@
+{
+  "source": "public/models/midnight-cabin-world-7e.glb",
+  "output": "public/models/midnight-cabin-world-easel-aligned.glb",
+  "changedMesh": 0,
+  "allNodesAndMaterialsIdentical": true,
+  "allOtherMeshesIdentical": true,
+  "originalBinaryPrefixIdentical": true,
+  "bytes": 441760,
+  "sha256": "07cce65518fe470ed90aa718473478a894192091a299a655dd230596fe10ae77"
+}

@@ -1,0 +1,54 @@
+{
+  "errors": [],
+  "clicks": [
+    "AboutSign",
+    "ContactSign",
+    "ResumeSign",
+    "ProjectsSign",
+    "CommunitySign"
+  ],
+  "viewports": [
+    {
+      "width": 1280,
+      "models": [
+        "http://127.0.0.1:5173/models/loft-studio-colors-repaired.glb",
+        "http://127.0.0.1:5173/models/midnight-cabin-world-7e.glb",
+        "http://127.0.0.1:5173/models/midnight-spruce-trees.glb"
+      ],
+      "overflow": false,
+      "skillsContent": true,
+      "metrics": {
+        "calls": 1,
+        "triangles": 2,
+        "peakCalls": 337,
+        "peakTriangles": 832730,
+        "textures": 29,
+        "geometries": 219,
+        "activeFrameMs": 36.63333333283663,
+        "frames": 3,
+        "paperProgress": 0
+      }
+    },
+    {
+      "width": 390,
+      "models": [
+        "http://127.0.0.1:5173/models/loft-studio-colors-repaired-compact.glb",
+        "http://127.0.0.1:5173/models/midnight-cabin-world-7e.glb",
+        "http://127.0.0.1:5173/models/midnight-spruce-trees.glb"
+      ],
+      "overflow": false,
+      "skillsContent": true,
+      "metrics": {
+        "calls": 1,
+        "triangles": 2,
+        "peakCalls": 337,
+        "peakTriangles": 458582,
+        "textures": 29,
+        "geometries": 219,
+        "activeFrameMs": 34.63333333532015,
+        "frames": 3,
+        "paperProgress": 0
+      }
+    }
+  ]
+}

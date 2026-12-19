@@ -1,0 +1,75 @@
+{
+  "errors": [],
+  "colors": [
+    {
+      "id": "loftBed",
+      "name": "LoftBed001",
+      "color": [
+        0.44200000000000006,
+        0.3705,
+        0.2795
+      ],
+      "type": "MeshBasicMaterial"
+    },
+    {
+      "id": "windowWall",
+      "name": "WindowWall001",
+      "color": [
+        0.476,
+        0.39899999999999997,
+        0.301
+      ],
+      "type": "MeshBasicMaterial"
+    },
+    {
+      "id": "windowLedge",
+      "name": "WindowLedge001",
+      "color": [
+        0.48960000000000004,
+        0.41039999999999993,
+        0.3096
+      ],
+      "type": "MeshBasicMaterial"
+    },
+    {
+      "id": "loftRails",
+      "name": "LoftRails001",
+      "color": [
+        0.5780000000000001,
+        0.48449999999999993,
+        0.3655
+      ],
+      "type": "MeshBasicMaterial"
+    },
+    {
+      "id": "desk",
+      "name": "Desk001",
+      "color": [
+        0.68,
+        0.57,
+        0.43
+      ],
+      "type": "MeshBasicMaterial"
+    },
+    {
+      "id": "desk",
+      "name": "glow:desk",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "type": "MeshBasicMaterial"
+    },
+    {
+      "id": "desk",
+      "name": "shadow:desk",
+      "color": [
+        0.011612245176281512,
+        0.004024717016506897,
+        0.0015176349176470587
+      ],
+      "type": "MeshBasicMaterial"
+    }
+  ]
+}

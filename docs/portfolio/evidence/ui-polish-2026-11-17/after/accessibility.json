@@ -1,0 +1,161 @@
+{
+  "audits": [
+    {
+      "width": 1440,
+      "route": "",
+      "violations": [],
+      "overflow": false,
+      "dialogOverflow": false
+    },
+    {
+      "width": 1440,
+      "route": "#projects",
+      "violations": [],
+      "overflow": false,
+      "dialogOverflow": false
+    },
+    {
+      "width": 1440,
+      "route": "#projects/korbit",
+      "violations": [],
+      "overflow": false,
+      "dialogOverflow": false
+    },
+    {
+      "width": 1440,
+      "route": "#about",
+      "violations": [],
+      "overflow": false,
+      "dialogOverflow": false
+    },
+    {
+      "width": 1440,
+      "route": "#experience",
+      "violations": [],
+      "overflow": false,
+      "dialogOverflow": false
+    },
+    {
+      "width": 1440,
+      "route": "#skills",
+      "violations": [],
+      "overflow": false,
+      "dialogOverflow": false
+    },
+    {
+      "width": 1440,
+      "route": "#community",
+      "violations": [],
+      "overflow": false,
+      "dialogOverflow": false
+    },
+    {
+      "width": 1440,
+      "route": "#events/innovationJam2026",
+      "violations": [],
+      "overflow": false,
+      "dialogOverflow": false
+    },
+    {
+      "width": 1440,
+      "route": "#design",
+      "violations": [],
+      "overflow": false,
+      "dialogOverflow": false
+    },
+    {
+      "width": 1440,
+      "route": "#contact",
+      "violations": [],
+      "overflow": false,
+      "dialogOverflow": false
+    },
+    {
+      "width": 1440,
+      "route": "#resume",
+      "violations": [],
+      "overflow": false,
+      "dialogOverflow": false
+    },
+    {
+      "width": 390,
+      "route": "",
+      "violations": [],
+      "overflow": false,
+      "dialogOverflow": false
+    },
+    {
+      "width": 390,
+      "route": "#projects",
+      "violations": [],
+      "overflow": false,
+      "dialogOverflow": false
+    },
+    {
+      "width": 390,
+      "route": "#projects/korbit",
+      "violations": [],
+      "overflow": false,
+      "dialogOverflow": false
+    },
+    {
+      "width": 390,
+      "route": "#about",
+      "violations": [],
+      "overflow": false,
+      "dialogOverflow": false
+    },
+    {
+      "width": 390,
+      "route": "#experience",
+      "violations": [],
+      "overflow": false,
+      "dialogOverflow": false
+    },
+    {
+      "width": 390,
+      "route": "#skills",
+      "violations": [],
+      "overflow": false,
+      "dialogOverflow": false
+    },
+    {
+      "width": 390,
+      "route": "#community",
+      "violations": [],
+      "overflow": false,
+      "dialogOverflow": false
+    },
+    {
+      "width": 390,
+      "route": "#events/innovationJam2026",
+      "violations": [],
+      "overflow": false,
+      "dialogOverflow": false
+    },
+    {
+      "width": 390,
+      "route": "#design",
+      "violations": [],
+      "overflow": false,
+      "dialogOverflow": false
+    },
+    {
+      "width": 390,
+      "route": "#contact",
+      "violations": [],
+      "overflow": false,
+      "dialogOverflow": false
+    },
+    {
+      "width": 390,
+      "route": "#resume",
+      "violations": [],
+      "overflow": false,
+      "dialogOverflow": false
+    }
+  ],
+  "menuAudit": [],
+  "errors": [],
+  "interactions": "Menu Escape, lighter rendering toggle, Projects/detail/history, Resume, close, missing-model Projects/Contact passed"
+}

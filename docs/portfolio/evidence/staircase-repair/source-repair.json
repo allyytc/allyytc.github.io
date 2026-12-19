@@ -1,0 +1,21 @@
+{
+  "removed": [
+    "Stair handrail.003",
+    "Stair rail post.009",
+    "Stair rail post.010",
+    "Stair rail post.011"
+  ],
+  "retainedSourceParts": [
+    "Open timber staircase / stairsOpen(Clone).003",
+    "Stair oak stringer.002",
+    "Stair oak stringer.003"
+  ],
+  "weldedVertices": 323,
+  "triangles": 550,
+  "texture": [
+    512,
+    512
+  ],
+  "source": "assets/blender/studio-phase7d.blend",
+  "editableRepair": "assets/blender/staircase-repaired.blend"
+}
