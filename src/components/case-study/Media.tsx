@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { MediaAsset } from '../../content/schema'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import StudioIcon from '../StudioIcon'
+import { legacyRoute } from '../../navigation'
 export type ImageAsset = Extract<MediaAsset, { kind: 'image' }>
 const url = (src: string) => /^(https?:)?\/\//.test(src) ? src : `${import.meta.env.BASE_URL}${src}`
 
@@ -11,7 +12,7 @@ export function ResponsiveImage({ asset, eager = false }: { asset: ImageAsset; e
 }
 export function ExternalLinks({ links }: { links: readonly { id: string; href: string; label: string }[] }) {
   if (!links.length) return null
-  return <nav className="case-links" aria-label="Project links">{links.map(link => <a className="panel-link" key={link.id} href={link.href} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}</nav>
+  return <nav className="case-links" aria-label="Project links">{links.map(link => { const route = legacyRoute(link.href); return route ? <a className="panel-link" key={link.id} href={route}>{link.label.replace(/ →$/, '')} →</a> : <a className="panel-link" key={link.id} href={link.href} target="_blank" rel="noopener noreferrer">{link.label} ↗</a> })}</nav>
 }
 export function TechnologyTags({ items }: { items: readonly string[] }) {
   return items.length ? <ul className="tags" aria-label="Technologies">{items.map(item => <li key={item}>{item}</li>)}</ul> : null

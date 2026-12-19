@@ -5,6 +5,9 @@ const projectIds=new Set(['impact-studio','cddc','korbit','er-overwatch','comboc
 // Only events have their own pages; old organization (and #community/<event>) links land on the community board.
 const eventIds=new Set(['beaverhacks2026','innovationJam2026','engineersWeek'])
 const communityIds=new Set(['esc','startup','dfa','beaverhacks','ai-club',...eventIds])
+// Links in the content data keep their old-site URLs for provenance; the old site is offline, so render them as in-site routes.
+const legacyPages:[RegExp,string][]=[[/eweek\.html/,'#events/engineersWeek'],[/innovation-jam-2026\.html/,'#events/innovationJam2026'],[/beaverhacks-2026\.html/,'#events/beaverhacks2026'],[/projects\.html#design-graphics/,'#design'],[/projects\.html#project-([\w-]+)/,'#projects/$1']]
+export function legacyRoute(href:string):string|null{if(!/^https?:\/\/allyytc\.github\.io\//.test(href))return null;for(const [pattern,route] of legacyPages){const match=href.match(pattern);if(match)return route.replace('$1',match[1]??'')}return null}
 export function parseRoute(hash:string):{selection:PanelSelection|null;invalid:boolean}{
  let parts:string[];try{parts=decodeURIComponent(hash.replace(/^#\/?/,'')).split('/').filter(Boolean)}catch{return {selection:null,invalid:true}}
  const [section,item]=parts;if(!section)return {selection:null,invalid:false}

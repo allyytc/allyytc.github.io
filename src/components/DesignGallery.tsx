@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { designWork } from '../content/design-work'
 import { ScreenshotGallery } from './case-study/Media'
+import { legacyRoute } from '../navigation'
 import type { ImageAsset } from './case-study/Media'
 export default function DesignGallery({ stickersOnly = false, onOpenEvent }: { stickersOnly?: boolean; onOpenEvent?: (id: string) => void }) {
   const [category, setCategory] = useState('All design work')
@@ -13,7 +14,7 @@ export default function DesignGallery({ stickersOnly = false, onOpenEvent }: { s
   return <section className="design-collection" aria-label={stickersOnly ? 'Sticker collection' : 'Design collection'}>
     {!stickersOnly && <nav className="panel-categories" aria-label="Design categories">{['All design work','Graphics','Stickers','Event materials','Merchandise'].map(label => <button key={label} aria-pressed={category===label} onClick={()=>setCategory(label)}>{label}</button>)}</nav>}
     <nav className="panel-categories" aria-label={stickersOnly ? 'Sticker gallery categories' : 'Design associations'}>{(stickersOnly ? ['BeaverHacks','Innovation Jam','Engineers’ Week'] : ['All associations','COE Student Council','Startup Hub','BeaverHacks','Innovation Jam','Engineers’ Week']).map(label=><button key={label} aria-pressed={association===label} onClick={()=>setAssociation(label)}>{label}</button>)}</nav>
-    {links.length > 0 && <nav className="case-links" aria-label="Original event pages">{links.map(link => <a key={link.href} className="text-link" href={link.href} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}</nav>}
+    {!onOpenEvent && links.length > 0 && <nav className="case-links" aria-label="Event pages">{links.map(link => { const route = legacyRoute(link.href); return route ? <a key={link.href} className="text-link" href={route}>{link.label.replace(/ →$/, '')} →</a> : <a key={link.href} className="text-link" href={link.href} target="_blank" rel="noopener noreferrer">{link.label} ↗</a> })}</nav>}
     {onOpenEvent && eventLinks.length>0 && <nav className="related-links" aria-label="Studio event stories">{eventLinks.map(link=><button key={link.id} onClick={()=>onOpenEvent(link.id)}>Read {link.label.replace(/ →$/,'')} in the studio →</button>)}</nav>}
     <p className="gallery-count" role="status">{images.length} {images.length === 1 ? 'design' : 'designs'}</p>
     {images.length ? <ScreenshotGallery key={`${category}-${association}`} items={images} label={stickersOnly ? 'Sticker artwork' : 'Graphic design and event artwork'} /> : <p className="empty-state">No source artwork is associated with this filter.</p>}
