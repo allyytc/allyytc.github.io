@@ -1,3 +1,6 @@
 
 # Editable Blender sources stay in the private archive (allyytc/portfolio)
 assets/blender/
+
+# Saved Google Drive pages embed Google web-app keys; kept only in the private archive
+assets/source/phase7c/*-drive.html
