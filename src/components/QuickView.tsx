@@ -24,7 +24,7 @@ export default function QuickView({ onDirect, onExplore }: { onDirect: (type: Pa
   },[open])
   return <section ref={root} className="quick-view-disclosure" aria-label="Studio Menu" onKeyDown={event=>{if(event.key==='Escape'&&open){event.preventDefault();event.stopPropagation();setOpen(false);trigger.current?.focus()}}}>
     <button id="studio-destinations" ref={trigger} className="quick-view-trigger" aria-expanded={open} aria-controls="quick-view-links" onClick={()=>setOpen(value=>!value)}><StudioIcon name="menu" /><strong>Studio Menu</strong><span className="quick-view-description">Portfolio directory</span><span className="quick-view-chevron" aria-hidden="true">{open?'−':'+'}</span></button>
-    <div id="quick-view-links" className="quick-view-drawer" hidden={!open}><div className="quick-view-heading"><button className="directory-close" aria-label="Close Studio Menu" onClick={()=>{setOpen(false);trigger.current?.focus()}}><StudioIcon name="close" /></button></div>
+    <div id="quick-view-links" className="quick-view-drawer" hidden={!open}>
     <nav className="quick-view-grid" aria-label="Quick View destinations">{destinations.map(destination=>{
       const action=interactions[destination.id]
       // Resume, GitHub and LinkedIn have no page of their own: they are plain links to the PDF or profile.
