@@ -1063,7 +1063,7 @@ video.video-always-muted::-webkit-media-controls-volume-control-container { disp
 :root .portfolio-dialog .dialog-body .about-story-title { margin: 0 0 20px; font-family: var(--font-family); font-size: var(--section-title-size); font-weight: 800; line-height: 1.15; letter-spacing: -.015em; color: var(--g-on-band); }
 .portfolio-dialog .about-story-photo { margin: 0; position: relative; min-height: 360px; }
 /* Owner request: the photo spans exactly from the top of the heading to the last line of text, so it fills the column height and crops to fit. */
-.portfolio-dialog .about-story-photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; border: 2px solid var(--g-ink); border-radius: 18px; }
+.portfolio-dialog .about-story-photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 85%; border: 2px solid var(--g-ink); border-radius: 18px; }
 .portfolio-dialog .about-editorial #about-story .case-section, .portfolio-dialog .about-editorial #about-story .case-section p:last-child { margin-bottom: 0; padding-bottom: 0; }
 @media (max-width: 1200px) {
   .portfolio-dialog .about-story-layout { grid-template-columns: 1fr; gap: 24px; }
