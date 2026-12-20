@@ -8,42 +8,36 @@ export const profile: Profile & { media: readonly MediaAsset[] } = {
     {
       "id": "about-original",
       "title": "About me",
-      // Owner-requested rewrite (2026-12-19): same facts as the original about section, clearer wording; the approved role label replaces "Web Developer Intern". Original wording is kept in the private archive.
+      // Owner-supplied About Me text (2026-12-19), used verbatim. Earlier wording is kept in the private archive.
       "blocks": [
         {
           "kind": "paragraph",
           "content": [
-            "I'm a Computer Science student at Oregon State University with a minor in Business Information Systems, graduating in June 2028. I'm drawn to the places where ",
-            { "text": "business, design, and creative work", "emphasis": "strong" },
-            " meet, and I'm looking for ",
-            { "text": "internship and new-grad roles", "emphasis": "strong" },
-            " in ",
-            { "text": "software engineering", "emphasis": "strong" },
-            ", ",
-            { "text": "UX/UI", "emphasis": "strong" },
-            " and ",
-            { "text": "product", "emphasis": "strong" },
-            " where I can ship real products, keep growing as a builder and learn from the teams around me."
+            "Hi, I'm Ally! I'm a Computer Science student at Oregon State University with a minor in Business Information Systems, currently working as a Software Developer Intern at OSU Impact Studio."
           ]
         },
         {
           "kind": "paragraph",
           "content": [
-            "Right now I'm a ",
-            { "text": "Software Developer Intern at OSU Impact Studio", "emphasis": "strong" },
-            ", shipping website updates with Drupal and Figma. Outside of work I've built ",
-            { "text": "award-winning hackathon projects", "emphasis": "strong" },
-            " in computer vision and real-time web apps."
+            "I'm interested in the entire process of bringing an idea to life, from understanding what people need to designing, building, and refining the experience. I find myself constantly noticing little details in everyday products and thinking about how I would improve them."
           ]
         },
         {
           "kind": "paragraph",
           "content": [
-            "I work end to end, from user research and wireframes to React, Python and API integration, and I'm as comfortable in Figma as I am in a codebase. I co-founded ",
-            { "text": "Startup Hub at OSU", "emphasis": "strong" },
-            " and lead a ",
-            { "text": "Design for America", "emphasis": "strong" },
-            " team building a nonprofit website for 300+ daily users."
+            "My curiosity has led me to explore everything from game development, animation, and 3D modeling to artificial intelligence, web development, and graphic design. I enjoy experimenting across different mediums and learning new tools to bring my ideas to life."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "Outside the classroom, you'll often find me competing at hackathons, leading student organizations, or traveling to meet new people and gain different perspectives."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "I'm particularly interested in human-computer interaction, product development, and emerging technologies. I'm currently seeking internship opportunities in product management, product design, UI/UX design, front-end development, and software engineering."
           ]
         }
       ],
@@ -83,19 +77,22 @@ export const profile: Profile & { media: readonly MediaAsset[] } = {
               "kind": "list",
               "items": [
                 [
-                  "Led the full redesign of the Impact Studio website, now live, reworking navigation, homepage hierarchy and content layout so visitors grasp the initiative at a glance."
+                  "Developed and redesigned 11 pages of a production Drupal website using HTML, CSS, and JavaScript, improving responsiveness, accessibility, and navigation."
                 ],
                 [
-                  "Maintain the main site and its subdomains in Drupal, HTML and CSS."
+                  "Engineered reusable front-end components, custom animations, and interactive features to maintain consistency across the website."
                 ],
                 [
-                  "Configure and launch new subdomains for faculty initiatives, from setup to go-live."
+                  "Implemented responsive layouts and WCAG accessibility standards, conducting cross-browser and mobile compatibility testing."
                 ],
                 [
-                  "Turn site traffic data into performance reports that guide UX and content decisions."
+                  "Configured, deployed, and maintained university initiative websites and subdomains, troubleshooting routing, rendering, and content management issues."
                 ],
                 [
-                  "Conduct research and write reports for other Impact Studio initiatives."
+                  "Leveraged AI-assisted development tools, including Claude Code and Codex, to accelerate implementation, evaluate technical approaches, and debug code."
+                ],
+                [
+                  "Collaborated with a cross-functional team to translate technical and stakeholder requirements into functional, maintainable web solutions."
                 ]
               ]
             }
@@ -142,13 +139,16 @@ export const profile: Profile & { media: readonly MediaAsset[] } = {
               "kind": "list",
               "items": [
                 [
-                  "Represent 10,000+ engineering students in faculty discussions and university decisions."
+                  "Represent 10,000+ engineering students in discussions with faculty and university leadership regarding academic policies, student resources, and campus initiatives."
                 ],
                 [
-                  "Manage communications across 50+ student organizations and help allocate $200K+ in organization funding."
+                  "Oversee communications across 50+ student organizations and collaborate with executive leadership to allocate $200K+ in funding."
                 ],
                 [
-                  "Lead the Freshman Board and ESC's creative direction, designing campaigns, merchandise and event materials for Engineers' Week, Donuts with the Dean and Cookies & Clubs."
+                  "Lead and mentor the Freshman Board, delegating responsibilities and coordinating outreach initiatives."
+                ],
+                [
+                  "Direct branding, marketing campaigns, and merchandise production for large-scale College of Engineering events."
                 ]
               ]
             }
@@ -171,7 +171,7 @@ export const profile: Profile & { media: readonly MediaAsset[] } = {
       "verification": {
         "status": "source-preserved",
         "notes": [
-          "Restated from the owner's Community story for this club (owner request, 2026-12-19: list all club positions under Leadership)."
+          "Bullets supplied by the owner on 2026-12-19, used verbatim. Earlier wording is kept in the private archive."
         ]
       }
     },
@@ -189,13 +189,16 @@ export const profile: Profile & { media: readonly MediaAsset[] } = {
               "kind": "list",
               "items": [
                 [
-                  "Co-founded Startup Hub to make entrepreneurship more accessible at OSU, establishing its visual identity, structure and campus partnerships."
+                  "Co-founded a student entrepreneurship organization, establishing its organizational structure, brand identity, and strategic direction."
                 ],
                 [
-                  "Merged with the Entrepreneurship Club to build one community for aspiring founders."
+                  "Helped coordinate a merger with the Entrepreneurship Club to consolidate resources and expand entrepreneurial opportunities at OSU."
                 ],
                 [
-                  "Organized Innovation Jam 2026, venture capital speaker events and storytelling workshops; now planning Innovation Jam 2027."
+                  "Led event operations, budget allocation, branding, and merchandise production for Innovation Jam 2026 in partnership with inventOR."
+                ],
+                [
+                  "Develop programming and campus partnerships that connect aspiring founders with investors, mentors, and industry professionals."
                 ]
               ]
             }
@@ -218,14 +221,14 @@ export const profile: Profile & { media: readonly MediaAsset[] } = {
       "verification": {
         "status": "source-preserved",
         "notes": [
-          "Restated from the owner's Community story for this club (owner request, 2026-12-19: list all club positions under Leadership)."
+          "Bullets supplied by the owner on 2026-12-19, used verbatim. Earlier wording is kept in the private archive."
         ]
       }
     },
     {
       "id": "design-for-america",
       "group": "leadership",
-      "title": "Project Manager & Frontend Developer",
+      "title": "Project Manager & Front-End Developer",
       "organization": "Design for America",
       "dates": "January 2026 - Present",
       "sections": [
@@ -236,13 +239,16 @@ export const profile: Profile & { media: readonly MediaAsset[] } = {
               "kind": "list",
               "items": [
                 [
-                  "Lead an 11-person interdisciplinary team through user research, wireframes, prototyping and implementation."
+                  "Led an 11-person interdisciplinary team through requirements gathering, user research, prototyping, design iterations, and front-end development."
                 ],
                 [
-                  "Translate 50+ stakeholder needs into accessible, user-centered digital experiences."
+                  "Defined and prioritized 50+ stakeholder requirements for a nonprofit website serving a community of 300+ daily users."
                 ],
                 [
-                  "Design for two audiences at once: trust and accessibility for the people using the services, and credibility for donors."
+                  "Developed distinct user journeys for corporate partners, donors, and individuals experiencing homelessness, balancing organizational goals with accessibility."
+                ],
+                [
+                  "Coordinate the implementation of a responsive, mobile-first React website, translating finalized designs into functional front-end components."
                 ]
               ]
             }
@@ -283,13 +289,16 @@ export const profile: Profile & { media: readonly MediaAsset[] } = {
               "kind": "list",
               "items": [
                 [
-                  "Built promotional campaigns, visual branding and merchandise that helped drive 350K+ views."
+                  "Developed digital marketing campaigns, promotional content, and visual branding that collectively generated 350K+ views."
                 ],
                 [
-                  "Handled sponsor outreach and budget-conscious planning to work around funding constraints for a nearly $50K event."
+                  "Conduct sponsor research and outreach, contributing to fundraising and resource planning for a nearly $50K event."
                 ],
                 [
-                  "Coordinated multidisciplinary teams to deliver a 481-participant hackathon."
+                  "Designed and coordinated merchandise production, managing the process from initial illustrations to manufacturer delivery."
+                ],
+                [
+                  "Collaborated with multidisciplinary organizing teams and managed volunteer operations for a 24-hour hackathon attended by 481 participants."
                 ]
               ]
             }
@@ -330,13 +339,16 @@ export const profile: Profile & { media: readonly MediaAsset[] } = {
               "kind": "list",
               "items": [
                 [
-                  "Grow the club's community as Marketing Lead, making AI more approachable for students across disciplines and experience levels."
+                  "Lead marketing strategy, creative direction, and student outreach to expand engagement across academic disciplines."
                 ],
                 [
-                  "As Project Officer after the club's 2025 revival drew 100+ students to its first meeting, led hands-on workshops and wrote NumPy tutorials."
+                  "Helped reestablish the AI Club in 2025, attracting 100+ students to its inaugural meeting."
                 ],
                 [
-                  "Guided member projects ranging from image classification to poker agents and Kaggle competitions."
+                  "Facilitated a 10-week technical workshop series and developed educational materials covering NumPy and machine learning fundamentals."
+                ],
+                [
+                  "Mentored student teams developing computer vision applications, AI agents, and machine learning models through hands-on projects."
                 ]
               ]
             }
@@ -359,124 +371,27 @@ export const profile: Profile & { media: readonly MediaAsset[] } = {
       "verification": {
         "status": "source-preserved",
         "notes": [
-          "Restated from the owner's Community story for this club (owner request, 2026-12-19: list all club positions under Leadership)."
+          "Bullets supplied by the owner on 2026-12-19, used verbatim. Earlier wording is kept in the private archive."
         ]
       }
     }
   ],
+  // Owner-supplied Awards & Recognition list (2026-12-19). Each links to the project page that won it.
+  "awards": [
+    { "id": "quackhacks-2026", "title": "1st Place Overall", "event": "QuackHacks 2026", "projectId": "er-overwatch" },
+    { "id": "quackhacks-2025", "title": "1st Place Overall", "event": "QuackHacks 2025", "projectId": "combocraft" },
+    { "id": "dubhacks-2026", "title": "1st Place SpaceXAI Track", "event": "DubHacks 2026", "projectId": "korbit" },
+    { "id": "cs290-hall-of-fame", "title": "CS 290 Project Hall of Fame", "event": "Oregon State University", "projectId": "afterlife-metro" }
+  ],
+  // Owner-supplied skill categories (2026-12-19), replacing the earlier list; earlier wording is kept in the private archive.
   "skills": [
-    {
-      "id": "skills-0",
-      "title": "Languages",
-      "items": [
-        "Python",
-        "JavaScript",
-        "TypeScript",
-        "C++",
-        "SQL",
-        "MySQL",
-        "MariaDB",
-        "HTML/CSS",
-        "Dart"
-      ],
-      "source": {
-        "repository": "allyytc/allyytc.github.io",
-        "ref": "35ecfec2c43c535ea013e23720ffa6ad73108f10",
-        "path": "index.html",
-        "anchor": "skills"
-      }
-    },
-    {
-      "id": "skills-1",
-      "title": "Frameworks & Libraries",
-      "items": [
-        "React",
-        "Next.js",
-        "Node.js",
-        "Express",
-        "TailwindCSS",
-        "Flutter",
-        "React Native",
-        "PyTorch",
-        "scikit-learn",
-        "Pandas",
-        "NumPy",
-        "OpenCV"
-      ],
-      "source": {
-        "repository": "allyytc/allyytc.github.io",
-        "ref": "35ecfec2c43c535ea013e23720ffa6ad73108f10",
-        "path": "index.html",
-        "anchor": "skills"
-      }
-    },
-    {
-      "id": "skills-2",
-      "title": "Tools & Platforms",
-      "items": [
-        "Git",
-        "Drupal",
-        "WordPress",
-        "phpMyAdmin",
-        "Godot",
-        "Jupyter",
-        "Chrome Extensions API"
-      ],
-      "source": {
-        "repository": "allyytc/allyytc.github.io",
-        "ref": "35ecfec2c43c535ea013e23720ffa6ad73108f10",
-        "path": "index.html",
-        "anchor": "skills"
-      }
-    },
-    {
-      "id": "skills-3",
-      "title": "Design",
-      "items": [
-        "UI/UX Design",
-        "Graphic Design",
-        "UX Research",
-        "Figma",
-        "Canva"
-      ],
-      "source": {
-        "repository": "allyytc/allyytc.github.io",
-        "ref": "35ecfec2c43c535ea013e23720ffa6ad73108f10",
-        "path": "index.html",
-        "anchor": "skills"
-      }
-    },
-    {
-      "id": "skills-4",
-      "title": "Leadership & Soft Skills",
-      "items": [
-        "Project Management",
-        "Team Management",
-        "Public Speaking",
-        "Marketing",
-        "Leadership"
-      ],
-      "source": {
-        "repository": "allyytc/allyytc.github.io",
-        "ref": "35ecfec2c43c535ea013e23720ffa6ad73108f10",
-        "path": "index.html",
-        "anchor": "skills"
-      }
-    },
-    {
-      "id": "skills-5",
-      "title": "Other",
-      "items": [
-        "REST APIs",
-        "Data Structures & Algorithms"
-      ],
-      "source": {
-        "repository": "allyytc/allyytc.github.io",
-        "ref": "35ecfec2c43c535ea013e23720ffa6ad73108f10",
-        "path": "index.html",
-        "anchor": "skills"
-      }
-    }
+    { "id": "skills-0", "title": "Programming Languages", "items": ["Python", "JavaScript", "TypeScript", "C++", "Java", "SQL", "HTML/CSS", "Dart"] },
+    { "id": "skills-1", "title": "Frameworks & Development", "items": ["React", "Next.js", "Node.js", "Express.js", "Tailwind CSS", "Flutter", "React Native", "Drupal", "REST APIs"] },
+    { "id": "skills-2", "title": "AI & Data Science", "items": ["Machine Learning", "Computer Vision", "OpenCV", "MediaPipe", "PyTorch", "scikit-learn", "Pandas", "NumPy", "Matplotlib"] },
+    { "id": "skills-3", "title": "Product & UX Design", "items": ["UX Research", "UI Design", "Wireframing", "Prototyping", "User Flows", "Information Architecture", "Accessibility", "Product Strategy"] },
+    { "id": "skills-4", "title": "Creative & Interactive Design", "items": ["Graphic Design", "Illustration", "2D Animation", "3D Modeling", "Game Development", "Brand Identity", "Figma", "Blender", "Procreate", "Canva", "Godot"] },
+    { "id": "skills-5", "title": "Developer Tools", "items": ["Git", "GitHub", "VS Code", "Jupyter", "Claude Code", "Codex", "MySQL", "MariaDB", "phpMyAdmin", "Chrome Extensions API"] },
+    { "id": "skills-6", "title": "Leadership & Management", "items": ["Project Management", "Team Leadership", "Stakeholder Communication", "Cross-Functional Collaboration", "Marketing", "Public Speaking", "Event Management"] }
   ],
   "links": [
     {

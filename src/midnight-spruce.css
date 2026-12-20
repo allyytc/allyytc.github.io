@@ -256,8 +256,9 @@ h1, h2, h3, h4 { text-wrap: pretty; }
   --g-green: var(--g-accent); --g-green-dark: var(--g-accent-text); --g-terra: var(--g-deco); --g-terra-text: var(--g-accent-text); --g-terra-light: var(--g-accent-on-dark);
   font-family: Nunito, ui-rounded, system-ui, sans-serif; color: var(--g-ink);
   margin: auto; width: min(1600px, 90vw); max-width: none; height: calc(100svh - 64px); max-height: calc(100svh - 64px);
-  background: radial-gradient(#3b2a2012 1.2px, transparent 1.6px) 0 0 / 20px 20px, var(--g-cream);
-  border: 3px solid var(--g-ink); border-radius: 26px; overflow-x: hidden;
+  /* The brown strip sits behind the sticky header so a scroll bounce never shows cream above it. */
+  background: linear-gradient(var(--g-ink), var(--g-ink)) 0 0 / 100% 48px no-repeat, radial-gradient(#3b2a2012 1.2px, transparent 1.6px) 0 0 / 20px 20px, var(--g-cream);
+  border: 3px solid var(--g-ink); border-radius: 26px; overflow-x: hidden; overscroll-behavior: none;
   box-shadow: 0 8px 0 #3b2a2059, 0 26px 60px #0b120e73;
   scrollbar-gutter: auto; scrollbar-width: thin; scrollbar-color: var(--g-sage) transparent;
   animation: game-pop 420ms cubic-bezier(.34, 1.4, .5, 1);
@@ -1136,3 +1137,11 @@ video.video-always-muted::-webkit-media-controls-volume-control-container { disp
 .portfolio-dialog .resume-page-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .portfolio-dialog .resume-sheet { display: block; max-width: 860px; margin: 0 auto; border: 2px solid var(--g-ink); border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 6px 0 var(--g-ink); }
 .portfolio-dialog .resume-sheet img { display: block; width: 100%; height: auto; }
+
+/* About: Awards & Recognition */
+.portfolio-dialog .about-editorial .award-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.portfolio-dialog .about-editorial .award-list li { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 4px 14px; padding: 18px 20px; border: 2px solid var(--g-ink); border-radius: 14px; background: var(--g-box); }
+.portfolio-dialog .about-editorial .award-mark { grid-row: span 2; font-size: 1.6rem; line-height: 1.2; }
+.portfolio-dialog .about-editorial .award-list h4 { margin: 0; color: var(--g-ink); }
+.portfolio-dialog .about-editorial .award-list .project-kind { margin: 2px 0 0; }
+.portfolio-dialog .about-editorial .award-list .text-link { grid-column: 2; justify-self: start; margin-top: 8px; font-weight: 900; }

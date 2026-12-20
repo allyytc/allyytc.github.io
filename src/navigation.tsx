@@ -19,7 +19,7 @@ export function parseRoute(hash:string):{selection:PanelSelection|null;invalid:b
  if(section==='resume')return {selection:{type:'resume'},invalid:parts.length>1}
  if(section==='profiles')return {selection:{type:'about',item:'contact'},invalid:Boolean(parts[1]&&!['github','linkedin'].includes(parts[1]))||parts.length>2}
  if(section==='design')return {selection:{type:'design',...(item==='unwrap'?{item}:{})},invalid:parts.length>2||Boolean(item&&item!=='unwrap')}
- if(section==='about')return {selection:{type:'about',...(item&&['story','experience','leadership','skills','contact'].includes(item)?{item}:{})},invalid:parts.length>2||Boolean(item&&!['story','experience','leadership','skills','contact'].includes(item))}
+ if(section==='about')return {selection:{type:'about',...(item&&['story','experience','leadership','awards','skills','contact'].includes(item)?{item}:{})},invalid:parts.length>2||Boolean(item&&!['story','experience','leadership','awards','skills','contact'].includes(item))}
  if(section==='stickers')return {selection:{type:'stickers'},invalid:parts.length>1}
  return {selection:null,invalid:true}
 }
