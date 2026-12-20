@@ -1140,10 +1140,3 @@ video.video-always-muted::-webkit-media-controls-volume-control-container { disp
 .portfolio-dialog .resume-sheet { display: block; max-width: 860px; margin: 0 auto; border: 2px solid var(--g-ink); border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 6px 0 var(--g-ink); }
 .portfolio-dialog .resume-sheet img { display: block; width: 100%; height: auto; }
 
-/* About: Awards & Recognition: compact cream cards, matching the Skills cards. */
-.portfolio-dialog .about-editorial .award-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 245px)); gap: 14px; }
-.portfolio-dialog .about-editorial .award-list li { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 2px 10px; padding: 14px 16px; border: 2px solid var(--g-ink); border-radius: 14px; background: var(--g-card); box-shadow: 0 4px 0 var(--g-ink); }
-.portfolio-dialog .about-editorial .award-mark { grid-row: span 3; font-size: 1.15rem; line-height: 1.35; }
-:root .portfolio-dialog .about-editorial .award-list h4 { margin: 0; font-size: 16px; line-height: 1.3; color: var(--g-ink); }
-.portfolio-dialog .about-editorial .award-list .project-kind { margin: 0; }
-.portfolio-dialog .about-editorial .award-list .text-link { grid-column: 2; justify-self: start; min-height: 0; margin-top: 6px; font-size: 13px; font-weight: 900; }

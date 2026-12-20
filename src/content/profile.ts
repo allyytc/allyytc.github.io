@@ -376,13 +376,6 @@ export const profile: Profile & { media: readonly MediaAsset[] } = {
       }
     }
   ],
-  // Owner-supplied Awards & Recognition list (2026-12-19). Each links to the project page that won it.
-  "awards": [
-    { "id": "quackhacks-2026", "title": "1st Place Overall", "event": "QuackHacks 2026", "projectId": "er-overwatch" },
-    { "id": "quackhacks-2025", "title": "1st Place Overall", "event": "QuackHacks 2025", "projectId": "combocraft" },
-    { "id": "dubhacks-2026", "title": "1st Place SpaceXAI Track", "event": "DubHacks 2026", "projectId": "korbit" },
-    { "id": "cs290-hall-of-fame", "title": "CS 290 Project Hall of Fame", "event": "Oregon State University", "projectId": "afterlife-metro" }
-  ],
   // Owner-supplied skill categories (2026-12-19), replacing the earlier list; earlier wording is kept in the private archive.
   "skills": [
     { "id": "skills-0", "title": "Programming Languages", "items": ["Python", "JavaScript", "TypeScript", "C++", "Java", "SQL", "HTML/CSS", "Dart"] },

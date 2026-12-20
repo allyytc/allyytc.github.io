@@ -20,7 +20,7 @@ function focus(id: string) { requestAnimationFrame(() => document.getElementById
 // About is the one profile page (owner requests, 2026-12-19): name hero, About Me story, Experience timeline, Leadership timeline (with a link to the Community board), Skills,
 // and Get in Touch (education lives in the hero; its separate band was removed at the owner's request) (contact links, GitHub, resume PDF). `#experience`, `#skills`, `#contact`, `#resume` and the
 // matching room/menu entries open it scrolled to their band (`focus`).
-const aboutBands: Record<string, string> = { story: 'about-story', experience: 'about-experience', leadership: 'about-leadership', awards: 'about-awards', skills: 'about-skills', contact: 'site-connect' }
+const aboutBands: Record<string, string> = { story: 'about-story', experience: 'about-experience', leadership: 'about-leadership', skills: 'about-skills', contact: 'site-connect' }
 const workRoles = profile.experience.filter(role => role.group !== 'leadership'), leadershipRoles = profile.experience.filter(role => role.group === 'leadership')
 function RoleTimeline({ roles }: { roles: typeof profile.experience }) {
   return <section className="career-archive"><ol className="career-timeline">{roles.map(role=><li key={role.id}><span className="timeline-date">{role.dates}</span><h4>{role.title}</h4><p className="project-kind">{role.organization}</p><CaseStudySections sections={role.sections} media={[]} /><ExternalLinks links={role.links ?? []} /></li>)}</ol></section>
@@ -46,7 +46,6 @@ export function AboutExperience({ onNavigate, focus: focusBand }: { onNavigate: 
     </header>
     <section className="panel-band about-story-band" id="about-story" aria-labelledby="about-story-title"><div className="about-story-layout"><div className="about-story-copy"><h3 id="about-story-title" className="about-story-title">About Me</h3><CaseStudySections sections={profile.about.map(section=>({...section,title:undefined}))} media={profile.media} /></div><figure className="about-story-photo"><ResponsiveImage asset={profile.media[0] as ImageAsset} /></figure></div></section>
     <PanelBand id="about-experience" title="Experience"><RoleTimeline roles={workRoles} /></PanelBand>
-    {profile.awards?.length ? <PanelBand id="about-awards" title="Awards &amp; Recognition"><ul className="award-list">{profile.awards.map(award=><li key={award.id}><span className="award-mark" aria-hidden="true">🏆</span><div><h4>{award.title}</h4><p className="project-kind">{award.event}</p></div>{award.projectId&&<a className="text-link" href={`#projects/${award.projectId}`}>View project →</a>}</li>)}</ul></PanelBand> : null}
     {leadershipRoles.length > 0 && <PanelBand id="about-leadership" title="Leadership"><RoleTimeline roles={leadershipRoles} />
       <button type="button" className="primary-link about-community-link" onClick={() => onNavigate('community')}>View Campus &amp; Community →</button></PanelBand>}
     <PanelBand id="about-skills" title="Skills &amp; Tools"><section className="skills-explorer"><div className="skills-grid">{profile.skills.map(group=><section key={group.id}><h3>{group.title}</h3><ul className="skill-buttons">{group.items.map(item=><li key={item}><span className="skill-label">{item}</span></li>)}</ul></section>)}</div></section></PanelBand>
