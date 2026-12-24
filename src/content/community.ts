@@ -5,8 +5,8 @@ const everyOrganization: readonly Organization[] = [
   {
     "id": "esc",
     "title": "Engineering Student Council",
-    "role": "Vice President of Outreach",
-    "dates": "June 2025 - Present",
+    "role": "VP of Marketing",
+    "dates": "2024 - Present",
     "sections": [
       {
         "id": "esc-story",
@@ -2790,7 +2790,7 @@ export const events: readonly (Event & { overview: string; heroMediaId: string }
           {
             "kind": "paragraph",
             "content": [
-              "As Vice President of Outreach, I led the creative direction and marketing for Engineers' Week 2026. My goal was to create a recognizable identity across the week's events while encouraging participation and building a stronger sense of community within the College of Engineering."
+              "As VP of Marketing, I led the creative direction and marketing for Engineers' Week 2026. My goal was to create a recognizable identity across the week's events while encouraging participation and building a stronger sense of community within the College of Engineering."
             ]
           }
         ],

@@ -128,9 +128,9 @@ export const profile: Profile & { media: readonly MediaAsset[] } = {
     {
       "id": "lead-esc",
       "group": "leadership",
-      "title": "Vice President of Outreach",
+      "title": "VP of Marketing",
       "organization": "Engineering Student Council · Oregon State University",
-      "dates": "June 2025 - Present",
+      "dates": "2024 - Present",
       "sections": [
         {
           "id": "lead-esc-points",
