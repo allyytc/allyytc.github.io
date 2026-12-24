@@ -90,7 +90,7 @@ The branch carries a full redesign that is **not published and not yet approved*
 | World and trees | `public/models/midnight-cabin-world-easel-aligned.glb`, `public/models/midnight-spruce-trees.glb` |
 | Room composition and cameras | `src/studio/Studio.tsx`, `cameraViews.ts`, `StudioCamera.tsx` |
 | Saved layout and object registry | `src/studio/layout/layout.json`, `registry.ts`, `apply.ts` |
-| Active resume | `src/content/resume.ts`: `public/files/allychen-resume2028.pdf` (renamed from `-ctnx`, Design for America title updated 2026-12-19; see asset register) |
+| Active resume | `src/content/resume.ts`: `public/files/allychen-resume2028.pdf` (new owner-supplied PDF, 2026-12-23, unchanged bytes; see asset register) |
 | Styles | `src/styles.css`, `src/midnight-spruce.css`; shared type scale in `src/typography.css` |
 
 Editable Blender sources are under `assets/blender/`; derived files and production exports are separate. There are several retained source revisions, not one verified universal rebuild entry point. Consult the relevant asset register and historical repair report before regenerating an export; an older phase script can overwrite newer work.

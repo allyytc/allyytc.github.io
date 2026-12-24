@@ -39,7 +39,13 @@ No additional external assets acquired. All Kenney and Nunito source/license/att
 
 Original baked texture: `assets/blender/textures/studio4a-static-baked.png` (2048²), derived from licensed furniture plus project-authored geometry/materials, not a newly downloaded texture. Web export remains `public/models/desk-studio.glb`. The separate clay architectural study is labelled temporary and is not part of that export. See `PHASE4A_REPORT.md` for evidence and limits. No bunny, paid pack, or unverified artwork was added.
 
-## Owner replacement — 2026-11-19
+## Owner replacement: resume, 2026-12-23 (current)
+
+- Source: `/Users/ally/Downloads/allychen_resume2028.pdf` (no external URL); creator/content owner: Ally Chen, who asked for it to replace the resume on the site. No unrelated reuse permission inferred.
+- Destination: `public/files/allychen-resume2028.pdf`, unchanged bytes, under the name the site already used so every link and download follows it. The PDF it replaces (described in the next section) is in git history at commit `f243256`; `source` notes in `src/content/profile.ts` dated `owner-supplied-2026-11-19` refer to that earlier PDF.
+- Preview: `public/files/allychen-resume2028-preview.png`, page 1 at 170 dpi (1445 × 1870, greyscale PNG). Regenerate it whenever the PDF changes.
+
+## Owner replacement — 2026-11-19 (replaced 2026-12-23)
 
 - Source: `/Users/ally/Downloads/allychen-resume2028-ctnx.pdf` (no external URL); creator/content owner: Ally Chen. Owner supplied and explicitly authorized portfolio use; no public third-party license/version or additional attribution requirement. No unrelated reuse permission inferred.
 - Destination: `public/files/allychen-resume2028.pdf` (originally `allychen-resume2028-ctnx.pdf`, unchanged bytes). Edited 2026-12-19 at the owner’s request: renamed from `allychen-resume2028-ctnx.pdf` to `allychen-resume2028.pdf` (replacing the earlier October PDF of that name, still in git history at commit bc7b858), PDF title metadata set to `allychen-resume2028`, and the Design for America title line changed from “Project Lead & Web Developer” to “Project Manager & Frontend Developer” using the file’s embedded Times New Roman Bold (standard Times Bold for the “F”, which the subset lacked). Nothing else changed; a page pixel diff touched only that line and all links are intact. Preview image `public/files/allychen-resume2028-preview.png` is page 1 of that PDF rendered at 170 dpi (64-colour PNG) for the Resume page; regenerate it whenever the PDF changes. Original: Shared resume record updates every active download. Previous PDF remains recoverable at its original local asset path and is no longer linked by current UI.
