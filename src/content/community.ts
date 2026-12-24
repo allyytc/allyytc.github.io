@@ -3349,4 +3349,4 @@ export const communityOverview: { intro: readonly string[]; media: MediaAsset; e
 
 /** Design for America is work experience, not a club (owner request, 2026-12-22): it is off every leadership list and shown under Experience, with the title the owner uses there. The record above keeps its earlier title. */
 export const organizations = everyOrganization.filter(item => item.id !== 'dfa')
-export const designForAmerica: Organization = { ...everyOrganization.find(item => item.id === 'dfa')!, role: 'Project Manager & Front-End Developer' }
+export const designForAmerica: Organization = { ...everyOrganization.find(item => item.id === 'dfa')!, role: 'Project Manager & Software Developer' }

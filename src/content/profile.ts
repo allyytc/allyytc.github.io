@@ -228,7 +228,7 @@ export const profile: Profile & { media: readonly MediaAsset[] } = {
     {
       "id": "design-for-america",
       "group": "work",
-      "title": "Project Manager & Front-End Developer",
+      "title": "Project Manager & Software Developer",
       "organization": "Design for America",
       "dates": "January 2026 - Present",
       "sections": [
