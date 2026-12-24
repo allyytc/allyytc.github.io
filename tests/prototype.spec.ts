@@ -1,6 +1,6 @@
 import { focusDestination, openQuickView, directDestination } from './navigation'
-import { test, expect } from '@playwright/test'
-import type { Page } from '@playwright/test'
+import { test, expect } from './base'
+import type { Page } from './base'
 import { OrthographicCamera, Vector3 } from 'three'
 import { sceneConfig } from '../src/studio/sceneConfig'
 import { readFile, writeFile } from 'node:fs/promises'
@@ -131,7 +131,7 @@ test('failed model: direct content survives and retry is available', async ({ pa
   await page.getByRole('button', { name: 'Resume', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'My resume.' })).toBeVisible()
   await page.keyboard.press('Escape')
-  for (const name of ['Focus Design Work', 'Focus Community', 'Focus About Me', 'Focus Skills and Experience', 'Focus GitHub', 'Focus LinkedIn', 'Focus Contact']) {
+  for (const name of ['Focus Design Work', 'Focus Leadership', 'Focus About Me', 'Focus Skills and Experience', 'Focus GitHub', 'Focus LinkedIn', 'Focus Contact']) {
     await focusDestination(page,name)
     await expect(page.getByRole('dialog')).toBeVisible()
     await page.keyboard.press('Escape')
@@ -160,7 +160,7 @@ test('named navigation: all measured views, repeated requests and exact reset', 
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await loadStudio(page)
   const { fitCamera } = await import('../src/studio/cameraViews')
-  const items = [['Focus Projects','workstation'], ['Focus Design Work','designCorner'], ['Focus Community','communityPinboard'], ['Focus About Me','aboutPortrait'], ['Focus Skills and Experience','archive'], ['Focus Resume Printer','printer'], ['Focus GitHub','externalLinks'], ['Focus LinkedIn','externalLinks'], ['Focus Contact','externalLinks']] as const
+  const items = [['Focus Projects','workstation'], ['Focus Design Work','designCorner'], ['Focus Leadership','communityPinboard'], ['Focus About Me','aboutPortrait'], ['Focus Skills and Experience','archive'], ['Focus Resume Printer','printer'], ['Focus GitHub','externalLinks'], ['Focus LinkedIn','externalLinks'], ['Focus Contact','externalLinks']] as const
   for (const [label, name] of items) {
     await focusDestination(page,label)
     await page.waitForFunction(name => window.__studioCamera?.view === name && !window.__studioCamera.transitioning, name)
@@ -233,7 +233,7 @@ test('bounded orbit, intended wheel zoom, rapid switching and keyboard reset', a
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(30)
   await page.evaluate(() => window.scrollTo(0, 0))
   await focusDestination(page,'Focus Projects')
-  await focusDestination(page,'Focus Community')
+  await focusDestination(page,'Focus Leadership')
   await focusDestination(page,'Focus About Me')
   await page.waitForFunction(() => window.__studioCamera?.view === 'aboutPortrait' && !window.__studioCamera.transitioning)
   await expect(page.getByRole('dialog')).toBeVisible()
@@ -273,8 +273,8 @@ test('real touch input: native page scrolling, opt-in rotation and pinch', async
   for(let i=1;i<=6;i++) await touch('touchMove', [{x:140-i*5,y,id:0},{x:220+i*5,y,id:1}])
   await touch('touchEnd', [])
   await expect.poll(async () => (await page.evaluate(() => window.__studioCamera!)).zoom).toBeGreaterThan(beforeZoom)
-  await focusDestination(page,'Focus Community','tap')
-  await expect(page.getByRole('heading', { name: 'Involvement', exact: true })).toBeVisible()
+  await focusDestination(page,'Focus Leadership','tap')
+  await expect(page.getByRole('heading', { name: 'Leadership', exact: true }).first()).toBeVisible()
   await page.screenshot({ path: `${evidence}/browser-touch.png`, fullPage: true })
   await context.close()
 })

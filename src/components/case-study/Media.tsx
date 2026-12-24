@@ -33,7 +33,7 @@ export function ScreenshotCarousel({ items, label }: { items: readonly CarouselA
   if (!items.length) return null
   const item = items[active]
   const step = (direction: number) => setActive(index => (index + direction + items.length) % items.length)
-  return <div className="screenshot-carousel" role="region" aria-roledescription="carousel" aria-label={label} onKeyDown={event => {
+  return <div className="screenshot-carousel" role="group" aria-roledescription="carousel" aria-label={label} onKeyDown={event => {
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); event.stopPropagation(); step(event.key === 'ArrowLeft' ? -1 : 1) }
   }}>
     <figure>{item.kind === 'video' ? <div className="screenshot-button screenshot-video"><video key={item.id} className={item.muted ? 'video-always-muted' : undefined} controls preload="metadata" muted={item.muted} onVolumeChange={item.muted ? event => { event.currentTarget.muted = true } : undefined} playsInline poster={item.poster ? url(item.poster) : undefined} aria-label={item.title}><source src={url(item.src)} type={item.mime} /><a href={url(item.src)}>Open {item.title}</a></video></div> : <div className="screenshot-button"><ResponsiveImage key={item.id} asset={item} /></div>}{item.caption && <figcaption>{item.caption}</figcaption>}</figure>
@@ -89,7 +89,7 @@ export function PhotoCarousel({ items, label }: { items: readonly ImageAsset[]; 
     const target = ((element.scrollLeft + direction * Math.round(element.clientWidth * .7)) % width + width) % width
     element.scrollLeft = target < 1 || width - target < 1 ? 0 : target
   }
-  return <div className="photo-carousel" role="region" aria-roledescription="carousel" aria-label={`${label} photo carousel`}
+  return <div className="photo-carousel" role="group" aria-roledescription="carousel" aria-label={`${label} photo carousel`}
     onPointerEnter={event => { if (event.pointerType === 'mouse') setHovered(true) }} onPointerLeave={() => setHovered(false)}
     onFocusCapture={() => setFocused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false) }}
     onKeyDown={event => { if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); event.stopPropagation(); move(event.key === 'ArrowLeft' ? -1 : 1) } }}>
@@ -115,7 +115,7 @@ export function StickerCarousel({ items, label, itemLabel = 'sticker' }: { items
   if (!items.length) return null
   const item = items[index]
   const step = (delta: number) => setIndex(value => (value + delta + items.length) % items.length)
-  return <div className="sticker-carousel" role="region" aria-roledescription="carousel" aria-label={label} onKeyDown={event => {
+  return <div className="sticker-carousel" role="group" aria-roledescription="carousel" aria-label={label} onKeyDown={event => {
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); event.stopPropagation(); step(event.key === 'ArrowLeft' ? -1 : 1) }
   }}>
     <figure>

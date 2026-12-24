@@ -1,31 +1,22 @@
 import type { ReactNode } from 'react'
+import type { ImageAsset } from './case-study/Media'
 
-// The intro box every popup section opens with (same look as the Community "Campus & Community" box):
-// optional photo, title, intro paragraphs and buttons that scroll to sections further down.
-// The buttons only scroll, so they never duplicate a real action elsewhere in the panel.
-export function jumpTo(id: string) {
-  document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
-}
+/** The same photograph in a size made for the head of a page (the originals run to 6 MB). Copies are in public/media/heads. */
+export const headCopy = (asset: ImageAsset, name: 'projects' | 'leadership' | 'about'): ImageAsset => ({ ...asset, src: `media/heads/${name}.webp`, width: undefined, height: undefined })
 
-export function SectionHero({ title, intro = [], media, actions = [], extra }: {
-  title: ReactNode
-  extra?: ReactNode
-  intro?: readonly ReactNode[]
-  media?: ReactNode
-  actions?: readonly { label: string; target: string }[]
-}) {
-  return <header className={`involvement-hero section-hero${media ? '' : ' section-hero--text'}`}>
-    {media && <div className="involvement-hero-photo">{media}</div>}
-    <div className="involvement-hero-copy">
+/** How every page begins: its name, a line or two about it, and a large photograph in the other half, with the top of the work itself still showing below. */
+export function SectionHero({ title, intro = [], media, extra }: { title: ReactNode; intro?: readonly ReactNode[]; media?: ReactNode; extra?: ReactNode }) {
+  return <header className="page-head">
+    <div className="page-head-copy">
       <h3 aria-hidden="true">{title}</h3>{/* visual only: the dialog's hidden h2 already names the section */}
-      {intro.length > 0 && <div className="involvement-hero-intro">{intro.map((paragraph, index) => <p className="panel-intro" key={index}>{paragraph}</p>)}</div>}
+      {intro.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
       {extra}
-      {actions.length > 0 && <div className="involvement-actions">{actions.map((action, index) => <button key={action.target} className={index === 0 ? 'primary-link' : 'secondary-link'} onClick={() => jumpTo(action.target)}>{action.label}</button>)}</div>}
     </div>
+    {media && <div className="page-head-photo">{media}</div>}
   </header>
 }
 
-// A titled, tinted section box (same look as the Community "Events" box).
+/** A titled part of a page. */
 export function PanelBand({ id, title, children, className = '' }: { id: string; title: string; children: ReactNode; className?: string }) {
   return <section className={`panel-band ${className}`.trim()} id={id} aria-labelledby={`${id}-title`}>
     <h3 id={`${id}-title`}>{title}</h3>

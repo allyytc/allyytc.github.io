@@ -10,7 +10,7 @@ export default function EventStory({ event, heading, onBack }: { event: Portfoli
     <header className="beaverhacks-hero" data-event-id={event.id}>
       <ResponsiveImage asset={event.media.find(asset => asset.id === event.heroMediaId) as ImageAsset} eager />
       <div className="beaverhacks-hero-copy">
-        <button className="bh-back" onClick={onBack}>← Back to Community</button>
+        <button className="bh-back" onClick={onBack}>← Back to Leadership</button>
         <h3 ref={heading} tabIndex={-1}>{event.title}</h3>
       </div>
     </header>

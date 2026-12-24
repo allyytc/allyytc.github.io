@@ -1,0 +1,15 @@
+/** The nine: how big and what colour each is, and how its ears stand. Units: a body is about 300 wide, the ground is y = 0 and up is positive. */
+export type Name = 'ember' | 'lint' | 'bristle' | 'sprout' | 'pippin' | 'pebble' | 'doodle' | 'misty' | 'dozy'
+export interface Ear { /** where it grows from */ at: [number, number]; /** its middle line from root to tip */ line: readonly [number, number][]; wide: number; /** hangs down beside the face */ lop?: boolean }
+export interface Build { w: number; h: number; color: string; /** the light ends of the fur */ tip: string; pink: string; /** how long and loose the fur is */ wild: number; pale?: boolean; ears: readonly [Ear, Ear] }
+export const cast: Record<Name, Build> = {
+  ember: { color: '#5b4e49', tip: '#94847b', pink: '#8f716a', w: 132, h: 236, wild: 1.2, pale: true, ears: [{ at: [-40, 206], line: [[0, -16], [-12, 40], [-16, 97]], wide: 66 }, { at: [42, 208], line: [[0, -16], [16, 35], [26, 90]], wide: 64 }] },
+  lint: { color: '#f4e7d4', tip: '#fffaf0', pink: '#f0bfb0', w: 147, h: 196, wild: 1.25, ears: [{ at: [-62, 146], line: [[26, 2], [-26, 4], [-68, -40], [-76, -112]], wide: 68, lop: true }, { at: [62, 146], line: [[-26, 2], [26, 6], [70, -34], [80, -106]], wide: 68, lop: true }] },
+  bristle: { color: '#eacdbd', tip: '#fbeadf', pink: '#e8a493', w: 128, h: 230, wild: 1, ears: [{ at: [-34, 204], line: [[0, -18], [-9, 54], [-5, 135]], wide: 72 }, { at: [42, 200], line: [[-7, -16], [26, 44], [84, 54], [126, 8]], wide: 68 }] },
+  sprout: { color: '#dcd3c6', tip: '#f6f0e6', pink: '#e7bdb0', w: 126, h: 224, wild: 1, ears: [{ at: [-42, 196], line: [[0, -18], [-23, 56], [-39, 142]], wide: 66 }, { at: [36, 200], line: [[0, -18], [9, 58], [7, 146]], wide: 66 }] },
+  pippin: { color: '#edd2b4', tip: '#fdeeda', pink: '#e9b39f', w: 136, h: 222, wild: 1, ears: [{ at: [-54, 188], line: [[4, -18], [-14, 30], [-26, 72]], wide: 82 }, { at: [44, 196], line: [[0, -18], [12, 30], [17, 70]], wide: 80 }] },
+  pebble: { color: '#a39b94', tip: '#d8d1c9', pink: '#cf9f94', w: 128, h: 220, wild: 1, ears: [{ at: [-44, 190], line: [[9, -12], [-30, 40], [-90, 60], [-130, 38]], wide: 64 }, { at: [30, 200], line: [[0, -18], [5, 54], [23, 128]], wide: 66 }] },
+  doodle: { color: '#f3e4c9', tip: '#fff8ea', pink: '#edb5a2', w: 132, h: 218, wild: 1, ears: [{ at: [-56, 180], line: [[14, -7], [-30, 30], [-95, 35], [-142, -4]], wide: 68 }, { at: [2, 204], line: [[16, -14], [-5, 42], [-53, 88], [-97, 98]], wide: 66 }] },
+  misty: { color: '#ccc7c4', tip: '#f1eeec', pink: '#dfb5ac', w: 136, h: 216, wild: 1.15, ears: [{ at: [-50, 188], line: [[0, -18], [-32, 44], [-65, 102]], wide: 66 }, { at: [40, 196], line: [[0, -18], [5, 51], [-2, 121]], wide: 66 }] },
+  dozy: { color: '#bda598', tip: '#e6d5c9', pink: '#d39c8d', w: 153, h: 176, wild: 1.2, ears: [{ at: [-64, 130], line: [[28, 2], [-28, 4], [-76, -40], [-92, -106]], wide: 74, lop: true }, { at: [64, 130], line: [[-28, 2], [28, 6], [74, -34], [94, -102]], wide: 74, lop: true }] },
+}

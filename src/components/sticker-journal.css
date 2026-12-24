@@ -1,0 +1,78 @@
+/* The sticker book: a real journal lying open on a desk. The picture of it is painted in Blender (scripts/rooms/journal.py);
+   --k is the size of one of that picture's pixels on this screen, so everything laid on it lines up exactly. */
+.sticker-book-dialog { width: 100vw; max-width: none; height: 100svh; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: #2a1810; color: #3a2a20; animation: journal-in 420ms ease both; }
+.sticker-book-dialog::backdrop { background: #1b1210; }
+@keyframes journal-in { from { opacity: 0; scale: 1.04; } }
+.sticker-journal { --k: min(100vw / 2060, 100svh / 1180); --plate: url('/painted/journal/wide.webp'); --pw: 2400; --ph: 1500; --x: 405; --y: 235; --w: 1590; --h: 1027; --cx: 1312; --cy: 752; position: absolute; inset: 0; overflow: hidden; }
+.journal-desk { position: absolute; inset: -4%; background: var(--plate) 0 100% / 210% auto; filter: brightness(.82) blur(3px); }
+.journal-plate { position: absolute; left: calc(50% - var(--cx) * var(--k)); top: calc(50% - var(--cy) * var(--k)); width: calc(var(--pw) * var(--k)); height: calc(var(--ph) * var(--k)); background: var(--plate) 0 0 / 100% 100%; }
+.journal-spread { position: absolute; left: calc(var(--x) * var(--k)); top: calc(var(--y) * var(--k)); width: calc(var(--w) * var(--k)); height: calc(var(--h) * var(--k)); perspective: calc(3600 * var(--k)); perspective-origin: 50% 42%; }
+.journal-spread:focus-visible { outline: 3px solid #0a5a96; outline-offset: 4px; }
+.journal-page { position: absolute; left: 0; top: 0; width: 50%; height: 100%; background: var(--plate) calc(var(--x) * var(--k) * -1) calc(var(--y) * var(--k) * -1) / calc(var(--pw) * var(--k)) auto; isolation: isolate; } .journal-page--right { left: 50%; background-position-x: calc((var(--x) + var(--w) / 2) * var(--k) * -1); }
+:is(.journal-page, .journal-sheet) { --view: url('/painted/plates/sky.webp'); --view-at: 50% 60%; --tape: #9fc0c9; }
+.journal-page--cocoa { --view: url('/painted/plates/forest.webp'); --view-at: 14% 50%; --tape: #c98f6f; } .journal-page--sand { --view: url('/painted/plates/meadow.webp'); --view-at: 60% 70%; --tape: #e0bd62; }
+.journal-page--peach { --view: url('/painted/plates/cottage.webp'); --view-at: 30% 40%; --tape: #dd9c86; } .journal-page--sky { --view: url('/painted/plates/stream.webp'); --view-at: 90% 90%; --tape: #8fb48c; }
+
+/* Title: a view in photo corners, and a torn label taped across it. */
+.journal-title { position: absolute; left: 7%; top: 4%; width: 84%; height: 34%; }
+.journal-view { position: absolute; inset: 0 3% 16% 0; rotate: -1.2deg; border: calc(11 * var(--k)) solid #fffaec; background: var(--view) var(--view-at) / cover; box-shadow: 0 calc(3 * var(--k)) calc(9 * var(--k)) #3a24125e, 0 0 1px #3a241280; }
+.journal-view i { position: absolute; width: calc(58 * var(--k)); aspect-ratio: 1; background: linear-gradient(135deg, #5b3a26 0 47%, #452a1a 50%, transparent 50.5%); filter: drop-shadow(0 1px 1px #0005); }
+.journal-view i:nth-child(1) { left: calc(-19 * var(--k)); top: calc(-19 * var(--k)); } .journal-view i:nth-child(2) { right: calc(-19 * var(--k)); top: calc(-19 * var(--k)); rotate: 90deg; }
+.journal-view i:nth-child(3) { right: calc(-19 * var(--k)); bottom: calc(-19 * var(--k)); rotate: 180deg; } .journal-view i:nth-child(4) { left: calc(-19 * var(--k)); bottom: calc(-19 * var(--k)); rotate: 270deg; }
+:root .sticker-journal .journal-title h4 { position: absolute; left: 50%; bottom: 0; translate: -50% 0; rotate: .8deg; margin: 0; padding: .3em 1em .38em; white-space: nowrap; font: 600 max(24px, calc(56 * var(--k)))/1.1 var(--font-display); letter-spacing: 0; color: #3a2618; background: linear-gradient(100deg, #fffaf0, #f6e8c9); clip-path: polygon(0 6%, 9% 0, 23% 5%, 41% 1%, 62% 6%, 80% 0, 100% 5%, 99% 38%, 100% 66%, 98.500% 97%, 82% 94%, 64% 100%, 45% 95%, 26% 100%, 8% 95%, 1% 98%, 1.500% 60%, 0 34%); }
+.sticker-journal .sticker-cutout[data-large] img { width: 122%; height: 122%; margin: -11%; max-width: none; }
+:root .sticker-journal .journal-title h4.is-long { font-size: max(24px, calc(46 * var(--k))); padding-block: .5em .56em; }
+.journal-title::after { content: ''; position: absolute; z-index: 1; left: 50%; bottom: calc(max(18px, 50 * var(--k)) * 1.62); width: calc(150 * var(--k)); height: calc(36 * var(--k)); translate: -50% 0; rotate: -2.5deg; opacity: .84; background: repeating-linear-gradient(115deg, #fff5 0 calc(7 * var(--k)), transparent 0 calc(17 * var(--k))), var(--tape); clip-path: polygon(0 0, 2% 18%, 0 34%, 2% 52%, 0 70%, 2% 86%, 0 100%, 100% 100%, 98% 84%, 100% 68%, 98% 50%, 100% 32%, 98% 16%, 100% 0); }
+
+/* Stickers stay flat, sharp and whole; only the light of the page passes over them. */
+.sticker-journal .sticker-cutout { position: absolute; margin: 0; }
+.sticker-journal .sticker-cutout img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 calc(4 * var(--k)) calc(4 * var(--k)) #3a24126b); transition: scale 180ms ease-out; }
+.sticker-journal .sticker-cutout[data-sticker-id^="startup-hub-stickers/"] img { filter: url(#sticker-artwork-white-border) drop-shadow(0 calc(4 * var(--k)) calc(4 * var(--k)) #3a24126b); }
+.sticker-journal .sticker-outline-definitions { position: absolute; pointer-events: none; }
+@media (hover: hover) { .journal-page .sticker-cutout:hover { z-index: 3; } .journal-page .sticker-cutout:hover img { scale: 1.05; } }
+.journal-curve { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; background: linear-gradient(270deg, #cbb18c 0, #e8d9bd 5%, #faf3e4 12%, #fff 20%); }
+.journal-curve--right { background: linear-gradient(90deg, #d3b68e 0, #f3e6cd 3%, #fff 8%); }
+
+/* The turning page. */
+.journal-turn { --n: 9; position: absolute; left: 50%; top: 0; width: calc(50% / var(--n)); height: 100%; transform-style: preserve-3d; z-index: 4; pointer-events: none; }
+.journal-strip { position: absolute; left: 100%; top: 0; width: 100%; height: 100%; transform-origin: 0 50%; transform-style: preserve-3d; animation: journal-bend 860ms linear both; }
+.journal-strip--root { left: 0; animation: journal-over 860ms linear both; }
+.journal-face { position: absolute; inset: 0 -1.4px 0 0; overflow: hidden; backface-visibility: hidden; background: #f8e8c8; }
+.journal-face--back { transform: rotateY(180deg); inset: 0 -1.4px 0 0; }
+.journal-face::after { content: ''; position: absolute; inset: 0; background: #6b482a30; animation: journal-shade 860ms linear both; }
+.journal-face--back::after { background: #6b482a24; }
+.journal-sheet { position: absolute; top: 0; width: calc(var(--n) * 100%); height: 100%; background: var(--plate) calc((var(--x) + var(--w) / 2) * var(--k) * -1) calc(var(--y) * var(--k) * -1) / calc(var(--pw) * var(--k)) auto; }
+.journal-sheet--left { background-position-x: calc(var(--x) * var(--k) * -1); }
+.journal-turn-shade { position: absolute; top: 0; left: calc(var(--n) * -100%); width: calc(var(--n) * 200%); height: 100%; background: linear-gradient(90deg, transparent 4%, #2a160c40 42% 58%, transparent 96%); animation: journal-shade 860ms ease both; }
+.journal-turn[data-direction=backward] :is(.journal-strip, .journal-face::after, .journal-turn-shade), .journal-turn[data-direction=backward] .journal-face::after { animation-direction: reverse; }
+@keyframes journal-over { 0% { transform: rotateY(0); } 14% { transform: rotateY(-7deg); } 34% { transform: rotateY(-52deg); } 58% { transform: rotateY(-124deg); } 80% { transform: rotateY(-167deg); } 100% { transform: rotateY(-180deg); } }
+@keyframes journal-bend { 0% { transform: rotateY(0); } 16% { transform: rotateY(-5.5deg); } 34% { transform: rotateY(-4deg); } 56% { transform: rotateY(5deg); } 78% { transform: rotateY(4deg); } 100% { transform: rotateY(0); } }
+@keyframes journal-shade { 0%, 100% { opacity: 0; } 45% { opacity: 1; } }
+
+/* Corners to turn by, and paper tabs along the edge. */
+.journal-corner { position: absolute; left: calc((var(--x) + var(--w)) * var(--k) - 48px); top: calc((var(--y) + var(--h)) * var(--k) - 48px); width: 48px; height: 48px; padding: 0; border: 0; cursor: pointer; background: none; z-index: 3; }
+.journal-corner::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, transparent 50%, #7a573080 51%, #e9d3a6 56%, #fff6de 78%, #e6cf9f); clip-path: polygon(0 100%, 100% 0, 100% 100%); transition: scale 160ms; transform-origin: 100% 100%; scale: .72; }
+.journal-corner:is(:hover, :focus-visible)::before { scale: 1; } .journal-corner:focus-visible { outline: 3px solid #0a5a96; outline-offset: 2px; }
+.journal-corner--back { left: calc(var(--x) * var(--k)); transform: scaleX(-1); }
+.sticker-book-tabs { position: absolute; left: calc(2028 * var(--k)); top: calc(452 * var(--k)); width: calc(232 * var(--k)); display: grid; gap: calc(12 * var(--k)); }
+.journal-tab { --paper: #cfe0e2; position: relative; height: calc(146 * var(--k)); min-height: 44px; padding: 0 calc(12 * var(--k)) 0 calc(20 * var(--k)); border: 0; cursor: pointer; text-align: left; font: 500 max(16px, calc(29 * var(--k)))/1.15 var(--font-family); color: #33231a; background: linear-gradient(90deg, #3a241266, transparent 12%), linear-gradient(180deg, #fff5, transparent 30% 80%, #3a241220), var(--paper); border-radius: 0 calc(20 * var(--k)) calc(17 * var(--k)) 0; box-shadow: calc(2 * var(--k)) calc(5 * var(--k)) calc(10 * var(--k)) #1d0f088c, inset -1px -1px 0 #3a24122e; transform-origin: 0 50%; transition: translate 200ms cubic-bezier(.3, 1.5, .5, 1); translate: calc(-20 * var(--k)) 0; }
+.journal-tab--cocoa { --paper: #dcae8c; } .journal-tab--sand { --paper: #efd58d; } .journal-tab--peach { --paper: #f0bda8; } .journal-tab--sky { --paper: #b9d1a9; }
+.journal-tab:is(:hover, [aria-selected=true]) { translate: 0 0; } .journal-tab[aria-selected=true] { text-decoration: underline 2px #33231a80; text-underline-offset: .22em; }
+.journal-tab:focus-visible { outline: 3px solid #fff6de; outline-offset: 2px; } .journal-tab .press-ripple { display: none; }
+:root .sticker-journal .sticker-book-close { position: absolute; z-index: 6; right: max(16px, env(safe-area-inset-right)); top: max(16px, env(safe-area-inset-top)); display: grid; place-items: center; width: 46px; height: 46px; padding: 10px; border: 0; border-radius: 50%; background: #fbf1d3; color: #3a2a20; cursor: pointer; box-shadow: 0 2px 0 #c7a76d, 0 8px 18px -4px #120c0acc; }
+.sticker-book-close:focus-visible { outline: 3px solid #0a5a96; outline-offset: 3px; box-shadow: 0 0 0 3px #fff6de; } .sticker-book-close svg { width: 24px; height: 24px; }
+
+/* Tall windows: one page, tabs beneath it. */
+@media (max-aspect-ratio: 9/10) {
+  .sticker-journal { --k: min(100vw / 1172, (100svh - 196px) / 1770); --plate: url('/painted/journal/tall.webp'); --pw: 1200; --ph: 2320; --x: 72; --y: 350; --w: 978; --h: 1618; }
+  .journal-desk { background-size: cover; background-position: 50% 100%; filter: brightness(.9) blur(2px); }
+  .journal-plate { left: calc(50% - 586 * var(--k)); top: calc(-262 * var(--k)); }
+  .journal-page--right { left: 0; width: 100%; background-position-x: calc(var(--x) * var(--k) * -1); }
+  .journal-turn { left: 0; width: calc(100% / var(--n)); } .journal-turn-shade { left: 0; width: calc(var(--n) * 100%); }
+  .journal-sheet, .journal-sheet--left { background-position-x: calc(var(--x) * var(--k) * -1); }
+  .journal-title { left: 8%; top: 2.500%; width: 84%; height: 23%; }
+  .sticker-book-tabs { left: calc(24 * var(--k)); top: calc(2040 * var(--k)); width: calc(1130 * var(--k)); grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .journal-tab { grid-column: span 3; height: 46px; padding: 2px 10px; text-align: center; font-size: 16px; border-radius: 4px 4px 11px 10px; translate: 0 0; background: linear-gradient(180deg, #3a241255, transparent 16%), var(--paper); } .journal-tab:first-child { grid-column: span 6; }
+  .journal-tab:is(:hover, [aria-selected=true]) { translate: 0 2px; }
+}
+@media (prefers-reduced-motion: reduce) { .sticker-book-dialog, .sticker-journal * { animation: none !important; transition: none !important; } }

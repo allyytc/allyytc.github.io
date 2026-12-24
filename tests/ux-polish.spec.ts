@@ -1,5 +1,5 @@
-import { test, expect } from '@playwright/test'
-import type { Page } from '@playwright/test'
+import { test, expect } from './base'
+import type { Page } from './base'
 import { openQuickView, directDestination } from './navigation'
 const evidence='docs/portfolio/evidence/phase7b/regression'
 async function ready(page:Page){await page.goto('/');await page.waitForFunction(()=>Boolean(window.__studioMetrics?.triangles))}
@@ -8,7 +8,7 @@ test('collapsed Quick View keeps the studio clear; every direct destination work
  await ready(page);const trigger=page.getByRole('button',{name:'Studio Menu',exact:false});await expect(trigger).toHaveAttribute('aria-expanded','false');await expect(page.getByRole('navigation',{name:'Quick View destinations'})).toBeHidden();await expect(page.locator('.studio-destinations,.action-card')).toHaveCount(0);await shot(page,'home-desktop')
  const initial=await page.evaluate(()=>window.__studioCamera!)
  await openQuickView(page);await expect(page.getByRole('navigation',{name:'Quick View destinations'}).getByRole('button')).toHaveCount(11);await shot(page,'quick-view-expanded')
- for(const [destination,title] of [['Projects','Selected projects.'],['Design','Design work · Unwrap'],['Community','Involvement'],['About','About me'],['Experience','Skills & experience'],['Skills','Skills & experience'],['Resume','My resume.'],['Contact','Get in touch'],['Sticker book','The sticker book'],['GitHub','Around the web'],['LinkedIn','Around the web']]){
+ for(const [destination,title] of [['Projects','Selected projects.'],['Design','Design work · Unwrap'],['Leadership','Leadership'],['About','About me'],['Experience','Skills & experience'],['Skills','Skills & experience'],['Resume','My resume.'],['Contact','Get in touch'],['Sticker book','The sticker book'],['GitHub','Around the web'],['LinkedIn','Around the web']]){
   await directDestination(page,destination);await expect(page.locator('#panel-title')).toHaveText(title);await expect(trigger).toHaveAttribute('aria-expanded','false');if(destination==='Skills')await expect(page.getByRole('button',{name:'Skills',exact:true})).toHaveAttribute('aria-pressed','true')
   const current=await page.evaluate(()=>window.__studioCamera!);current.position.forEach((v,i)=>expect(v).toBeCloseTo(initial.position[i],3));await page.keyboard.press('Escape');await expect(trigger).toBeFocused()
  }
@@ -22,12 +22,12 @@ test('case-study return restores list scroll; sticky back and section navigation
  await ready(page);await directDestination(page,'Projects');await page.getByRole('button',{name:'All projects',exact:true}).click();const card=page.getByRole('button',{name:"View Afterlife Metro →",exact:true});await card.scrollIntoViewIfNeeded();const before=await page.getByRole('dialog').evaluate(n=>n.scrollTop);await card.click();await page.getByRole('button',{name:'Back to Projects',exact:false}).click();await expect(card).toBeFocused();expect(await page.getByRole('dialog').evaluate(n=>n.scrollTop)).toBeCloseTo(before,0)
  await page.getByRole('button',{name:'View Corvallis Daytime Drop-In Center Website →',exact:true}).click();await page.getByRole('navigation',{name:'Case study sections'}).getByRole('button',{name:'Design Process',exact:true}).click();await expect.poll(async()=>{const h=await page.getByRole('heading',{name:'Design Process',exact:true}).boundingBox();const n=await page.getByRole('navigation',{name:'Case study sections'}).boundingBox();return Math.abs(h!.y-n!.y-n!.height-20)}).toBeLessThan(35)
  const heading=await page.getByRole('heading',{name:'Design Process',exact:true}).boundingBox();const nav=await page.getByRole('navigation',{name:'Case study sections'}).boundingBox();expect(heading!.y).toBeGreaterThanOrEqual(nav!.y+nav!.height-1);await expect(page.getByRole('button',{name:'Back to Projects',exact:false})).toBeInViewport();await shot(page,'project-sticky-navigation')
- await page.keyboard.press('Escape');await directDestination(page,'Community');await page.locator('#community-card-esc').click();await page.getByRole('button',{name:"Engineers' Week '26 →",exact:true}).click();await page.getByRole('button',{name:'Back to Community',exact:false}).click();await expect(page.locator('#community-card-esc')).toBeFocused();await expect(page.locator('#community-card-esc')).toHaveAttribute('aria-pressed','true')
+ await page.keyboard.press('Escape');await directDestination(page,'Leadership');await page.locator('#community-card-esc').click();await page.getByRole('button',{name:"Engineers' Week '26 →",exact:true}).click();await page.getByRole('button',{name:'Back to Leadership',exact:false}).click();await expect(page.locator('#community-card-esc')).toBeFocused();await expect(page.locator('#community-card-esc')).toHaveAttribute('aria-pressed','true')
 })
 test('desktop content evidence preserves media and distinct layouts',async({page})=>{
  await ready(page);await directDestination(page,'Projects');await page.getByRole('button',{name:'View KO.rbit →',exact:true}).click();await page.locator('.case-hero img').evaluate(async n=>{await (n as HTMLImageElement).decode()});await shot(page,'projects-desktop');await page.keyboard.press('Escape')
  await directDestination(page,'Design');await page.getByRole('button',{name:'View Unwrap →',exact:true}).click();await page.locator('.case-hero img').evaluate(async n=>{await (n as HTMLImageElement).decode()});await shot(page,'unwrap-desktop');await page.keyboard.press('Escape')
- await directDestination(page,'Community');await page.locator('.event-card').first().scrollIntoViewIfNeeded();await page.locator('.involvement-hero img').first().evaluate(async n=>{await (n as HTMLImageElement).decode()});await shot(page,'community-desktop');await page.keyboard.press('Escape')
+ await directDestination(page,'Leadership');await page.locator('.event-card').first().scrollIntoViewIfNeeded();await page.locator('.involvement-hero img').first().evaluate(async n=>{await (n as HTMLImageElement).decode()});await shot(page,'community-desktop');await page.keyboard.press('Escape')
  await directDestination(page,'Experience');await shot(page,'experience-desktop')
 })
 test.describe('touch layouts',()=>{

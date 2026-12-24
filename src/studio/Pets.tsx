@@ -86,8 +86,6 @@ export default function Pets({ reducedMotion, blocked, low }: { reducedMotion: b
   const animate = !reducedMotion && !blocked
   useEffect(() => {
     if (!animate) { invalidate(); return }
-    const timer = window.setInterval(() => { if (!document.hidden) invalidate() }, low ? 66 : 33)
-    return () => clearInterval(timer)
   }, [animate, low, invalidate])
 
   useFrame((_, delta) => {

@@ -103,7 +103,6 @@ export const editableObjects: readonly EditableObject[] = [
   { id: 'experienceVolume', label: 'Experience volume', group: 'Details', nodes: ['ExperienceVolume'], kind: 'surface', exempt: true, view: 'archive' },
   { id: 'github', label: 'GitHub plaque', group: 'Signage', nodes: ['ExternalGitHub'], kind: 'surface', exempt: true, view: 'externalLinks' },
   { id: 'linkedin', label: 'LinkedIn plaque', group: 'Signage', nodes: ['ExternalLinkedIn'], kind: 'surface', exempt: true, view: 'externalLinks' },
-  { id: 'signpost', label: 'Front-field signpost', group: 'Signage', nodes: ['#Front field signpost'], kind: 'outdoor', scale: [.5, 1.3] },
 ]
 /** Phase 7F: nothing is locked any more. Entries may still set `locked` to require an explicit Unlock in the editor. */
 export const lockedStructures = [] as readonly string[]

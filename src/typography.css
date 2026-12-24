@@ -1,15 +1,23 @@
 /* Shared responsive type scale for the studio and its HTML-only portfolio.
-   Desktop: 56 / 40 / 28 / 22 / 18 / 14. Phone: 36 / 30 / 24 / 20 / 17 / 14. */
+   Desktop: 48 / 34 / 28 / 21 / 18 / 16. Phone: 36 / 30 / 24 / 20 / 17 / 16. Nothing is smaller than 16px (owner request, 2026-12-22). */
+/* Alegreya Sans for everything one reads or presses; Cormorant only for headings of 24px and up. Both OFL, served locally. */
+@font-face { font-family: 'Cormorant'; src: url('/fonts/Cormorant.woff2') format('woff2'); font-weight: 300 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Cormorant'; src: url('/fonts/Cormorant-Italic.woff2') format('woff2'); font-weight: 300 700; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Alegreya Sans'; src: url('/fonts/AlegreyaSans-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Alegreya Sans'; src: url('/fonts/AlegreyaSans-Italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Alegreya Sans'; src: url('/fonts/AlegreyaSans-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Alegreya Sans'; src: url('/fonts/AlegreyaSans-Bold.woff2') format('woff2'); font-weight: 700 900; font-style: normal; font-display: swap; }
 :root {
-  --font-family: Nunito, ui-rounded, system-ui, sans-serif;
+  --font-family: 'Alegreya Sans', 'Gill Sans', 'Trebuchet MS', sans-serif;
+  --font-display: Cormorant, 'Iowan Old Style', Palatino, Georgia, serif;
   --page-title-size: 36px;
   --section-title-size: 30px;
   --h3-font-size: 24px;
   --h4-font-size: 20px;
   --body-text-size: 17px;
-  --small-text-size: 14px;
-  --eyebrow-size: 14px;
-  --body-font-weight: 600;
+  --small-text-size: 16px;
+  --eyebrow-size: 16px;
+  --body-font-weight: 400;
   --ui-note: var(--small-text-size);
   --ui-body: var(--body-text-size);
   --ui-title: var(--h4-font-size);
@@ -18,20 +26,20 @@
 }
 @media (min-width: 761px) {
   :root {
-    --page-title-size: 56px;
-    --section-title-size: 40px;
+    --page-title-size: 48px;
+    --section-title-size: 34px;
     --h3-font-size: 28px;
-    --h4-font-size: 22px;
+    --h4-font-size: 21px;
     --body-text-size: 18px;
   }
 }
-body, .text-portfolio { font-family: var(--font-family); font-size: var(--body-text-size); font-weight: var(--body-font-weight); line-height: 1.75; }
+body, .text-portfolio { font-family: var(--font-family); font-size: var(--body-text-size); font-weight: var(--body-font-weight); line-height: 1.6; }
 
 /* H1 scale: destination heroes and full-story titles, regardless of their DOM level. */
 .portfolio-dialog :is(#panel-title, .involvement-hero-copy h3, .case-header > h3, .community-detail > h3, .media-detail > h3, .beaverhacks-hero-copy h3) {
-  font-family: var(--font-family);
+  font-family: var(--font-display);
   font-size: var(--page-title-size);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.1;
   letter-spacing: -.02em;
   overflow-wrap: anywhere;
@@ -41,9 +49,9 @@ body, .text-portfolio { font-family: var(--font-family); font-size: var(--body-t
 
 /* H2 scale: top-level bands and the sections within a case study. */
 :root .portfolio-dialog .dialog-body :is(.panel-band > h3, .involvement-events > h3, .involvement-contact > h3, .case-section > h4, .case-related > h4, .education-card > h3, .bh-contact h4, .event-design-title) {
-  font-family: var(--font-family);
+  font-family: var(--font-display);
   font-size: var(--section-title-size);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.15;
   letter-spacing: -.015em;
   overflow-wrap: anywhere;
@@ -51,9 +59,9 @@ body, .text-portfolio { font-family: var(--font-family); font-size: var(--body-t
 
 /* H3 scale: club roles, project groups, skill groups and featured entries. */
 :root .portfolio-dialog .dialog-body :is(.org-panel-title, .career-timeline > li > h4, .project-group-title, .skills-grid > section > h3, .unwrap-card > h3, .pending-case > h4, .bh-role-columns .case-section > h4) {
-  font-family: var(--font-family);
+  font-family: var(--font-display);
   font-size: var(--h3-font-size);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.2;
   letter-spacing: -.01em;
   overflow-wrap: anywhere;
@@ -63,7 +71,7 @@ body, .text-portfolio { font-family: var(--font-family); font-size: var(--body-t
 :root .portfolio-dialog .dialog-body :is(.project-tile h4, .event-card > strong, .org-tab > strong, .education-card h4, .career-timeline .case-section h4, .media-card > strong) {
   font-family: var(--font-family);
   font-size: var(--h4-font-size);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
@@ -71,7 +79,7 @@ body, .text-portfolio { font-family: var(--font-family); font-size: var(--body-t
 :root .portfolio-dialog .dialog-body :is(p:not([class]), li:not([class]), .panel-intro, .case-overview, .case-section p, .case-section li, .project-tile-summary, .event-card-desc, .education-card p, .current-role, .featured-unwrap small, .empty-state, .media-unavailable) {
   font-size: var(--body-text-size);
   font-weight: var(--body-font-weight);
-  line-height: 1.75;
+  line-height: 1.6;
 }
 :root .portfolio-dialog .dialog-body :is(.timeline-date, .gallery-count, figcaption, .project-tile-kind, .project-kind, .skill-label, .tags li, .org-panel-name, .org-tab small, .org-photo-counter, .prototype-note, .verification-note, .status-pill, .panel-chip, .case-awards li, .featured-unwrap > span, .sticker-carousel-controls span) {
   font-size: var(--small-text-size);
@@ -80,16 +88,13 @@ body, .text-portfolio { font-family: var(--font-family); font-size: var(--body-t
 :root .portfolio-dialog .dialog-body :is(p, span).eyebrow { font-size: var(--eyebrow-size); line-height: 1.5; }
 :root .portfolio-dialog :is(.section-tabs a, .home-pill, .panel-categories button, .case-section-nav button, .story-jumps a, .text-link, .panel-link, .org-panel-ctas .text-link, .event-card-more, .bh-back, .lightbox-toolbar, .image-lightbox nav button) { font-size: var(--small-text-size); }
 
-/* Studio chrome uses the same supporting-text size. Icons keep their own dimensions. */
-:root .midnight-cabin :is(.studio-meta .eyebrow, .studio-meta .role-label, .quick-view-description, .quick-view-settings label, .directory-resources a, .quick-view-grid :is(button, a) small, .site-footer, .site-footer a, .camera-hint span, .stage-corner) { font-size: var(--small-text-size); }
-:root .midnight-cabin .quick-view-grid :is(button, a) strong { font-size: var(--body-text-size); }
-:root .midnight-cabin .quick-view-heading p { font-family: var(--font-family); font-size: var(--h4-font-size); font-weight: 800; line-height: 1.25; }
-
 /* The generated text portfolio loads this same stylesheet, without React or WebGL. */
-.text-portfolio :is(h1, h2, h3, h4) { font-family: var(--font-family); font-weight: 800; overflow-wrap: anywhere; }
+.text-portfolio :is(h1, h2, h3, h4) { font-family: var(--font-family); font-weight: 600; overflow-wrap: anywhere; }
 .text-portfolio h1 { font-size: var(--page-title-size); line-height: 1.1; }
 .text-portfolio h2 { font-size: var(--section-title-size); line-height: 1.15; }
 .text-portfolio h3 { font-size: var(--h3-font-size); line-height: 1.2; }
 .text-portfolio h4 { font-size: var(--h4-font-size); line-height: 1.25; }
 .text-portfolio figcaption { font-size: var(--small-text-size); line-height: 1.5; }
-.text-portfolio :is(p, li, a, figcaption) { overflow-wrap: anywhere; }
+.text-portfolio :is(p, li, a, figcaption) { overflow-wrap: anywhere; } .text-portfolio :is(p, li) { max-width: 56ch; }
+
+:root .midnight-cabin :is(h1, h2, h3), .text-portfolio :is(h1, h2, h3) { font-family: var(--font-display); font-weight: 600; }

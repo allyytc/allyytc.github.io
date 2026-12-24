@@ -1,7 +1,7 @@
 import type { Organization, Event, MediaAsset } from './schema'
 // Organization prose and role labels updated from owner-supplied wording on 2026-12-18.
 // Original wording remains in the pinned references; see CONTENT_INVENTORY.md for the change record.
-export const organizations: readonly Organization[] = [
+const everyOrganization: readonly Organization[] = [
   {
     "id": "esc",
     "title": "Engineering Student Council",
@@ -3346,3 +3346,7 @@ export const communityOverview: { intro: readonly string[]; media: MediaAsset; e
     }
   ]
 }
+
+/** Design for America is work experience, not a club (owner request, 2026-12-22): it is off every leadership list and shown under Experience, with the title the owner uses there. The record above keeps its earlier title. */
+export const organizations = everyOrganization.filter(item => item.id !== 'dfa')
+export const designForAmerica: Organization = { ...everyOrganization.find(item => item.id === 'dfa')!, role: 'Project Manager & Front-End Developer' }

@@ -23,3 +23,9 @@ Use React, strict TypeScript, Vite, React Three Fiber and Blender-authored asset
 Work only in `allyytc/portfolio`; the original repository and live domain are read-only. Budget is $0. Record asset licensing and attribution before adding assets; verify existing third-party reuse rights before publication. Do not commit, push, deploy, configure hosting/DNS or publish unless separately authorized within the repository safeguards. New task scope comes from the current owner request and `AGENTS.md`.
 
 See [CURRENT_STATE.md](CURRENT_STATE.md) for implementation facts and known limits, rather than accumulating implementation history here.
+
+## Change of direction (owner message, 2026-12-22, received during the run)
+
+> Change of direction: the open cutaway cabin doesn't fit after the opening scene. Replace it with a complete painted cottage in the clearing (like 5.webp). Keep the bunny's burrow outside, beside the path near the cottage door. At the end of the scroll the bunny hops to the door and nudges it open, then hops back and dives into its burrow as the camera goes through the doorway into a fully enclosed cozy room. The room keeps every current clickable item (desk, community board, easel, sticker book, printer, links). Skip intro goes straight inside, and Resume and Contact stay reachable throughout. Include a way to step back outside and see the cottage, with the bunny peeking from its hole. Update the brief and progress notes, finish your current step safely, then plan this before building it.
+
+This replaces every earlier line about the open cutaway cabin, the overview from outside, and "the burrow as the cabin is revealed".

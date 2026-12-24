@@ -1,0 +1,14 @@
+{
+  "skyDeep": "#02529d", "sky": "#0a74bd", "skyLight": "#2f9fd0", "skyPale": "#b4d9dc",
+  "cloudGlow": "#fff3cf", "cloudLight": "#fae7b8", "cloudWarm": "#e6d5b0", "cloudMid": "#c0c8bd", "cloudShade": "#99b6bd", "cloudDeep": "#75a9c1",
+  "leafGlow": "#d9df74", "leafLight": "#adb642", "leaf": "#7f9f43", "leafMid": "#54803f", "leafDeep": "#2f6048", "leafShadow": "#1f3f42",
+  "hazeTeal": "#489d8c", "hazeBlue": "#497f93", "hazeLight": "#a5d0bb", "dusk": "#223c4f", "night": "#1a2b36", "nightDeep": "#131f27",
+  "barkLit": "#d98f55", "bark": "#6e5a42", "barkDeep": "#33312c", "barkCool": "#2b4b5c",
+  "woodLight": "#d3a066", "wood": "#a86f42", "woodDeep": "#6b4029", "woodShadow": "#3f2a26",
+  "roofLight": "#c9674a", "roof": "#a1452f", "roofDeep": "#6e2c27",
+  "stoneLight": "#d8cfae", "stone": "#9a9c86", "stoneDeep": "#5f6f6a",
+  "path": "#c79c70", "pathLight": "#ecc79a", "waterLight": "#e8f3ea", "water": "#5ba6b4", "waterDeep": "#2b6f86",
+  "gold": "#f4dc80", "goldDeep": "#d1a03f", "firefly": "#ffe89a",
+  "flowerWhite": "#fdf8e8", "flowerBlue": "#8cb1ea", "flowerBlueDeep": "#557fc4", "flowerPink": "#e9a9a4", "flowerRed": "#d9603f",
+  "cream": "#fdf6e3", "paper": "#f7ecd0", "paperShade": "#e9dab4", "ink": "#22353b", "inkSoft": "#46585a", "inkLeaf": "#2d5240"
+}

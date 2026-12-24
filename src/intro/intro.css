@@ -1,0 +1,26 @@
+.intro { position: fixed; inset: 0; z-index: 20; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; color: var(--cloud-glow); }
+.intro::-webkit-scrollbar { display: none; }
+.intro:focus { outline: none; }
+.intro-stage { position: sticky; top: 0; height: 100%; overflow: hidden; }
+.intro-track { height: 980%; }
+/* Behind the loading screen there is nothing to scroll through yet. */
+.intro[data-ready='false'] { overflow: hidden; }
+.intro-caption { position: absolute; inset: 11% 0 auto; margin: 0; padding: 0 24px; text-align: center; opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .9s cubic-bezier(.2, .7, .2, 1); pointer-events: none; text-shadow: 0 1px 2px #0f2230b0, 0 2px 22px #12303fb8; }
+/* The bright clearing needs a firmer shadow behind the thin letters. */
+.intro-line { text-shadow: 0 1px 1px #0f2230d9, 0 2px 7px #0f2230b3, 0 4px 34px #12303fcc; }
+.intro[data-step='start'] .intro-title, .intro[data-step='forest'] .intro-forest, .intro[data-step='welcome'] .intro-welcome { opacity: 1; transform: none; }
+:root .midnight-cabin .intro-title h1 { margin: 0; font: 500 clamp(66px, 10.4vw, 148px)/.86 var(--font-display); letter-spacing: -.025em; color: inherit; }
+.intro-title p { margin: 24px 0 0; font: 500 clamp(18px, 1.5vw, 22px)/1.4 var(--font-family); letter-spacing: .04em; }
+.intro-line { font: 600 clamp(40px, 5.400vw, 76px)/1.1 var(--font-display); }
+.top-links { position: absolute; z-index: 5; top: max(16px, env(safe-area-inset-top)); right: 18px; display: flex; gap: 8px; }
+.top-links button { min-height: 44px; padding: 7px 16px; border: 0; border-radius: 8px; background: var(--page); color: var(--ink); font: 500 18px/1.2 var(--font-family); cursor: pointer; box-shadow: 0 6px 16px #0f22304d; }
+.top-links button:hover { background: var(--cloud-light); }
+.top-links button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.intro-hint { position: absolute; inset: auto 0 max(20px, env(safe-area-inset-bottom)); margin: 0; display: flex; flex-direction: column; align-items: center; gap: 5px; font: 600 18px/1.2 var(--font-family); text-shadow: 0 1px 2px #0f2230e6, 0 0 5px #0f2230b3, 0 0 16px #12303fd9; transition: opacity .6s ease; pointer-events: none; }
+.intro-hint[data-over='true'] { opacity: 0; }
+/* A soft pool of shade, so that it reads over pale stones and daisies too. */
+.intro-hint::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 50%; width: 260px; height: 170px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, #0f223070, #0f223048 45%, #0f223000); }
+.intro-hint svg { width: 14px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 2px #0f2230d9); animation: intro-nod 2.4s ease-in-out infinite; }
+@keyframes intro-nod { 50% { transform: translateY(6px); } }
+@media (max-width: 600px) { .intro-caption { top: 14%; } .top-links { right: 10px; left: 10px; justify-content: center; flex-wrap: wrap; gap: 6px; } .top-links[data-beside] { left: 92px; justify-content: flex-end; } .top-links button { padding: 6px 12px; font-size: 17px; } }
+.site-shell main[inert] :is(.quick-view, .quick-view-disclosure, .camera-toolbar, .focus-card, .stage-corner, .site-footer) { visibility: hidden; }

@@ -47,6 +47,8 @@ export default function EditorPanel() {
     window.addEventListener('keydown', handler, true)
     return () => window.removeEventListener('keydown', handler, true)
   }, [s.active])
+  // The furniture this edits stands in the old big room, which is only fetched when someone goes there.
+  useEffect(() => { if (s.active) window.dispatchEvent(new CustomEvent('cabin-editor-view', { detail: 'designCorner' })) }, [s.active])
 
   // Development only. No on-screen button (owner request, 2026-12-19): open with Ctrl/Cmd+Shift+E or `?edit` in the URL.
   useEffect(() => {

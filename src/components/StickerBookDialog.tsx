@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import type { KeyboardEvent } from 'react'
 import StickerBook from './StickerBook'
+import { leave } from './PortfolioDialog'
 
 /** The book is its own modal object, independent of the portfolio navigation window. */
 export default function StickerBookDialog({ onClose }: { onClose: () => void }) {
@@ -13,7 +14,7 @@ export default function StickerBookDialog({ onClose }: { onClose: () => void }) 
     return () => {
       element?.close()
       if (invoker?.isConnected && invoker !== document.body) invoker.focus({ preventScroll: true })
-      else document.getElementById('studio-destinations')?.focus({ preventScroll: true })
+      else document.getElementById('house-book-button')?.focus({ preventScroll: true })
     }
   }, [])
   function keepFocusInBook(event: KeyboardEvent<HTMLDialogElement>) {
@@ -23,7 +24,7 @@ export default function StickerBookDialog({ onClose }: { onClose: () => void }) 
     if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus() }
     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus() }
   }
-  return <dialog ref={dialog} className="sticker-book-dialog" aria-labelledby="sticker-book-title" onKeyDown={keepFocusInBook} onCancel={event => { event.preventDefault(); onClose() }} onClick={event => { if (event.target === event.currentTarget) onClose() }}>
-    <StickerBook onClose={onClose} />
+  return <dialog ref={dialog} className="sticker-book-dialog" aria-labelledby="sticker-book-title" onKeyDown={keepFocusInBook} onCancel={event => { event.preventDefault(); leave(dialog.current, onClose) }} onClick={event => { if (event.target === event.currentTarget) leave(dialog.current, onClose) }}>
+    <StickerBook onClose={() => leave(dialog.current, onClose)} />
   </dialog>
 }

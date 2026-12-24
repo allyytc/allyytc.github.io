@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './base'
 
 test('Skills and Experience open independent popups from routes and the section picker', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })

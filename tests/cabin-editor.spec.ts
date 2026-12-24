@@ -1,5 +1,5 @@
-import { test, expect } from '@playwright/test'
-import type { Page } from '@playwright/test'
+import { test, expect } from './base'
+import type { Page } from './base'
 import { readFile, writeFile } from 'node:fs/promises'
 
 declare global { interface Window { __cabinEditor: { store: Record<string, (...args: unknown[]) => unknown>; getState: () => { active: boolean; selectedId: string | null; layout: { objects: Record<string, { position: number[]; rotation: number[]; scale: number }> }; warnings: { text: string }[]; dragging: boolean; undo: unknown[] }; runtime: { pivots: Map<string, { pivot: { position: { x: number } } }> } }; __cabinEditorScreen: (id: string, lift?: number, dx?: number, dz?: number) => { x: number; y: number } | null; __studioCamera: { azimuth: number; view: string; transitioning: boolean } } }

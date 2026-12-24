@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './base'
 
 test('project images expand on hover and keyboard focus; View opens the case study', async ({ page }) => {
   await page.goto('/#projects')

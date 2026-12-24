@@ -226,9 +226,9 @@
     },
     "deskPlant": {
       "position": [
-        5.3667,
+        6.8,
         0,
-        3.6051
+        0.35
       ],
       "rotation": [
         0,
@@ -252,9 +252,9 @@
     },
     "entrancePlant": {
       "position": [
+        0.12,
         0,
-        0,
-        2.1264
+        -1.42
       ],
       "rotation": [
         0,
@@ -265,9 +265,9 @@
     },
     "experienceShelf": {
       "position": [
-        2.05,
+        1.55,
         0,
-        0
+        -5.03
       ],
       "rotation": [
         0,
@@ -278,9 +278,9 @@
     },
     "experienceVolume": {
       "position": [
-        2.4,
+        1.9,
         0,
-        0
+        -5.03
       ],
       "rotation": [
         0,
@@ -331,9 +331,9 @@
     },
     "github": {
       "position": [
-        2.16,
+        1.66,
         0,
-        0
+        -5.03
       ],
       "rotation": [
         0,
@@ -371,9 +371,9 @@
     },
     "linkedin": {
       "position": [
-        2.11,
+        1.61,
         0,
-        0
+        -5.03
       ],
       "rotation": [
         0,
@@ -463,19 +463,6 @@
       ],
       "scale": 1
     },
-    "signpost": {
-      "position": [
-        6.8099,
-        -0.05,
-        -6.1668
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "scale": 1
-    },
     "sketchbook": {
       "position": [
         -2.9695,
@@ -556,6 +543,58 @@
       ],
       "scale": 1,
       "hidden": true
+    },
+    "fireplace": {
+      "position": [
+        0,
+        0,
+        -1.2
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1
+    },
+    "chimney": {
+      "position": [
+        0,
+        0,
+        -1.2
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1
+    },
+    "hearthMantel": {
+      "position": [
+        0,
+        0,
+        -1.2
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1
+    },
+    "easel": {
+      "position": [
+        8.35,
+        -0.09,
+        -1.35
+      ],
+      "rotation": [
+        0,
+        -22,
+        0
+      ],
+      "scale": 1
     }
   }
 }

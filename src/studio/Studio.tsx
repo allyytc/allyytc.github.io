@@ -1,46 +1,55 @@
-import { createCabinForest } from './CabinForest'
 import { lazy, memo, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber'
 import type { ThreeEvent } from '@react-three/fiber'
-import { ContactShadows, SoftShadows, useCursor, useProgress } from '@react-three/drei'
-import { AgXToneMapping, CircleGeometry, Color, Mesh, MeshBasicMaterial, PCFSoftShadowMap, Raycaster, Vector2, Vector3, PointLight } from 'three'
+import { useCursor } from '@react-three/drei'
+import { NoToneMapping, Color, Mesh, MeshBasicMaterial, Raycaster, Vector2, Vector3, PointLight } from 'three'
 import type { Object3D } from 'three'
 import type { Panel } from '../components/PortfolioDialog'
 import { sceneConfig } from './sceneConfig'
 import { usePrinterPaper } from './usePrinterPaper'
+import Bunny from '../intro/Bunny'
 import StudioCamera from './StudioCamera'
 import Pets from './Pets'
 import { relocateMonstera } from './monstera'
 import { paintEaselArtwork } from './easelPainting'
-import { createLogWalls } from './logWalls'
 import { applyLoftDim } from './loftDim'
 import { applyFurnitureGreen } from './furnitureGreen'
 import { setClockTime, setupWallClock } from './wallClock'
 import type { ClockHands } from './wallClock'
+import { repaintDetails } from './repaints'
 import { applyCommunityCards } from './communityCards'
-import { createForestFloorDetail } from './forestFloor'
+import { paintDry } from '../world/mood'
+import PaintedWorld from '../world/PaintedWorld'
+import Cottage from '../cottage/Cottage'
+import Rooms, { allPrepared } from '../rooms/Rooms'
+import ShelfLinks from '../rooms/ShelfLinks'
+import AwardButtons from '../rooms/AwardButtons'
+import LetterButton from '../dustlings/LetterButton'
+import { house, markLoaded, onHouse, opened, probes } from '../rooms/place'
+import { pantry, tellProgress } from '../world/larder'
+import { paintFurniture } from '../cottage/paint'
 import { applyLayout, buildPivots, isObjectHidden, savedLayout } from './layout/apply'
-import { addDeskLampLight, addWindowSpill, addFlameGlow, addGlowPools, arrangeWorld, createSignpost, porchLightPosition } from './worldLayout'
+import { Sharpness, Ticker } from './Pace'
+import { addDeskLampLight, addFlameGlow, addGlowPools, arrangeWorld, createHangingSigns } from './worldLayout'
 import { addContactShadows } from './contactShadows'
 import { attachHitTargets } from './hitTargets'
 import type { CameraViewName } from './cameraViews'
 import { interactions, interactionForObject } from './interactions'
-import type { CameraCommand, InteractionId, NavigationRequest } from './interactions'
-import type { RefObject } from 'react'
-import { configureStudioLoader, GLTFLoader, studioModelUrl, compactStudioModelUrl, cabinWorldUrl, cabinTreesUrl } from './modelLoader'
+import type { InteractionId, NavigationRequest } from './interactions'
+import { configureStudioLoader, GLTFLoader, studioModelUrl, compactStudioModelUrl, cabinWorldUrl } from './modelLoader'
 
-// Local correction for the bright baked bedding/window corner; preserve the room's lighting.
-const loftSurfaceBrightness: Readonly<Record<string, number>> = {
-  LoftBed: .65,
-  WindowWall: .7,
-  WindowLedge: .72,
-  LoftRails: .85,
-}
+// Local correction for the bright baked bedding; the room's own light does the rest.
+const loftSurfaceBrightness: Readonly<Record<string, number>> = { LoftBed: .72, LoftRails: .9 }
+/** Parts of the old open cabin. The painted cottage takes their place; the models are kept. */
+const retired = new Set(['ForestGround', 'BackWall', 'RearPlasterWall', 'LeftReturnWall', 'LeftWallFrame', 'WindowWall', 'WindowLedge', 'FloorBoards', 'StudioStatic', 'FloorFascia', 'RoofShingles', 'RoofRafters', 'RoofTrim', 'LoftSupports',
+  'PorchBeams', 'PorchBoards', 'PorchFascia', 'PorchPosts', 'PorchRails', 'PorchRoofFrame', 'PorchRoofShingles', 'PorchSteps', 'PorchStringLights', 'PorchLanternLamp', 'PorchFern', 'PorchStool', 'PorchSupplyTable', 'PorchSketchbook', 'PaintSupplies'])
 
 interface StudioProps {
   onNavigate: (id: InteractionId, view?: CameraViewName) => void
+  onEnter: () => void
+  onGo: (view: CameraViewName) => void
+  onMap: () => void; onProject: (id: string) => void
   request: NavigationRequest
-  command: CameraCommand
   onSettled: (serial: number) => void
   onReset: () => void
   touchEnabled: boolean
@@ -70,13 +79,9 @@ const EditorPanel = import.meta.env.DEV ? lazy(() => import('./editor/EditorPane
 // Screen effects load separately and never download with Lighter 3D rendering.
 const StudioEffects = lazy(() => import('./StudioEffects'))
 
-function Loading() {
-  const { progress, active } = useProgress()
-  return active ? <div className="scene-loading" role="status">Opening the studio · {Math.round(progress)}%</div> : null
-}
 
-function Desk(props: StudioProps & { modelUrl: string; onTooltip: (tooltip: Tooltip | null) => void; probe: RefObject<((x: number, y: number) => boolean) | null> }) {
-  const [{scene}, {scene:world}, {scene:trees}] = useLoader(GLTFLoader, [props.modelUrl,cabinWorldUrl,cabinTreesUrl], configureStudioLoader)
+function Desk(props: StudioProps & { modelUrl: string; onTooltip: (tooltip: Tooltip | null) => void }) {
+  const [{scene}, {scene:world}] = useLoader(GLTFLoader, [props.modelUrl,cabinWorldUrl], configureStudioLoader)
   const { invalidate: invalidateCards } = useThree()
   const model = useMemo(() => {
     const loadedTextures=new Set<string>()
@@ -92,19 +97,9 @@ function Desk(props: StudioProps & { modelUrl: string; onTooltip: (tooltip: Tool
     const worldCopy = world.clone(true)
     arrangeWorld(worldCopy)
     copy.add(worldCopy)
-    copy.add(createSignpost())
+    copy.add(createHangingSigns()); copy.name = 'Studio furniture'
     applyCommunityCards(copy, () => invalidateCards())
-    copy.add(createCabinForest(trees,window.innerWidth<=600))
-    // The small plot of land continues as forest floor all the way to the horizon (same material, so lighting matches).
-    let groundMaterial: Mesh['material'] | undefined
-    copy.traverse(o => { if (!groundMaterial && o instanceof Mesh && o.userData.stable_id === undefined && o.parent?.userData.stable_id === 'ForestGround') groundMaterial = o.material })
-    copy.traverse(o => { if (!groundMaterial && o.userData.stable_id === 'ForestGround' && o instanceof Mesh) groundMaterial = o.material })
-    if (groundMaterial) {
-      const floor = new Mesh(new CircleGeometry(90, 56), Array.isArray(groundMaterial) ? groundMaterial[0] : groundMaterial)
-      floor.name = 'Distant forest floor'; floor.rotation.x = -Math.PI / 2; floor.position.y = -.375; floor.raycast = () => {}; floor.receiveShadow = false
-      copy.add(floor)
-    }
-    copy.add(createForestFloorDetail())
+    copy.traverse(o => { if (retired.has(String(o.userData.stable_id))) o.visible = false })
     // Midnight Spruce palette: pull the baked pastel upholstery toward moss/sage.
     copy.traverse(o => { if (o.userData.stable_id === 'SoftFurnishings') o.traverse(m => { if (m instanceof Mesh) for (const mat of Array.isArray(m.material) ? m.material : [m.material]) if ('color' in mat && mat.color instanceof Color) mat.color.set('#a9cf93') }) })
     copy.traverse(child => {
@@ -115,7 +110,7 @@ function Desk(props: StudioProps & { modelUrl: string; onTooltip: (tooltip: Tool
         if (child instanceof Mesh) {
           child.material = Array.isArray(child.material) ? child.material.map(m => m.clone()) : child.material.clone()
         }
-        if(child instanceof Mesh && baked)for(const m of Array.isArray(child.material)?child.material:[child.material])if(m instanceof MeshBasicMaterial)m.color.setRGB(.7,.57,.42) // sunset hour: baked daylight warmed toward golden light
+        if(child instanceof Mesh && baked)for(const m of Array.isArray(child.material)?child.material:[child.material])if(m instanceof MeshBasicMaterial)m.color.setRGB(.9,.8,.68) // baked daylight, a little warmer
         const brightness = loftSurfaceBrightness[String(child.userData.stable_id)]
         if (child instanceof Mesh && brightness !== undefined) {
           for (const material of Array.isArray(child.material) ? child.material : [child.material]) {
@@ -130,18 +125,19 @@ function Desk(props: StudioProps & { modelUrl: string; onTooltip: (tooltip: Tool
     removeStickerBookBadge(copy)
     setupWallClock(copy)
     applyLoftDim(copy) // after the recolour: it chains onto that shader hook
-    copy.add(createLogWalls()) // added after material cloning: the logs keep their own lit materials
-    // The left plaster shell is thinner than a log; its sage faces showed between the courses, so the logs stand alone there.
-    const leftShell = copy.getObjectByName('LeftReturnWall001'); if (leftShell) leftShell.visible = false
-    addWindowSpill(copy)
+    repaintDetails(copy, () => invalidateCards())
+    paintFurniture(copy)
     if (import.meta.env.DEV) {
       const targets: string[] = []
       copy.traverse(o => { if (o.userData.stable_id) targets.push(String(o.userData.stable_id)) })
       window.__studioScene = { version: sceneConfig.version, targets }
+      ;(window as unknown as Record<string, unknown>).__studioModel = copy // DEV: inspected by local scripts
     }
     return copy
-  }, [scene,world,trees])
+  }, [scene,world])
   const { invalidate: redraw } = useThree()
+  // Everything here can be pointed at, but only while the visitor is in this room.
+  const stage = useMemo(() => [model], [model])
   // Independently movable units (layout.json offsets are applied here, in production too).
   const pivots = useMemo(() => { const built = buildPivots(model); attachHitTargets(model, built); addGlowPools(built); addFlameGlow(built); addDeskLampLight(built); addContactShadows(built); applyLayout(built, savedLayout); return built }, [model])
   const [editing, setEditing] = useState(false)
@@ -164,14 +160,10 @@ function Desk(props: StudioProps & { modelUrl: string; onTooltip: (tooltip: Tool
     if (matched) redraw()
     return () => texture.dispose()
   }, [model, redraw])
-  useEffect(() => { props.onReady() }, [props.onReady])
+  useEffect(() => { const timer = window.setTimeout(() => markLoaded('room'), 60); return () => clearTimeout(timer) }, [])
   const [hovered, setHovered] = useState<Hotspot>(null)
   useCursor(Boolean(hovered), 'pointer', 'auto')
   const { invalidate, gl, camera, size } = useThree()
-  useEffect(() => { // DEV hook: world point -> CSS pixels, used to plan scenery against the real camera framing
-    if (!import.meta.env.DEV) return
-    ;(window as unknown as Record<string, unknown>).__studioProject = (x: number, y: number, z: number) => { const v = new Vector3(x, y, z).project(camera); return { x: (v.x + 1) / 2 * size.width, y: (1 - v.y) / 2 * size.height } }
-  }, [camera, size.width, size.height])
   useEffect(() => {
     const anisotropy = Math.min(4, gl.capabilities.getMaxAnisotropy())
     model.traverse(o => {
@@ -190,22 +182,22 @@ function Desk(props: StudioProps & { modelUrl: string; onTooltip: (tooltip: Tool
     window.__studioPick = (x, y) => {
       const ray = new Raycaster()
       ray.setFromCamera(new Vector2(x, y), camera)
-      return ray.intersectObject(model, true).slice(0, 6).map(hit => `${hit.object.name}:${interactionForObject(hit.object) ?? 'fixed'}`)
+      return ray.intersectObjects(stage, true).filter(hit => !isObjectHidden(hit.object)).slice(0, 6).map(hit => `${hit.object.name}:${interactionForObject(hit.object) ?? 'fixed'}`)
     }
     return () => { delete window.__studioPick }
-  }, [camera, model])
+  }, [camera, stage])
   useEffect(() => {
-    props.probe.current = (x, y) => {
+    probes.room = (x, y) => {
       const rect = gl.domElement.getBoundingClientRect()
       const ray = new Raycaster()
       ray.setFromCamera(new Vector2((x - rect.left) / rect.width * 2 - 1, -(y - rect.top) / rect.height * 2 + 1), camera)
-      return Boolean(interactionForObject(ray.intersectObject(model, true)[0]?.object ?? model))
+      return Boolean(interactionForObject(ray.intersectObjects(stage, true).find(hit => !isObjectHidden(hit.object))?.object ?? model))
     }
-    return () => { props.probe.current = null }
-  }, [model, camera, gl, props.probe])
+    return () => { delete probes.room }
+  }, [stage, camera, gl, model])
   useEffect(() => {
     const originals: { color: Color; saved: Color }[] = []
-    model.traverse(o => {
+    for (const root of stage) root.traverse(o => {
       if (!(o instanceof Mesh) || !hovered || interactionForObject(o) !== hovered) return
       for (const mat of Array.isArray(o.material) ? o.material : [o.material]) if ('color' in mat && mat.color instanceof Color) {
         originals.push({ color: mat.color, saved: mat.color.clone() }); mat.color.multiplyScalar(1.15)
@@ -213,15 +205,15 @@ function Desk(props: StudioProps & { modelUrl: string; onTooltip: (tooltip: Tool
     })
     invalidate()
     return () => { originals.forEach(({ color, saved }) => color.copy(saved)); invalidate() }
-  }, [model, hovered, invalidate])
+  }, [stage, hovered, invalidate])
   // Click-target boxes stay invisible: the owner removed the tinted hover/click box (2026-12-19); the hovered object brightens and lifts instead.
   useEffect(() => { setHovered(null); props.onTooltip(null) }, [props.request.serial, props.panel, props.onTooltip])
   // Hover pop: the hovered piece lifts and swells slightly on a springy curve, then settles back when the pointer leaves.
   const hoverTargets = useMemo(() => {
     const found = new Set<Object3D>()
-    if (hovered) model.traverse(o => { if (o.userData.hit && o.userData.interactionId === hovered && o.parent?.userData.editId) found.add(o.parent) })
+    if (hovered) for (const root of stage) root.traverse(o => { if (o.userData.hit && o.userData.interactionId === hovered && o.parent?.userData.editId) found.add(o.parent); else if (o.userData.noHitBox && interactionForObject(o) === hovered) found.add(o) })
     return found
-  }, [model, hovered])
+  }, [stage, hovered])
   const hoverAnim = useRef(new Map<Object3D, { amount: number; velocity: number; scale: number; y: number }>())
   useFrame((_, rawDelta) => {
     const anim = hoverAnim.current, delta = Math.min(rawDelta, 1 / 30)
@@ -237,32 +229,11 @@ function Desk(props: StudioProps & { modelUrl: string; onTooltip: (tooltip: Tool
     })
     if (moving) invalidate()
   })
-  const amount = usePrinterPaper(model, props.paperOut, props.reducedMotion, props.request.serial, props.onPrinted)
-  const samples = useRef({ count: 0, ms: 0 })
-  const warmup = useRef(0)
-  const peak = useRef({ calls: 0, triangles: 0 })
-  // DEV metrics: the effect composer renders several passes per frame (the last is a 1-triangle screen quad), so render
-  // stats accumulate over the whole frame and are reset here after reading, instead of after every render call.
-  useEffect(() => { if (!import.meta.env.DEV) return; gl.info.autoReset = false; return () => { gl.info.autoReset = true } }, [gl])
-  useFrame((_, delta) => {
-    if (warmup.current++ < 3) invalidate()
-    if (import.meta.env.DEV) {
-      peak.current.calls = Math.max(peak.current.calls, gl.info.render.calls)
-      peak.current.triangles = Math.max(peak.current.triangles, gl.info.render.triangles)
-      if (delta < .1 && delta > 0) {
-        samples.current.count++
-        samples.current.ms += delta * 1000
-      }
-      window.__studioMetrics = { calls: gl.info.render.calls, triangles: gl.info.render.triangles,
-        peakCalls: peak.current.calls, peakTriangles: peak.current.triangles,
-        textures: gl.info.memory.textures, geometries: gl.info.memory.geometries,
-        activeFrameMs: samples.current.count ? samples.current.ms / samples.current.count : 0, frames: samples.current.count, paperProgress: amount.current }
-      gl.info.reset() // this callback runs before the frame renders: the read above is the previous frame's total
-    }
-  })
+  const amount = usePrinterPaper(model, props.paperOut && props.request.view === 'printer', props.reducedMotion, props.request.serial, props.onPrinted)
+  useFrame(() => { paperProgress = amount.current })
 
   const activate = (event: ThreeEvent<MouseEvent>) => {
-    if (isObjectHidden(event.object)) return
+    if (house.now !== 'room' || isObjectHidden(event.object)) return
     if (editing) {
       event.stopPropagation()
       let node: Object3D | null = event.object; let id: string | null = null
@@ -281,7 +252,7 @@ function Desk(props: StudioProps & { modelUrl: string; onTooltip: (tooltip: Tool
     props.onNavigate(target, objectView)
   }
   const over = (event: ThreeEvent<PointerEvent>) => {
-    if (isObjectHidden(event.object)) return
+    if (house.now !== 'room' || isObjectHidden(event.object)) return
     event.stopPropagation()
     if (editing) { setHovered(null); props.onTooltip(null); return }
     const target = interactionForObject(event.object)
@@ -364,12 +335,11 @@ function WallClockTicker() {
   return null
 }
 
-function HearthLight({reducedMotion,low,blocked}:{reducedMotion:boolean;low:boolean;blocked:boolean}) {
+function HearthLight({reducedMotion,low}:{reducedMotion:boolean;low:boolean}) {
   const light=useRef<PointLight>(null)
   const flame=useRef<Object3D|null>(null)
   const glows=useRef<Object3D[]>([])
-  const {invalidate,scene}=useThree()
-  useEffect(()=>{if(reducedMotion||low||blocked)return;const timer=window.setInterval(()=>{if(!document.hidden)invalidate()},33);return()=>clearInterval(timer)},[reducedMotion,low,blocked,invalidate])
+  const {scene}=useThree()
   useFrame(({clock})=>{
     const t=clock.elapsedTime,calm=low||reducedMotion
     if(!light.current)light.current=scene.getObjectByName('light:hearth') as PointLight | undefined ?? null
@@ -388,39 +358,75 @@ function ContextHealth({ onLost }: { onLost: () => void }) {
   useEffect(()=>{const canvas=gl.domElement;const lost=(event:Event)=>{event.preventDefault();onLost()};canvas.addEventListener('webglcontextlost',lost);return()=>canvas.removeEventListener('webglcontextlost',lost)},[gl,onLost])
   return null
 }
-const StudioCanvas = memo(function StudioCanvas(props: StudioProps & { modelUrl: string; compact: boolean; onTooltip: (value: Tooltip | null) => void; onLost: () => void; probe: RefObject<((x:number,y:number)=>boolean)|null> }) {
-  const low=Boolean(props.lightRendering)
-  return <Canvas orthographic camera={{ position: [...sceneConfig.camera], zoom: 80, near: .1, far: 60 }} shadows dpr={[1, low?1:props.compact?1.25:1.5]} frameloop="demand"
-    gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
-    onCreated={({ gl }) => { gl.toneMapping = AgXToneMapping; gl.toneMappingExposure = 1.15; gl.shadowMap.type = PCFSoftShadowMap }}
-    fallback={<div className="scene-fallback">Use Studio Menu if 3D is unavailable.</div>}
-    aria-label="A cutaway timber cabin in a spruce woodland, with an attached art porch, easel, fireplace reading nook, loft, workstation and archive, where a small white poodle wanders the floor and naps in a dog bed beside a sleeping grey-and-white cat. The monitor and wooden Projects sign open projects; the printer opens Resume. Equivalent destinations are available in Studio Menu.">
+/** The first big room, fetched when somebody goes there. It holds the art, community and fireside sections until their own rooms are built. */
+function OldRoom(props: StudioProps & { modelUrl: string; onTooltip: (value: Tooltip | null) => void }) {
+  const [open, setOpen] = useState(() => house.wanted.has('room'))
+  useEffect(() => onHouse(() => { if (house.wanted.has('room')) setOpen(true) }), [])
+  return open ? <Suspense fallback={null}><Desk {...props} /></Suspense> : null
+}
+let paperProgress = 0
+/** Settles the first frames, says when the visitor can set off, and (in development only) keeps the numbers and handles that local scripts read. */
+function Ready({ onReady }: { onReady: () => void }) {
+  const told = useRef(false), began = useRef(0)
+  const { invalidate, gl, camera, size, scene } = useThree()
+  const samples = useRef({ count: 0, ms: 0 }), warmup = useRef(0), peak = useRef({ calls: 0, triangles: 0 })
+  useEffect(() => { // world point -> CSS pixels, used to plan scenery against the real camera framing
+    if (!import.meta.env.DEV) return
+    const w = window as unknown as Record<string, unknown>
+    w.__studioThree = { camera, scene, gl, invalidate }
+    w.__studioProject = (x: number, y: number, z: number) => { const v = new Vector3(x, y, z).project(camera); return { x: (v.x + 1) / 2 * size.width, y: (1 - v.y) / 2 * size.height } }
+  }, [camera, scene, gl, invalidate, size.width, size.height])
+  // The effect composer renders several passes per frame, so render stats accumulate over the whole frame and are reset here after reading.
+  useEffect(() => { if (!import.meta.env.DEV) return; gl.info.autoReset = false; return () => { gl.info.autoReset = true } }, [gl])
+  useFrame((_, delta) => {
+    if (warmup.current++ < 3) invalidate()
+    else if (!told.current) { // every file is here, and the garden and the living room are painted and handed over
+      const late = pantry.full && (began.current ||= performance.now(), performance.now() - began.current > 20000)
+      if (pantry.full) tellProgress(house.loaded.has('living') ? .98 : .92)
+      if (paintDry() && pantry.full && (house.loaded.has('living') && allPrepared() || late)) { told.current = opened.now = true; tellProgress(1); onReady() } else invalidate()
+    }
+    if (!import.meta.env.DEV) return
+    const { calls, triangles } = gl.info.render, p = peak.current, s = samples.current
+    p.calls = Math.max(p.calls, calls); p.triangles = Math.max(p.triangles, triangles)
+    if (delta < .1 && delta > 0) { s.count++; s.ms += delta * 1000 }
+    window.__studioMetrics = { calls, triangles, peakCalls: p.calls, peakTriangles: p.triangles, textures: gl.info.memory.textures, geometries: gl.info.memory.geometries, activeFrameMs: s.count ? s.ms / s.count : 0, frames: s.count, paperProgress }
+    gl.info.reset()
+  })
+  return null
+}
+const StudioCanvas = memo(function StudioCanvas(props: StudioProps & { modelUrl: string; compact: boolean; onTooltip: (value: Tooltip | null) => void; onLost: () => void }) {
+  const low=Boolean(props.lightRendering), [scale,setScale]=useState(1), sharp=Math.min(2,window.devicePixelRatio||1)
+  return <Canvas camera={{ position: [...sceneConfig.camera], fov: 32, near: .12, far: 300 }} dpr={low?1:Math.max(.75,sharp*scale)} frameloop="demand"
+    gl={{ antialias: low, alpha: true, powerPreference: 'high-performance' }}
+    onCreated={({ gl }) => { gl.toneMapping = NoToneMapping; if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__gl = gl; gl.debug.checkShaderErrors = import.meta.env.DEV }}
+    fallback={<div className="scene-fallback">Everything is also in the house book, in the corner.</div>}
+    aria-label="A painted cottage in a sunny clearing. The front door opens into a warm living room with a fireplace with four awards on its mantel, a deep sofa under the window, plenty of plants, a house map and stairs up to the study. In the study the computer on the long desk opens Projects, and beside it is a contact corner: a printer for the resume, a letter to write to Ally, and two glazed blocks that link to GitHub and LinkedIn. Outside, a bunny looks out of its burrow beside the door. Everything that can be opened bobs gently, and all of it can also be reached from the house book.">
     <ContextHealth onLost={props.onLost} />
     {EditorScene && <Suspense fallback={null}><EditorScene /></Suspense>}
-    <StudioCamera request={props.request} command={props.command} reducedMotion={props.reducedMotion} blocked={Boolean(props.panel)} touchEnabled={props.touchEnabled} ready={props.ready} onSettled={props.onSettled} onReset={props.onReset} probe={props.probe} />
-    {!low && <SoftShadows size={30} samples={12} focus={.3} />}
-    <fog attach="fog" args={['#5c3f55',18,66]} />
-    <hemisphereLight args={['#a497d6', '#6e4a30', 1.3]} />
-    <HearthLight reducedMotion={props.reducedMotion} low={low} blocked={Boolean(props.panel)} />
+    <StudioCamera request={props.request} reducedMotion={props.reducedMotion} blocked={Boolean(props.panel)} touchEnabled={props.touchEnabled} ready={props.ready} onSettled={props.onSettled} onReset={props.onReset} />
+    <PaintedWorld compact={props.compact} reducedMotion={props.reducedMotion} />
+    <Suspense fallback={null}><Bunny reducedMotion={props.reducedMotion} /></Suspense>
+    <hemisphereLight args={['#fff3dc', '#b98a62', 2.1]} />
+    <directionalLight position={[7.8, 6.2, 5.1]} color="#ffeec4" intensity={1.5} />
+    <HearthLight reducedMotion={props.reducedMotion} low={low} />
+    <Ticker still={props.reducedMotion || low} blocked={Boolean(props.panel)} />
+    {!low && <Sharpness compact={props.compact} onScale={setScale} />}
     <WallClockTicker />
-    <pointLight position={porchLightPosition.toArray()} color="#ffb967" intensity={4.2} distance={5.5} decay={2} />
-    <pointLight position={[-2,1.8,-1.6]} color="#ffd090" intensity={2.4} distance={3} decay={2} />
-    <directionalLight position={[-8, 5.2, 4]} color="#ff9a48" intensity={5} castShadow shadow-mapSize={low?[1024,1024]:[2048,2048]} shadow-camera-left={-5} shadow-camera-right={5} shadow-camera-top={5} shadow-camera-bottom={-5} shadow-camera-near={.1} shadow-camera-far={25} shadow-bias={-.0002} shadow-normalBias={.025} shadow-radius={4} />
-    <directionalLight position={[4, 5, -3]} color="#7a7fc4" intensity={1.05} />
-    <directionalLight position={[0, 3, -3]} color="#ffc47e" intensity={.95} />
-    <Suspense fallback={null}><Desk {...props} /></Suspense>
-    <Pets reducedMotion={props.reducedMotion} blocked={Boolean(props.panel)} low={low} />
+    <Ready onReady={props.onReady} />
+    <Rooms compact={props.compact} reducedMotion={props.reducedMotion} onNavigate={props.onNavigate} onGo={props.onGo} onMap={props.onMap} onProject={props.onProject} onLabel={props.onTooltip} printing={props.paperOut && props.request.view === 'studyContact'} sequence={props.request.serial} onPrinted={props.onPrinted} />
+    <OldRoom {...props} />
+    <Cottage reducedMotion={props.reducedMotion} onEnter={props.onEnter} onLabel={props.onTooltip}>
+      <Pets reducedMotion={props.reducedMotion} blocked={Boolean(props.panel)} low={low} />
+    </Cottage>
     {!low && <Suspense fallback={null}><StudioEffects compact={props.compact} /></Suspense>}
-    <ContactShadows position={[0, -.34, 0]} opacity={.22} scale={19} blur={2.7} far={5} resolution={512} frames={1} color="#061c16" />
   </Canvas>
 })
 export default function Studio(props: StudioProps) {
   const [tooltip, setTooltip] = useState<Tooltip | null>(null)
   const [lost,setLost]=useState(false)
   const [compact]=useState(()=>window.innerWidth<=600)
-  const probe = useRef<((x: number, y: number) => boolean) | null>(null)
   const onTooltip=useCallback((next:Tooltip|null)=>setTooltip(previous=>previous&&next&&previous.label===next.label&&Math.abs(previous.x-next.x)<2&&Math.abs(previous.y-next.y)<2?previous:next),[])
   const onLost=useCallback(()=>{setLost(true);props.onUnavailable?.()},[props.onUnavailable])
-  if(lost)return <div className="scene-fallback" role="status"><strong>The studio paused because its graphics context was lost.</strong><p>All portfolio content is still available in Studio Menu.</p><button onClick={()=>setLost(false)}>Restart the studio</button></div>
-  return <>{EditorPanel && <Suspense fallback={null}><EditorPanel /></Suspense>}<StudioCanvas {...props} compact={compact} modelUrl={compact?compactStudioModelUrl:studioModelUrl} probe={probe} onTooltip={onTooltip} onLost={onLost} /><Loading />{tooltip&&!props.panel&&<div className="hotspot-tooltip" style={{position:'absolute',left:tooltip.x,top:tooltip.y,transform:'translate(-50%, -100%)',pointerEvents:'none'}}><span>{tooltip.label} <i aria-hidden="true">↗</i></span></div>}</>
+  if(lost)return <div className="scene-fallback" role="status"><strong>The studio paused because its graphics context was lost.</strong><p>All portfolio content is still in the house book, in the corner.</p><button onClick={()=>setLost(false)}>Restart the studio</button></div>
+  return <>{EditorPanel && <Suspense fallback={null}><EditorPanel /></Suspense>}<StudioCanvas {...props} compact={compact} modelUrl={compact?compactStudioModelUrl:studioModelUrl} onTooltip={onTooltip} onLost={onLost} /><ShelfLinks onLabel={onTooltip} /><AwardButtons onLabel={onTooltip} onOpen={props.onProject} /><LetterButton onLabel={onTooltip} onOpen={() => props.onNavigate('contact')} />{tooltip&&!props.panel&&<div className="hotspot-tooltip" style={{position:'absolute',left:tooltip.x,top:tooltip.y,transform:'translate(-50%, -100%)',pointerEvents:'none'}}><span>{tooltip.label} <i aria-hidden="true">↗</i></span></div>}</>
 }

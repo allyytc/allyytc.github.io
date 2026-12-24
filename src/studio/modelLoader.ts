@@ -1,4 +1,3 @@
-import { useLoader } from '@react-three/fiber'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js'
 import { sceneConfig } from './sceneConfig'
@@ -11,13 +10,5 @@ let decoder: DRACOLoader | undefined
 export function configureStudioLoader(loader: GLTFLoader) {
   decoder ??= new DRACOLoader().setDecoderPath(`${import.meta.env.BASE_URL}decoders/draco/`).setWorkerLimit(2)
   loader.setDRACOLoader(decoder)
-}
-export function clearStudioModel() {
-  useLoader.clear(GLTFLoader, cabinWorldUrl)
-  useLoader.clear(GLTFLoader, cabinTreesUrl)
-  decoder?.dispose()
-  decoder = undefined
-  useLoader.clear(GLTFLoader, studioModelUrl)
-  useLoader.clear(GLTFLoader, compactStudioModelUrl)
 }
 export { GLTFLoader }

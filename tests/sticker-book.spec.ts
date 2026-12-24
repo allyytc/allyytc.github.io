@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './base'
 
 for (const width of [1440, 820, 390, 320]) {
   test(`sticker book preserves all collections and turns pages at ${width}px`, async ({ page }) => {

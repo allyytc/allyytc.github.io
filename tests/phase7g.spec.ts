@@ -1,5 +1,5 @@
-import { test, expect } from '@playwright/test'
-import type { Page } from '@playwright/test'
+import { test, expect } from './base'
+import type { Page } from './base'
 import { focusDestination } from './navigation'
 import { readFile, writeFile } from 'node:fs/promises'
 

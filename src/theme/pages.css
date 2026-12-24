@@ -1,0 +1,169 @@
+/* How every popup, menu and button looks. Loaded after midnight-spruce.css, which keeps the layout of case studies and stories.
+   Rule of the house since 2026-12-22 (owner request): plain headings, thin frames, dark text on light paper, one heading and then the content. No drawn plants, no scenery behind text. */
+:root {
+  --page: #fffdf6; --paper: #fffcf2; --paper-warm: #fbf5e4; --ink: #22353b; --forest: #2f6048; --measure: 56ch;
+  --lift-press: none; --lift-rest: none; --lift-high: 0 10px 24px -14px #1a2b3680;
+  --edge: 12px; --edge-small: 8px;
+}
+html, body { background: #1f3d4d; }
+
+/* ── The window itself ─────────────────────────────────────────── */
+.portfolio-dialog, .experience-projects.portfolio-dialog {
+  --g-line: 1px solid #2f604852; --pad: 48px;
+  width: min(1400px, 94vw); max-height: 90svh; border: 0; border-radius: 18px; font-family: var(--font-family);
+  background: var(--page); box-shadow: 0 30px 80px -20px #0b1a24b0;
+  scrollbar-color: #7fa08c transparent; animation: page-open 320ms var(--glide) both;
+}
+.portfolio-dialog::backdrop { background: #0e1d27b8; backdrop-filter: none; animation: veil 320ms ease both; }
+@keyframes veil { from { opacity: 0; } }
+@keyframes page-open { from { opacity: 0; transform: translateY(16px); } }
+@keyframes page-rise { from { opacity: 0; transform: translateY(56px); } to { opacity: 1; transform: none; } }
+
+.portfolio-dialog .dialog-head { background: var(--forest); border: 0; padding: 9px 14px 9px 18px; }
+:root .portfolio-dialog .section-menu-toggle { min-height: 44px; padding: 6px 18px; border: 0; border-radius: 8px; background: var(--page); font: 500 18px/1 var(--font-family); box-shadow: none; }
+.portfolio-dialog .section-menu-toggle:hover { transform: none; background: #fff; box-shadow: none; }
+.portfolio-dialog .section-menu-list { min-width: 220px; padding: 8px; border: 1px solid #2f604859; border-radius: 10px; background: var(--page); box-shadow: var(--lift-high); animation: page-rise 220ms var(--glide); }
+.portfolio-dialog .section-menu-list a { min-height: 46px; padding: 8px 14px; font: 500 18px/1.2 var(--font-family); border-radius: 6px; }
+.portfolio-dialog .section-menu-list a:is(:hover, :focus-visible) { background: #e6edda; }
+.portfolio-dialog .section-menu-list a[aria-current=page] { background: var(--forest); color: var(--paper); }
+.portfolio-dialog .close-button { border: 0; border-radius: 50%; background: var(--page); box-shadow: none; }
+.portfolio-dialog :is(button, a, input, select, summary):focus-visible { outline: 3px solid #0a74bd; outline-offset: 3px; }
+.portfolio-dialog .dialog-head :is(a, button):focus-visible { outline-color: #fff3cf; }
+.portfolio-dialog .dialog-body { position: relative; isolation: isolate; padding: 30px var(--pad) 0; background: none; }
+.portfolio-dialog:has(.event--feature) .dialog-body { padding-top: 0; }
+
+/* ── The head of a page: its name, a line about it, a small photograph ── */
+.page-head { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(32px, 4vw, 56px); align-items: center; padding-top: 6px; margin-bottom: 48px; }
+:root .portfolio-dialog .dialog-body .page-head h3 { margin: 0 0 20px; font: 600 48px/1.05 var(--font-display); letter-spacing: -.01em; color: var(--ink); }
+.page-head p { margin: 0 0 16px; } .page-head-copy > :last-child { margin-bottom: 0; }
+.page-head-photo img { display: block; width: 100%; height: clamp(320px, 50svh, 420px); object-fit: cover; object-position: 50% 30%; border-radius: 12px; }
+.page-head-photo img[src*="heads/projects"] { object-position: 20% 100%; }
+.page-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.portfolio-dialog .page-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 30px 0 0; padding: 0; border: 0; }
+
+/* ── Sections ─────────────────────────────────────────────────── */
+.portfolio-dialog :is(.panel-band, .involvement-events) { margin: 40px 0 0; padding: 30px 0 0; border: 0; border-top: 1px solid #2f604840; border-radius: 0; background: none; box-shadow: none; }
+.portfolio-dialog .design-columns { gap: 48px; margin-bottom: 0; } .portfolio-dialog .design-columns .panel-band { margin: 0; padding: 0; border: 0; }
+.portfolio-dialog :is(.case-header, .resume-page-head) { position: relative; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.portfolio-dialog :is(.screenshot-button, .case-hero > img, .project-thumbnail) { border: 1px solid #22353b30; border-radius: var(--edge-small); box-shadow: none; }
+.portfolio-dialog .photo-carousel-item img { border: 0; border-radius: 8px; box-shadow: none; }
+
+/* ── Type ─────────────────────────────────────────────────────── */
+.portfolio-dialog .dialog-body { --g-muted: #3f5157; }
+:root .portfolio-dialog .dialog-body :is(p, li, dd) { max-width: var(--measure); line-height: 1.6; }
+:root .portfolio-dialog .dialog-body :is(.panel-band > h3, .involvement-events > h3, .involvement-clubs > h3, .event-design-title, .case-section > h4, .resume-page-head h3) { margin: 0 0 16px; font: 600 34px/1.15 var(--font-display); letter-spacing: 0; color: var(--ink); }
+:root .portfolio-dialog .dialog-body :is(.eyebrow, .org-tab small, .org-panel-name, .project-tile-kind, .timeline-date, .case-awards li) { font-family: var(--font-family); text-transform: none; letter-spacing: 0; font-weight: 500; }
+:root .portfolio-dialog .dialog-body .case-study .case-header .case-awards li { text-transform: none; letter-spacing: 0; font-size: 17px; font-weight: 700; color: #7a4d0c; }
+.portfolio-dialog .dialog-body a:not([class]) { color: #0b5f9e; }
+
+/* ── Buttons ──────────────────────────────────────────────────── */
+.portfolio-dialog :is(.primary-link, .event-card-more, .project-tile-open, .panel-categories button, .secondary-link, .case-section-nav button, .bh-back, .photo-carousel-controls button, .screenshot-carousel-controls button, .org-photo-arrow, .related-links > *), .portfolio-dialog .dialog-body :is(.case-header .case-links a.panel-link, .involvement-contact .case-links a, .case-links a) {
+  border: 1px solid #2f604880; border-radius: 8px; background: var(--page); color: var(--ink); font-family: var(--font-family); font-weight: 500; font-size: 17px; box-shadow: none;
+}
+.portfolio-dialog :is(.primary-link, .secondary-link) { display: inline-flex; align-items: center; min-height: 46px; box-sizing: border-box; padding: 8px 18px; text-decoration: none; cursor: pointer; }
+:root .portfolio-dialog .page-chips button { min-height: 44px; padding: 8px 16px; font-size: 17px; line-height: 1.2; }
+.portfolio-dialog .dialog-body .primary-link, .portfolio-dialog .panel-categories button[aria-pressed=true], .portfolio-dialog .dialog-body .case-header .case-links a.panel-link { border-color: var(--forest); background: var(--forest); color: var(--page); }
+.portfolio-dialog .dialog-body .primary-link:hover, .portfolio-dialog .dialog-body .case-header .case-links a.panel-link:hover { background: #3b7257; color: #fff; }
+.portfolio-dialog .panel-categories button:not([aria-pressed=true]):is(:hover, :focus-visible), .portfolio-dialog :is(.secondary-link, .case-section-nav button, .bh-back, .photo-carousel-controls button, .screenshot-carousel-controls button):hover, .portfolio-dialog .dialog-body .involvement-contact .case-links a:hover { background: #e6edda; color: var(--ink); }
+.portfolio-dialog .dialog-body .case-links a { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; text-decoration: none; padding: 8px 16px; }
+.portfolio-dialog :is(.tags li, .status-pill, .skill-label) { border: 1px solid #2f604840; border-radius: 6px; background: #f1f5e9; color: var(--ink); font-weight: 400; }
+
+/* ── Leadership ───────────────────────────────────────────────── */
+.portfolio-dialog .involvement { gap: 0; margin-top: 0; }
+.portfolio-dialog .org-tab { border: 1px solid #2f604840; border-radius: 10px; background: var(--page); box-shadow: none; }
+.portfolio-dialog .org-tab:is(:hover, :focus-visible) { background: #eef3e5; color: var(--ink); translate: none; } .portfolio-dialog .org-tab[aria-pressed=true] { border-color: var(--forest); background: #e6edda; color: var(--ink); }
+:root .portfolio-dialog .dialog-body .org-tab small { color: #3f5157; }
+.portfolio-dialog .org-panel, .portfolio-dialog .org-panel-stack > .org-panel { border: 1px solid #2f604840; border-radius: 12px; background: var(--page); color: var(--ink); box-shadow: none; }
+.portfolio-dialog .dialog-body .org-panel-copy :is(p, li, .org-panel-name, .timeline-date), .portfolio-dialog .org-panel-title { color: var(--ink); }
+.portfolio-dialog .org-photo-frame { border: 0; border-radius: 8px; }
+.portfolio-dialog .dialog-body .org-panel-ctas .text-link.text-link { min-height: 44px; border: 1px solid #2f604880; border-radius: 8px; color: var(--ink); font-size: 17px; font-weight: 500; } .portfolio-dialog .dialog-body .org-panel-ctas .text-link.text-link:hover { background: #e6edda; }
+.portfolio-dialog .event-card, .portfolio-dialog .project-tile { border: 1px solid #22353b30; border-radius: 12px; background: #fff; box-shadow: none; }
+.portfolio-dialog :is(.event-card, .project-tile):hover { box-shadow: var(--lift-high); translate: 0 -3px; }
+.portfolio-dialog .event-card-image, .portfolio-dialog .event-card-image img { border: 0; border-radius: 8px; }
+.portfolio-dialog .project-tile-image { margin: 0; border: 0; border-bottom: 1px solid #22353b1f; border-radius: 0; aspect-ratio: 16 / 8; }
+.portfolio-dialog .project-tile-body { gap: 6px; padding: 16px 20px 20px; }
+:root .portfolio-dialog :is(.project-tile-open, .event-card-more) { margin-top: 8px; padding: 8px 16px; font-size: 17px; }
+.portfolio-dialog .project-grid-groups { gap: 34px; margin-top: 0; } .portfolio-dialog .project-group { gap: 14px; }
+:root .portfolio-dialog .dialog-body .project-group-title { margin: 0; font-size: 28px; color: var(--ink); }
+
+/* ── Events ───────────────────────────────────────────────────── */
+.portfolio-dialog .beaverhacks-hero { background: #223c4f; }
+.portfolio-dialog .beaverhacks-hero::after { background: linear-gradient(180deg, #0f223033, transparent 32%, transparent 48%, #0f2230cc); }
+.portfolio-dialog .beaverhacks-hero-copy h3 { font-weight: 600; }
+.portfolio-dialog .bh-section, .portfolio-dialog .bh-section:nth-of-type(odd):not(.bh-design) { border-bottom: 0; background: none; }
+.portfolio-dialog .bh-design { background: #eef3e5; }
+.portfolio-dialog .bh-role-columns { border-top: 0; }
+.portfolio-dialog .bh-role-columns > .case-section { padding: 20px 0 0; border: 0; border-top: 1px solid #2f604859; border-radius: 0; background: none; box-shadow: none; }
+.portfolio-dialog .bh-role-columns li { border-bottom-color: #2f604826; }
+.portfolio-dialog .sticker-carousel-controls button { border: 1px solid #2f604880; }
+:root .portfolio-dialog .dialog-body .bh-design :is(h4, h5, .case-section > h4, .case-section p, figcaption, .sticker-carousel-controls, .sticker-carousel-controls *) { color: var(--ink); }
+
+/* ── Case studies ─────────────────────────────────────────────── */
+.portfolio-dialog .case-study .detail-back { position: static; width: fit-content; margin: 0 0 18px; padding: 8px 16px; min-height: 44px; border: 1px solid #2f604880; border-radius: 8px; background: var(--page); color: var(--ink); font-weight: 500; text-decoration: none; }
+.portfolio-dialog .case-study .case-header { padding: 0 0 26px; border-bottom: 1px solid #2f604840; }
+.portfolio-dialog .case-header .tags li { box-shadow: none; }
+.portfolio-dialog .case-study .case-header > h3:focus { outline: none; }
+.portfolio-dialog .case-study .case-section-nav { position: sticky; top: calc(var(--studio-panel-head-height, 68px) + 8px); z-index: 6; display: flex; flex-wrap: wrap; gap: 8px; width: fit-content; max-width: 100%; margin: 22px auto 26px; padding: 9px; border: 1px solid #2f604833; border-radius: 10px; background: var(--page); box-shadow: var(--lift-high); }
+.portfolio-dialog .case-section-nav button { border-color: transparent; box-shadow: none; background: transparent; }
+.portfolio-dialog .case-study .case-section { border: 0; padding-block: 30px; }
+.portfolio-dialog .case-study .case-section ul:not(.tags) { list-style: disc; padding-left: 22px; }
+:root .portfolio-dialog .video-load { font: 500 17px/1.3 var(--font-family); }
+.portfolio-dialog .case-study :is(.video-load, details) { border: 1px solid #2f604840; border-radius: var(--edge-small); background: #eef5e6; }
+.popup-gallery { border: 0; border-radius: 18px; background: var(--page); color: var(--ink); box-shadow: 0 40px 90px -20px #0b1a24; }
+.popup-gallery-head { border-bottom-color: #2f604833; } .popup-gallery-head h4 { font: 600 28px/1.2 var(--font-display); }
+.popup-gallery-body img { border-color: #22353b26; border-radius: 12px; }
+
+/* ── Resume ───────────────────────────────────────────────────── */
+.portfolio-dialog .resume-page-head { padding: 0; } :root .portfolio-dialog .dialog-body .resume-page-head h3 { margin: 0; font-size: 48px; }
+.portfolio-dialog .resume-sheet { border: 1px solid #22353b30; border-radius: 6px; box-shadow: none; }
+
+/* ── The foot of every page: how to get in touch ──────────────── */
+.portfolio-dialog .connect-footer { margin: 56px 0 0; padding: 26px 0 44px; border: 0; border-top: 1px solid #2f604859; border-radius: 0; background: none; text-align: left; box-shadow: none; }
+:root .portfolio-dialog .dialog-body .connect-footer > h3 { margin: 0 0 14px; font: 600 30px/1.15 var(--font-display); letter-spacing: 0; color: var(--ink); }
+
+@media (max-width: 900px) {
+  .portfolio-dialog, .experience-projects.portfolio-dialog { --pad: 18px; width: 100vw; max-height: 92svh; border-radius: 16px 16px 0 0; animation: page-rise 380ms var(--glide) both; }
+  .portfolio-dialog .dialog-body { padding: 20px var(--pad) 0; }
+  .portfolio-dialog .connect-footer { margin-top: 44px; }
+  .page-head { column-gap: 28px; } .page-head-photo img { height: 300px; }
+}
+/* A club's picture stands above its words where there is no room for both side by side. */
+@media (max-width: 1100px) { .portfolio-dialog .org-panel, .portfolio-dialog .org-panel-stack > .org-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; } }
+/* On a phone the photograph comes first, the full width of the page. */
+@media (max-width: 600px) {
+  .page-head { grid-template-columns: minmax(0, 1fr); row-gap: 24px; padding-top: 0; } .page-head-photo { order: -1; } .page-head-photo img { height: auto; aspect-ratio: 3 / 2; }
+  :root .portfolio-dialog .dialog-body .page-head h3 { font-size: 38px; }
+  .portfolio-dialog .page-chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--pad)); padding: 3px var(--pad); scrollbar-width: none; } .portfolio-dialog .page-chips button { flex: none; }
+  :root .portfolio-dialog .dialog-body :is(.panel-band > h3, .involvement-events > h3, .involvement-clubs > h3, .event-design-title, .case-section > h4) { font-size: 30px; }
+  .portfolio-dialog .org-tab-list { margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); }
+}
+@media (max-width: 760px) {
+  .portfolio-dialog .case-study .case-section-nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; justify-content: flex-start; }
+  .portfolio-dialog .case-section-nav button { flex: none; }
+}
+@media (prefers-reduced-motion: reduce) { .portfolio-dialog, .portfolio-dialog::backdrop, .portfolio-dialog .section-menu-list { animation: none !important; } }
+
+/* ── Labels and notes over the room ───────────────────────────── */
+/* The profile links over the glazed blocks in the study: found by keyboard and screen readers; the pointer goes through to the room. */
+.shelf-links a { position: absolute; z-index: 2; visibility: hidden; pointer-events: none; border-radius: 16px; } .shelf-links a:focus-visible { outline: 3px solid #fff8e4; outline-offset: 3px; box-shadow: 0 0 0 9px #274b43; }
+.midnight-cabin .hotspot-tooltip span { padding: 7px 14px; border: 0; border-radius: 8px; background: var(--page); color: var(--ink); font: 500 18px/1.2 var(--font-family); }
+.midnight-cabin .route-notice { border: 0; border-radius: 12px; background: var(--page); color: var(--ink); box-shadow: var(--lift-high); font-size: 17px; }
+.midnight-cabin .route-notice button { min-height: 44px; margin-left: 6px; padding: 8px 16px; border: 0; border-radius: 8px; background: var(--forest); color: var(--page); font: 500 17px/1.2 var(--font-family); cursor: pointer; }
+.midnight-cabin .scene-fallback { border: 0; border-radius: 16px; background: var(--page); color: var(--ink); box-shadow: 0 30px 70px -20px #0b1a24c0; }
+.midnight-cabin :is(button, a, input, select, summary, canvas):focus-visible { outline: 3px solid #0a74bd; outline-offset: 3px; box-shadow: 0 0 0 3px var(--page); }
+/* On wide screens the pinned section links park in the page's top bar, so no text runs past them. */
+@media (min-width: 1001px) {
+  .portfolio-dialog .case-study .case-section-nav { top: 5px; z-index: 9; padding: 4px 9px; }
+  .portfolio-dialog .dialog-body:has(.case-section-nav) { z-index: auto; isolation: auto; }
+}
+/* Without 3D, the studio's place is taken by its painted sky and a note pointing to the menu. */
+.studio-stage:has(.scene-fallback) { background: linear-gradient(#1f3d4d00 60%, #1f3d4d99), url('/painted/plates/meadow.webp') 50% 60% / cover; }
+
+/* The awards as text in the book, and the real buttons lying over the ones on the mantel. */
+.award-list ul { margin: 0; padding: 0; list-style: none; }
+.award-buttons button { position: absolute; z-index: 2; visibility: hidden; pointer-events: none; padding: 0; border: 0; background: none; border-radius: 16px; } .award-buttons button:focus-visible { outline: 3px solid #fff8e4; outline-offset: 3px; box-shadow: 0 0 0 9px #274b43; }
+/* Pebble's letter: the button follows the envelope. */
+.letter-button { position: absolute; left: 0; top: 0; z-index: 2; padding: 0; border: 0; background: none; border-radius: 14px; cursor: pointer; touch-action: manipulation; } .letter-button:focus-visible { outline: 3px solid #fff8e4; outline-offset: 2px; box-shadow: 0 0 0 8px #274b43; }
+/* Dustlings on the pages: behind the card they look over, never over anything written. */
+.portfolio-dialog { position: fixed; } .page-dustlings { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 3; } .page-dustling { position: absolute; display: none; width: 96px; height: 80px; cursor: pointer; }
+@media print { .page-dustlings { display: none; } }

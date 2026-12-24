@@ -1,8 +1,8 @@
-import { test, expect } from '@playwright/test'
+import { test, expect } from './base'
 import { readFile, writeFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { korbit } from '../src/content/catalog'
-import type { Page } from '@playwright/test'
+import type { Page } from './base'
 const evidence='docs/portfolio/evidence/phase6a'
 const captures='docs/portfolio/evidence/phase7b/regression'
 async function openCase(page:Page) {

@@ -1,6 +1,6 @@
 import { focusDestination } from './navigation'
-import { test, expect } from '@playwright/test'
-import type { Page } from '@playwright/test'
+import { test, expect } from './base'
+import type { Page } from './base'
 import { OrthographicCamera, Vector3 } from 'three'
 import { readFile, writeFile } from 'node:fs/promises'
 const evidence = 'docs/portfolio/evidence/phase7b/regression'
@@ -76,8 +76,8 @@ test('design and physical sticker book share the focused view; real artwork, emp
 test('all eight pinboard items independently select their source-backed organization or event',async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'})
   await load(page)
-  await focusDestination(page,'Focus Community')
-  await expect(page.getByRole('heading',{name:'Involvement',exact:true})).toBeVisible()
+  await focusDestination(page,'Focus Leadership')
+  await expect(page.getByRole('heading',{name:'Leadership',exact:true}).first()).toBeVisible()
   await expect(page.locator('[id^="community-card-"]')).toHaveCount(8)
   await capture(page,'community-pinboard')
   await page.keyboard.press('Escape')
@@ -88,7 +88,7 @@ test('all eight pinboard items independently select their source-backed organiza
     expect(await page.getByRole('dialog').locator('img').count()).toBeGreaterThan(0)
     await page.keyboard.press('Escape')
   }
-  await focusDestination(page,'Focus Community')
+  await focusDestination(page,'Focus Leadership')
   await page.getByRole('button',{name:/Organization Engineering Student Council/}).click()
   const pose=await page.evaluate(()=>window.__studioCamera!)
   await page.getByRole('button',{name:"Engineers' Week 2026 →",exact:true}).click()
@@ -142,7 +142,7 @@ test('reduced motion exposes resume immediately, mobile galleries scroll, and di
   await expect(page.getByText('The studio couldn’t load.')).toBeVisible()
   await page.getByRole('button',{name:'Contact',exact:false}).filter({has:page.locator('span')}).click()
   await expect(page.getByRole('link',{name:'Email allyten08@gmail.com'})).toHaveAttribute('href','mailto:allyten08@gmail.com')
-  await page.getByRole('navigation',{name:'Studio sections'}).getByRole('link',{name:'Community',exact:true}).click()
+  await page.getByRole('navigation',{name:'Studio sections'}).getByRole('link',{name:'Leadership',exact:true}).click()
   await expect(page.locator('[id^="community-card-"]')).toHaveCount(8)
 })
 
@@ -169,7 +169,7 @@ test('social signs open the existing URLs without moving the camera or opening a
 
 test('direct shortcuts wait out unrelated motion and latest destination wins without stale content',async({page})=>{
   await load(page)
-  await focusDestination(page,'Focus Community')
+  await focusDestination(page,'Focus Leadership')
   await page.getByRole('button',{name:'Resume',exact:true}).click()
   await page.waitForTimeout(100)
   await expect(page.getByRole('dialog')).toHaveCount(0)

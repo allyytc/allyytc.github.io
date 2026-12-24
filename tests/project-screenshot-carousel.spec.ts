@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './base'
 
 for (const width of [1440, 390]) {
   test(`KO.rbit screenshots use one manual slide at ${width}px`, async ({ page }) => {

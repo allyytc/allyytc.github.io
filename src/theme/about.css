@@ -1,0 +1,62 @@
+/* About: Ally and her card on the left, the pages on the right. Loaded last. */
+.portfolio-dialog.about-dialog { width: min(1400px, 94vw); height: 90svh; background: var(--page); }
+.about-dialog .dialog-body { padding: 0; }
+.about-dialog .dialog-body, .about-dialog .panel-swap { min-height: calc(100% - var(--studio-panel-head-height, 65px)); }
+.me { --tall: calc(90svh - var(--studio-panel-head-height, 65px)); display: grid; grid-template-columns: 600px minmax(0, 1fr); min-height: var(--tall); font: 400 18px/1.6 var(--font-family); color: var(--ink); }
+.me-side { position: sticky; top: var(--studio-panel-head-height, 65px); height: var(--tall); box-sizing: border-box; padding: 32px 0 0 32px; background: #e6edda; overflow: hidden; }
+.me-card { position: relative; z-index: 1; width: 324px; box-sizing: border-box; padding: 22px; border: 1px solid #2f604866; border-radius: 12px; background: var(--page); }
+:root .portfolio-dialog .me-card h3 { margin: 0 0 4px; font: 600 42px/1.05 var(--font-display); color: var(--ink); }
+:root .portfolio-dialog .dialog-body .me-card p { display: grid; gap: 2px; margin: 0; padding: 14px 0; font-size: 17px; line-height: 1.35; } .me-card p + p { border-top: 1px solid #2f604833; } .me-card strong { font-weight: 700; } .me-at { white-space: nowrap; }
+.me-actions { display: grid; gap: 10px; padding-top: 6px; }
+.me-actions > * { justify-content: center; text-align: center; }
+.me-ally { position: absolute; right: 8px; bottom: 14px; width: auto; height: min(calc(100% - 44px), 680px); } .me-ally-bust { display: none; }
+/* The real photo, standing in when the drawing cannot be fetched. */
+.me-ally.avatar-photo { width: 220px; height: auto; border-radius: 10px; }
+
+.me-main { min-width: 0; padding: 22px clamp(24px, 3.2vw, 52px) 56px; }
+.me-tabs { display: flex; gap: 6px; margin-bottom: 28px; border-bottom: 1px solid #2f604859; }
+.portfolio-dialog .me-tabs button { min-height: 48px; padding: 8px 16px; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; border-radius: 6px 6px 0 0; background: none; color: var(--ink); font: 500 18px/1.2 var(--font-family); cursor: pointer; }
+.portfolio-dialog .me-tabs button:hover { background: #e6edda; } .portfolio-dialog .me-tabs button[aria-selected=true] { border-bottom-color: var(--forest); color: var(--forest); font-weight: 700; }
+:root .portfolio-dialog .dialog-body .me-main h3 { margin: 0 0 14px; font: 600 34px/1.15 var(--font-display); letter-spacing: 0; color: var(--ink); }
+.me-panel[hidden], .me-role-detail[hidden] { display: none; }
+.me-main :is(p, dd, dt, li) { line-height: 1.6; }
+
+.me-panel--about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(210px, 240px); gap: 36px; align-items: start; }
+.me-story p { margin: 0 0 16px; }
+.me-beside img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.me-facts { margin: 20px 0 0; } .me-facts > div + div { margin-top: 14px; padding-top: 14px; border-top: 1px solid #2f604833; } .me-facts dt { font-weight: 700; } .me-facts dd { margin: 0; }
+
+.me-panel--experience section + section { margin-top: 36px; }
+.me-role { border-top: 1px solid #2f604840; } .me-role:last-of-type { border-bottom: 1px solid #2f604840; }
+.me-role h4 { margin: 0; }
+.portfolio-dialog .me-role h4 button { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 20px; width: 100%; padding: 14px 40px 14px 6px; border: 0; border-radius: 6px; background: none; color: var(--ink); font: 400 17px/1.35 var(--font-family); text-align: left; cursor: pointer; } .portfolio-dialog .me-role h4 button:hover { background: #eef3e5; }
+.me-role h4 strong { font-size: 19px; font-weight: 700; } .me-role h4 span { grid-column: 1; } .me-role h4 .me-dates { grid-column: 2; grid-row: 1; }
+.me-role h4 button::after { content: '+'; position: absolute; right: 12px; top: 10px; font: 400 26px/1 var(--font-family); } .me-role h4 button[aria-expanded=true]::after { content: '−'; }
+.me-role-detail { padding: 0 6px 18px; } .portfolio-dialog .me-role-detail .case-section { padding: 0; border: 0; margin: 0; }
+.portfolio-dialog .me-role-detail ul { margin: 0 0 12px; padding-left: 20px; list-style: disc; } .me-role-detail li { margin: 0 0 8px; }
+.portfolio-dialog .me-aside { margin: 12px 0; padding: 4px 16px; border: 1px solid #2f604840; border-radius: 10px; background: none; } .me-aside summary { min-height: 44px; display: list-item; padding: 8px 0; box-sizing: border-box; font-weight: 500; cursor: pointer; } .me-aside .case-section p { margin: 0 0 12px; }
+.portfolio-dialog .me-onward { margin-top: 18px; }
+
+.me-skills { margin: 0; } .me-skills > div { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 4px 24px; padding: 13px 0; border-top: 1px solid #2f604833; } .me-skills dt { font-weight: 700; } .me-skills dd { margin: 0; }
+.portfolio-dialog .dialog-body .me-links { margin: 0; padding: 0; list-style: none; } .portfolio-dialog .dialog-body .me-links li { max-width: 620px; border-top: 1px solid #2f604833; }
+.portfolio-dialog .dialog-body .me-links a { display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: center; gap: 4px 20px; min-height: 56px; padding: 6px; border-radius: 6px; color: var(--ink); font-size: 18px; text-decoration: none; overflow-wrap: anywhere; } .portfolio-dialog .dialog-body .me-links a:hover { background: #e6edda; } .me-links a:hover span { text-decoration: underline; text-underline-offset: .2em; }
+
+/* Small laptops: the card with a portrait under it, instead of the whole figure beside it. */
+@media (max-width: 1400px) and (min-width: 901px) { .me { grid-template-columns: 340px minmax(0, 1fr); } .me-side { padding: 24px 24px 0; } .me-ally { display: none; } .me-ally-bust { display: block; position: absolute; left: 50%; bottom: 0; translate: -50% 0; width: auto; height: min(300px, calc(100% - 520px)); } .me-panel--about { grid-template-columns: minmax(0, 1fr) 210px; gap: 30px; } .me-skills > div { grid-template-columns: 1fr; } }
+@media (max-width: 1400px) and (max-height: 860px) and (min-width: 901px) { .me-ally-bust { display: none; } }
+/* Wide but not tall: no room under the card, so the portrait sits in its corner, as on a phone. */
+@media (max-width: 1400px) and (max-height: 860px) and (min-width: 1100px) { .me { grid-template-columns: 384px minmax(0, 1fr); } .me-card { width: auto; margin-right: 0; } .me-ally-bust { display: block; z-index: 2; left: auto; right: 32px; top: 34px; bottom: auto; translate: none; width: 92px; height: auto; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); } .me-card p:nth-of-type(1) { padding-right: 88px !important; } }
+/* Phones and tablets: card, tabs, page, one under the other. */
+@media (max-width: 900px) {
+  .portfolio-dialog.about-dialog { width: 100vw; height: 92svh; }
+  .me { display: block; font-size: 17px; }
+  .me-side { position: relative; top: 0; height: auto; padding: 16px 16px 18px; }
+  .me-card { width: auto; padding: 18px 18px 18px; } .me-ally { display: none; }
+  .me-ally-bust { display: block; position: absolute; z-index: 2; right: 22px; top: 26px; width: 92px; height: auto; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+  :root .portfolio-dialog .me-card h3 { font-size: 36px; } :root .portfolio-dialog .dialog-body .me-card p { padding: 10px 0; } .me-card p:nth-of-type(1) { padding-right: 96px !important; } .me-actions { grid-template-columns: 1fr 1fr; }
+  .me-main { padding: 10px 18px 48px; } .me-tabs { gap: 0; margin-bottom: 20px; } .portfolio-dialog .me-tabs button { flex: 1 1 auto; padding: 8px 4px; font-size: 17px; }
+  :root .portfolio-dialog .dialog-body .me-main h3 { font-size: 30px; }
+  .me-panel--about { grid-template-columns: minmax(0, 1fr); gap: 26px; } .me-beside { order: -1; }
+  .portfolio-dialog .me-role h4 button { grid-template-columns: minmax(0, 1fr); padding-right: 36px; } .me-role h4 .me-dates { grid-column: 1; grid-row: auto; }
+  .me-skills > div { grid-template-columns: 1fr; } .portfolio-dialog .dialog-body .me-links a { grid-template-columns: 84px minmax(0, 1fr); gap: 4px 12px; font-size: 17px; }
+}

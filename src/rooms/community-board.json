@@ -1,0 +1,14 @@
+{
+  "board": { "x": 0.45, "y": 1.68, "w": 2.24, "h": 1.16 },
+  "paper": [0.45, 0.475],
+  "photo": [0.41, 0.343, 0.043],
+  "cards": [
+    { "id": "esc", "file": "card-esc.jpg", "label": "Eng. Council", "x": -0.81, "y": 0.275, "turn": 2.2 },
+    { "id": "startup", "file": "card-startup.jpg", "label": "Startup Hub", "x": -0.27, "y": 0.29, "turn": -1.6 },
+    { "id": "beaverhacks", "file": "card-beaverhacks.jpg", "label": "BeaverHacks", "x": 0.275, "y": 0.272, "turn": 1.4 },
+    { "id": "ai-club", "file": "card-ai-club.jpg", "label": "AI Club", "x": 0.815, "y": 0.288, "turn": -2.4 },
+    { "id": "beaverhacks2026", "file": "card-beaverhacks2026.jpg", "label": "BeaverHacks 2026", "x": -0.545, "y": -0.262, "turn": 1.7 },
+    { "id": "innovationJam2026", "file": "card-innovationJam2026.jpg", "label": "Innovation Jam", "x": 0.0, "y": -0.252, "turn": -1.2 },
+    { "id": "engineersWeek", "file": "card-engineersWeek.jpg", "label": "Engineers’ Week", "x": 0.545, "y": -0.266, "turn": 2.0 }
+  ]
+}

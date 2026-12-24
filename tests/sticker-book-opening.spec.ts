@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './base'
 
 test('clicking the room book zooms to its brown cover and opens straight to the pages', async ({ page }) => {
   test.setTimeout(60000)

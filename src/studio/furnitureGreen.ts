@@ -11,11 +11,11 @@ const hslToRgb = (hue: number, saturation: string, lightness: string) => /* glsl
 
 /**
  * Recolour objects that share the baked atlas without touching the texture; each texel keeps its baked shading.
- * `green` objects change only their green texels; the sticker book maps those same cover texels to brown. Cream pages, markings and wood keep their baked detail. `white` objects become warm white;
+ * `green` objects change only their green texels; the sticker book maps those same cover texels to deep green cloth. Cream pages, markings and wood keep their baked detail. `white` objects become warm white;
  * `window` lights only the pale glass panes a warm amber, bright enough for bloom to pick up (frames stay as baked).
  */
-type Mode = 'green' | 'brown' | 'white' | 'window'
-const recolours: Record<string, Mode> = { StickerBook: 'brown', ReadingArmchair: 'green', DeskChair: 'green', LoftBed: 'green', ReadingLamp: 'green', DeskLamp: 'green', WindowWall: 'window' }
+type Mode = 'green' | 'cloth' | 'white' | 'window'
+const recolours: Record<string, Mode> = { StickerBook: 'cloth', ReadingArmchair: 'green', DeskChair: 'green', LoftBed: 'green', ReadingLamp: 'green', DeskLamp: 'green', WindowWall: 'window' }
 
 const shader = (mode: Mode) => /* glsl */`
 #include <map_fragment>
@@ -31,8 +31,8 @@ const shader = (mode: Mode) => /* glsl */`
   float l = (max(c.r, max(c.g, c.b)) + min(c.r, min(c.g, c.b))) * .5;
 ${mode === 'window' ? `  float wood = step(10.0, h) * step(h, 48.0); // orange frames: only near-grey texels in this hue range count as glass
   float w = smoothstep(.58, .74, tl) * (1.0 - smoothstep(.3, .45, s)) * (1.0 - wood * smoothstep(.14, .26, s));
-  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.98, .46, .15) * (.78 + .3 * tl), w); // saturated amber kept low: AgX bleaches bright orange to cream` : (mode === 'green' || mode === 'brown') ? `  float w = smoothstep(60.0, 72.0, h) * (1.0 - smoothstep(170.0, 190.0, h)) * smoothstep(.05, .1, s);
-  if (w > 0.0) {${hslToRgb(mode === 'brown' ? 25 : furnitureGreen.hue, mode === 'brown' ? '.36' : furnitureGreen.saturation.toFixed(3), `l * ${mode === 'brown' ? '.48' : furnitureGreen.lightnessScale.toFixed(3)}`)}
+  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.98, .46, .15) * (.78 + .3 * tl), w); // saturated amber kept low: AgX bleaches bright orange to cream` : (mode === 'green' || mode === 'cloth') ? `  float w = smoothstep(60.0, 72.0, h) * (1.0 - smoothstep(170.0, 190.0, h)) * smoothstep(.05, .1, s);
+  if (w > 0.0) {${hslToRgb(mode === 'cloth' ? 151 : furnitureGreen.hue, mode === 'cloth' ? '.36' : furnitureGreen.saturation.toFixed(3), `l * ${mode === 'cloth' ? '.5' : furnitureGreen.lightnessScale.toFixed(3)}`)}
     diffuseColor.rgb = pow(mix(c, rgb, w), vec3(2.2));
   }` : `  {${hslToRgb(40, '.18', 'min(.97, .62 + .4 * l)')}
     diffuseColor.rgb = pow(rgb, vec3(2.2));

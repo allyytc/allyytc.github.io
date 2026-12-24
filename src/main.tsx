@@ -14,4 +14,7 @@ createRoot(document.getElementById('root')!).render(
 
 import './midnight-spruce.css'
 
+import './theme/palette.css'
 import './typography.css'
+import './theme/pages.css'
+import './theme/about.css'

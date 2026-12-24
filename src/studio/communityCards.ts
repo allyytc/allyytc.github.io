@@ -18,14 +18,14 @@ function cardTexture(file: string, label: string, onLoad: () => void) {
   const texture = new CanvasTexture(canvas); texture.colorSpace = SRGBColorSpace; texture.anisotropy = 4
   const paint = (image?: HTMLImageElement) => {
     const ctx = canvas.getContext('2d'); if (!ctx) return
-    ctx.fillStyle = '#f0e5d2'; ctx.fillRect(0, 0, 640, 540)
-    ctx.fillStyle = '#263f35'; ctx.fillRect(14, 14, 612, 512)
+    ctx.fillStyle = '#f7ecd0'; ctx.fillRect(0, 0, 640, 540)
+    ctx.fillStyle = '#22353b'; ctx.fillRect(14, 14, 612, 512)
     if (image) ctx.drawImage(image, 14, 14, 612, 512)
-    const band = ctx.createLinearGradient(0, 330, 0, 526); band.addColorStop(0, 'rgba(20,42,37,0)'); band.addColorStop(.4, 'rgba(20,42,37,.88)'); band.addColorStop(1, 'rgba(20,42,37,.96)')
+    const band = ctx.createLinearGradient(0, 330, 0, 526); band.addColorStop(0, 'rgba(24,42,48,0)'); band.addColorStop(.4, 'rgba(24,42,48,.88)'); band.addColorStop(1, 'rgba(24,42,48,.96)')
     ctx.fillStyle = band; ctx.fillRect(14, 330, 612, 196)
-    ctx.fillStyle = '#f0e5d2'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
-    let size = 86; ctx.font = `800 ${size}px Nunito, "Avenir Next", system-ui, sans-serif`
-    const fit = 560 / ctx.measureText(label).width; if (fit < 1) { size *= fit; ctx.font = `800 ${size}px Nunito, "Avenir Next", system-ui, sans-serif` }
+    ctx.fillStyle = '#f7ecd0'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
+    let size = 96; ctx.font = `700 ${size}px Cormorant, Georgia, serif`
+    const fit = 560 / ctx.measureText(label).width; if (fit < 1) { size *= fit; ctx.font = `700 ${size}px Cormorant, Georgia, serif` }
     ctx.fillText(label, 320, 455)
     texture.needsUpdate = true; onLoad()
   }

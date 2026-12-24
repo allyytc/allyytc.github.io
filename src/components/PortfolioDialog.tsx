@@ -4,6 +4,7 @@ import { identity } from '../content/identity'
 import { resume } from '../content/resume'
 import StudioIcon from './StudioIcon'
 import ConnectFooter from './ConnectFooter'
+import PageDustlings from '../dustlings/PageDustlings'
 const ExperienceContent = lazy(() => import('./ExperiencePanels').then(module => ({ default: module.ExperienceContent })))
 import type { PanelSelection, PanelType } from '../content/experiences'
 import type { InteractionId } from '../studio/interactions'
@@ -12,11 +13,22 @@ class PanelContentBoundary extends Component<{children:ReactNode},{failed:boolea
   static getDerivedStateFromError(){return {failed:true}}
   render(){return this.state.failed?<section role="alert"><h3>Portfolio content could not load.</h3><p>You can still read the text portfolio, open the resume, or contact Ally directly.</p><nav className="related-links" aria-label="Content recovery"><a href={`${import.meta.env.BASE_URL}content.html`}>Read the text portfolio →</a><a href={`${import.meta.env.BASE_URL}${resume.url}`} target="_blank" rel="noopener noreferrer">Open Resume PDF ↗</a><a href={`mailto:${identity.email}`}>Email {identity.email} ↗</a><button onClick={()=>location.reload()}>Retry by reloading</button></nav></section>:this.props.children}
 }
+/** The page folds away before it is removed; reduced motion closes at once. */
+export function leave(dialog: HTMLDialogElement | null, done: () => void) {
+  if (!dialog?.animate || dialog.dataset.leaving || matchMedia('(prefers-reduced-motion: reduce)').matches) { if (!dialog?.dataset.leaving) done(); return }
+  dialog.dataset.leaving = 'true'
+  const out = dialog.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(22px) scale(.985)' }], { duration: 200, easing: 'cubic-bezier(.4, 0, 1, 1)', fill: 'forwards' })
+  // A busy computer may not draw the frames the animation waits for: it closes all the same.
+  let left = false; const end = () => { if (!left) { left = true; done() } }
+  out.onfinish = end; out.oncancel = end; setTimeout(end, 350)
+}
 export type Panel = PanelType | null
-const titles: Record<PanelType, string> = { projects: 'Selected projects.', resume: 'My resume.', design: 'Design work · Unwrap', community: 'Involvement', stickers: 'The sticker book', about: 'About me', archive: 'Experience', skills: 'Skills', contact: 'Get in touch', external: 'Around the web' }
+const titles: Record<PanelType, string> = { projects: 'Selected projects.', resume: 'My resume.', design: 'Design work · Unwrap', community: 'Leadership', stickers: 'The sticker book', about: 'About me', archive: 'Experience', skills: 'Skills', contact: 'Get in touch', external: 'Around the web' }
 const sectionOptions: { id: InteractionId; type: PanelType; label: string }[] = [
-  {id:'projects',type:'projects',label:'Projects'}, {id:'design',type:'design',label:'Design'}, {id:'community',type:'community',label:'Community'}, {id:'about',type:'about',label:'About'}, {id:'resume',type:'resume',label:'Resume'},
+  {id:'projects',type:'projects',label:'Projects'}, {id:'design',type:'design',label:'Design'}, {id:'community',type:'community',label:'Leadership'}, {id:'about',type:'about',label:'About'}, {id:'resume',type:'resume',label:'Resume'},
 ]
+/** About is one page with several addresses. It has its own contact page, so the footer is left off. */
+const isAbout = (type: PanelType) => ['about', 'archive', 'skills', 'contact', 'external'].includes(type)
 export default function PortfolioDialog({ selection, onClose, onNavigate }: { selection: PanelSelection; onClose: () => void; onReset?: () => void; onNavigate: (id: InteractionId) => void }) {
   const ref = useRef<HTMLDialogElement>(null)
   const header = useRef<HTMLDivElement>(null)
@@ -59,15 +71,15 @@ export default function PortfolioDialog({ selection, onClose, onNavigate }: { se
     const observer = new ResizeObserver(update); observer.observe(element); update()
     return () => observer.disconnect()
   }, [])
-  return <dialog ref={ref} className={`portfolio-dialog experience-${selection.type}`} aria-labelledby="panel-title" onCancel={event => { event.preventDefault(); onClose() }}>
+  return <dialog ref={ref} className={`portfolio-dialog experience-${selection.type}${isAbout(selection.type) ? ' about-dialog' : ''}`} aria-labelledby="panel-title" onCancel={event => { event.preventDefault(); leave(ref.current, onClose) }}>
     <div className="dialog-head" ref={header}>
       <SectionMenu current={selection.type} onNavigate={onNavigate} />
-      <button className="close-button" onClick={onClose} aria-label="Close panel" autoFocus><StudioIcon name="close" /></button>
-    </div><div className="dialog-body" ref={body}><div className="panel-swap" key={selection.type}><h2 id="panel-title" className="sr-only" tabIndex={-1}>{selection.type==='community'&&selection.item==='beaverhacks2026'?'BeaverHacks 2026':titles[selection.type]}</h2><PanelContentBoundary key={`${selection.type}-${selection.item??''}`}><Suspense fallback={<p role="status" className="panel-intro">Opening this part of the portfolio…</p>}><ExperienceContent key={`${selection.type}-${selection.item ?? ''}`} selection={selection} onNavigate={onNavigate} />{selection.type !== 'stickers' && <ConnectFooter />}</Suspense></PanelContentBoundary></div></div>
+      <button className="close-button" onClick={() => leave(ref.current, onClose)} aria-label="Close panel" autoFocus><StudioIcon name="close" /></button>
+    </div><PageDustlings key={`${selection.type}-${selection.item ?? ''}`} within={ref} /><div className="dialog-body" ref={body}><div className="panel-swap" key={selection.type}><h2 id="panel-title" className="sr-only" tabIndex={-1}>{selection.type==='community'&&selection.item==='beaverhacks2026'?'BeaverHacks 2026':titles[selection.type]}</h2><PanelContentBoundary key={`${selection.type}-${selection.item??''}`}><Suspense fallback={<p role="status" className="panel-intro">Opening this part of the portfolio…</p>}><ExperienceContent key={`${selection.type}-${selection.item ?? ''}`} selection={selection} onNavigate={onNavigate} />{!isAbout(selection.type) && <ConnectFooter resume={selection.type !== 'resume'} />}</Suspense></PanelContentBoundary></div></div>
   </dialog>
 }
 
-// Section navigation is a dropdown (owner request, 2026-12-19); Stickers is reached from the room book and Studio Menu.
+// Section navigation is a dropdown (owner request, 2026-12-19); Stickers is reached from the room book and the house book.
 const sectionOf = (type: PanelType): PanelType => ['archive', 'skills', 'contact', 'external'].includes(type) ? 'about' : type
 function SectionMenu({ current, onNavigate }: { current: PanelType; onNavigate: (id: InteractionId) => void }) {
   const [open, setOpen] = useState(false)

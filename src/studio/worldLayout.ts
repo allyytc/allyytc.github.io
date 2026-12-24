@@ -1,77 +1,84 @@
-import { AdditiveBlending, Box3, CanvasTexture, IcosahedronGeometry, Sprite, SpriteMaterial, Color, DoubleSide, ExtrudeGeometry, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, PlaneGeometry, PointLight, SRGBColorSpace, Shape, Vector3, CylinderGeometry, BoxGeometry } from 'three'
+import { AdditiveBlending, Box3, CanvasTexture, IcosahedronGeometry, Sprite, SpriteMaterial, Color, DoubleSide, ExtrudeGeometry, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, PlaneGeometry, PointLight, SRGBColorSpace, Shape, Vector3 } from 'three'
 import type { Object3D } from 'three'
+import { BufferAttribute } from 'three'
+import type { ShaderMaterial } from 'three'
 import { pivotBounds } from './layout/apply'
+import { Builder } from '../cottage/build'
+import { indoorPaint, outdoorPaint } from '../cottage/paint'
+import { hex } from '../world/palette'
 
 // Phase 7D layout. Coordinates are web/three space: x right, y up, z toward the viewer (Blender y = -z).
-export const porchLightPosition = new Vector3(-5.4, 2.1, 2.2)
-export const signpostPosition = [-2.0, -.3, 6.3] as const
+export const signpostPosition = [-1.55, -.36, 9.0] as const
 const find = (root: Object3D, name: string) => { let hit: Object3D | undefined; root.traverse(o => { if (!hit && o.userData.stable_id === name) hit = o }); return hit }
 
 /** Phase 7E: hearth, porch and roof are positioned in the Blender source. Only the retired directory meshes are hidden here. */
 export function arrangeWorld(world: Object3D) {
-  // The hearth faces away from the warm key light; lift its natural stone toward warm neutral so the cool fill does not turn it blue.
+  // Warm the hearth's stone a little so it sits with the timber.
   // Materials are shared with the cached GLTF, so clone before tinting; multiplying the shared colour compounded on every reload (stone turned white).
   world.traverse(o => {
     if (!(o instanceof Mesh)) return
-    const tint = (m: typeof o.material) => { if (!Array.isArray(m) && m.name.includes('7E warm stone') && 'color' in m) { const copy = m.clone() as typeof m & { color: Color }; copy.color.multiply(new Color(1.55, 1.2, .8)); return copy } return m }
+    const tint = (m: typeof o.material) => { if (!Array.isArray(m) && m.name.includes('mortar shadow') && 'color' in m) { const copy = m.clone() as typeof m & { color: Color }; copy.color.set('#a58d6f'); return copy } if (!Array.isArray(m) && m.name.includes('7E warm stone') && 'color' in m) { const copy = m.clone() as typeof m & { color: Color }; copy.color.multiply(new Color(1.02, .9, .72)); return copy } return m }
     o.material = Array.isArray(o.material) ? o.material.map(tint) : tint(o.material)
   })
   for (const name of ['ProjectsSign', 'AboutSign', 'CommunitySign', 'ContactSign']) { const node = find(world, name); if (node) node.visible = false }
 }
 
 function labelTexture(text: string, width: number, height: number) {
-  const canvas = document.createElement('canvas'); canvas.width = 1024; canvas.height = Math.round(1024 * height / width)
-  const texture = new CanvasTexture(canvas); texture.colorSpace = SRGBColorSpace; texture.anisotropy = 4
+  const canvas = document.createElement('canvas'); canvas.width = 768; canvas.height = Math.round(768 * height / width)
+  const texture = new CanvasTexture(canvas); texture.colorSpace = SRGBColorSpace; texture.anisotropy = 8
   const draw = () => {
     const ctx = canvas.getContext('2d'); if (!ctx) return
-    ctx.clearRect(0, 0, canvas.width, canvas.height)
-    ctx.fillStyle = '#f6ead2'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
-    let size = canvas.height * .62
-    ctx.font = `800 ${size}px Nunito, "Avenir Next", system-ui, sans-serif`
-    const fit = canvas.width * .92 / ctx.measureText(text).width
-    if (fit < 1) { size *= fit; ctx.font = `800 ${size}px Nunito, "Avenir Next", system-ui, sans-serif` }
-    ctx.fillText(text, canvas.width / 2, canvas.height / 2 + size * .04)
+    ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'
+    const font = (size: number) => { ctx.font = `700 ${size}px Cormorant, Georgia, serif` }
+    let size = canvas.height * 1.02; font(size)
+    const fit = canvas.width * .94 / ctx.measureText(text).width; if (fit < 1) { size *= fit; font(size) }
+    const y = canvas.height / 2 + size * .27
+    ctx.fillStyle = hex('woodShadow'); ctx.globalAlpha = .55; ctx.fillText(text, canvas.width / 2 + size * .014, y + size * .026); ctx.globalAlpha = 1
+    ctx.fillStyle = hex('cream'); ctx.fillText(text, canvas.width / 2, y)
     texture.needsUpdate = true
   }
-  draw(); void document.fonts?.ready.then(draw)
+  draw(); void document.fonts?.load('700 40px Cormorant').then(draw).catch(() => {})
   return texture
 }
 
-function plank(text: string, width: number, height: number, direction: 1 | -1, stableId: string | null, wood: MeshStandardMaterial, trim: MeshStandardMaterial) {
-  const group = new Group(); if (stableId) { group.userData.stable_id = stableId; group.userData.noHitBox = true } // the boards are large and only 0.38 apart: their own meshes are the click target, a padded box would overlap its neighbours
-  const tip = height * .45, shape = new Shape(), half = width / 2, h = height / 2
-  if (direction === 1) shape.moveTo(-half, -h).lineTo(half, -h).lineTo(half + tip, 0).lineTo(half, h).lineTo(-half, h)
-  else shape.moveTo(half, -h).lineTo(-half, -h).lineTo(-half - tip, 0).lineTo(-half, h).lineTo(half, h)
-  shape.closePath()
-  const body = new Mesh(new ExtrudeGeometry(shape, { depth: .09, bevelEnabled: true, bevelSize: .012, bevelThickness: .012, bevelSegments: 1 }), wood)
-  body.position.z = -.045; body.castShadow = true; group.add(body)
-  const rim = new Mesh(new BoxGeometry(width + tip * .1, .035, .12), trim); rim.position.set(direction * tip * .05, h - .01, 0); group.add(rim)
-  const rim2 = rim.clone(); rim2.position.y = -h + .01; group.add(rim2)
-  const label = new Mesh(new PlaneGeometry(width * .9, height * .66), new MeshBasicMaterial({ map: labelTexture(text, width * .9, height * .66), transparent: true, toneMapped: false, side: DoubleSide, depthWrite: false }))
-  label.position.set(0, 0, .062); group.add(label)
+/** A painted board: hand-cut outline, a pale line round the edge and its name in cream. Its own mesh is the click target. */
+function board(text: string, width: number, height: number, direction: 1 | -1 | 0, id: string, paint: (edge: boolean) => ShaderMaterial) {
+  const group = new Group(); group.userData.stable_id = id; group.userData.noHitBox = true
+  const tip = direction ? height * .5 : 0, h = height / 2, w = width / 2, wob = (i: number) => Math.sin(i * 7.3 + text.length * 3.1) * height * .022
+  const points = direction === 0 ? [[-w, -h + wob(1)], [0, -h + wob(2)], [w, -h + wob(3)], [w + wob(4), 0], [w, h + wob(5)], [0, h + wob(6)], [-w, h + wob(7)], [-w + wob(8), 0]]
+    : [[-w * direction, -h + wob(1)], [0, -h + wob(2)], [w * direction, -h + wob(3)], [(w + tip) * direction, wob(4)], [w * direction, h + wob(5)], [0, h + wob(6)], [-w * direction, h + wob(7)], [-w * direction + direction * height * .1, 0]]
+  if (direction === -1) points.reverse()
+  const make = (grow: number, depth: number) => {
+    const shape = new Shape(); points.forEach(([x, y], i) => { const X = x * (1 + grow / w), Y = y * (1 + grow / h); if (i) shape.lineTo(X, Y); else shape.moveTo(X, Y) }); shape.closePath()
+    const g = new ExtrudeGeometry(shape, { depth, bevelEnabled: false }), p = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, p.getY(i) * .8 + text.length * .13, p.getX(i) * .45)
+    g.setAttribute('aInfo', new BufferAttribute(new Float32Array(p.count * 2).map((_, i) => i % 2 ? 9 : 0), 2)); return g
+  }
+  const back = new Mesh(make(height * .05, .06), paint(true)), face = new Mesh(make(-height * .03, .07), paint(false)); group.add(back, face)
+  const label = new Mesh(new PlaneGeometry(width * .92, height * .72), new MeshBasicMaterial({ map: labelTexture(text, width * .92, height * .72), transparent: true, depthWrite: false })); label.position.set(direction * tip * .3, 0, .074); group.add(label)
   return group
 }
+const signs = [['Ally Chen', 'AboutSign'], ['Projects', 'ProjectsSign'], ['Community', 'CommunitySign'], ['Resume', 'ResumeSign'], ['Contact', 'ContactSign']] as const
 
-/** World-navigation signpost for the front field: large high-contrast labels, one stable id per destination. */
+/** Finger-post beside the garden path: every destination, readable from the gate. */
 export function createSignpost() {
   const root = new Group(); root.name = 'Front field signpost'
-  const wood = new MeshStandardMaterial({ color: '#4a2d1f', roughness: .78 })
-  const post = new MeshStandardMaterial({ color: '#6f4938', roughness: .85 })
-  const brass = new MeshStandardMaterial({ color: '#c59a60', roughness: .45, metalness: .5 })
-  const stone = new MeshStandardMaterial({ color: '#59615a', roughness: 1 })
-  const base = new Mesh(new CylinderGeometry(.5, .62, .2, 7), stone); base.position.y = .1; base.castShadow = true; root.add(base)
-  const pole = new Mesh(new BoxGeometry(.2, 4.0, .2), post); pole.position.y = 2.1; pole.castShadow = true; root.add(pole)
-  const cap = new Mesh(new BoxGeometry(.3, .12, .3), brass); cap.position.y = 4.15; root.add(cap)
-  const lantern = new Mesh(new BoxGeometry(.2, .26, .2), new MeshBasicMaterial({ color: '#ffb35c', toneMapped: false })); lantern.position.y = 4.34; root.add(lantern)
-  const rows: [string, 1 | -1, string, number][] = [['ALLY CHEN', -1, 'AboutSign', 3.4], ['CONTACT', 1, 'ContactSign', 2.62], ['RESUME', -1, 'ResumeSign', 2.02], ['PROJECTS', 1, 'ProjectsSign', 1.42], ['COMMUNITY', -1, 'CommunitySign', .82]]
-  for (const [index, [text, direction, id, y]] of rows.entries()) {
-    const board = plank(text, index === 0 ? 2.5 : 1.75, index === 0 ? .74 : .5, direction, id, wood, brass)
-    board.position.set(direction * -.12, y, .12); root.add(board)
-  }
-  root.rotation.y = .55
-  root.scale.setScalar(.64)
-  root.position.set(signpostPosition[0], signpostPosition[1], signpostPosition[2])
+  const face = outdoorPaint('weathered'), edge = outdoorPaint('outerTimber'), b = new Builder(121)
+  b.beam([0, -.2, 0], [.03, 2.62, 0], .13, .13, { rough: .02 }); b.beam([.03, 2.6, 0], [.03, 2.72, 0], .2, .2, { rough: .01 })
+  const post = new Mesh(b.geometry(), outdoorPaint('outerTimber')); post.raycast = () => {}; root.add(post)
+  signs.forEach(([text, id], i) => { const direction = i % 2 ? 1 : -1, first = i === 0, sign = board(text, first ? 1.42 : 1.14, first ? .42 : .33, direction, id, e => e ? edge : face); sign.position.set(direction * -.08, first ? 2.3 : 2.3 - .06 - i * .385, .07); sign.rotation.z = Math.sin(i * 5.1) * .035; root.add(sign) })
+  root.rotation.y = .3; root.position.set(...signpostPosition)
   return root
+}
+
+/** The same five signs indoors, hung on cords from the edge of the loft. */
+export function createHangingSigns() {
+  const root = new Group(); root.name = 'Hanging signs'; const face = indoorPaint('green'), edge = indoorPaint('timber'), cords = new Builder(127), z = -.93
+  const hang = (text: string, id: string, x: number, y: number, w: number, h: number, from: number) => { const sign = board(text, w, h, 0, id, e => e ? edge : face); sign.position.set(x, y, z); sign.rotation.z = Math.sin(x * 9) * .012; root.add(sign); for (const s of [-1, 1]) cords.beam([x + s * w * .36, y + h * .4, z + .03], [x + s * w * .36, from, z + .03], .014, .014, { rough: 0, ends: false }) }
+  const tall = innerWidth < innerHeight // a phone sees less of the room's width, so its signs hang in a cluster within view
+  hang(signs[0][0], signs[0][1], tall ? 1.86 : 2.42, 2.86, 1.2, .36, 3.16)
+  signs.slice(1).forEach(([text, id], i) => tall ? hang(text, id, 1.55 + (i % 2) * .62, 2.14 - (i >> 1) * .3, .59, .25, i > 1 ? 2.04 : 2.36) : hang(text, id, 1.42 + i * .645, 2.12 - (i % 2) * .025, .6, .24, 2.36))
+  const title = board('Community', 1.16, .32, 0, 'CommunitySign', e => e ? edge : face); title.position.set(-1.8, 2.87, -2.37); root.add(title) // over the board's old plaque
+  const lines = new Mesh(cords.geometry(), indoorPaint('timber')); lines.raycast = () => {}; root.add(lines); return root
 }
 
 export function glowTexture() {
@@ -83,7 +90,6 @@ export function glowTexture() {
 }
 const poolSpecs: { id: string; at: [number, number, number]; size: number; opacity: number; vertical?: boolean }[] = [
   { id: 'desk', at: [.55, .865, -.15], size: 1.2, opacity: .55 }, // lamp pool on the desktop (the desk lamp is on)
-  { id: 'porchLanternLamp', at: [0, .03, 0], size: 2.0, opacity: .38 }, // lantern pool on the deck
 ]
 /** Firelight starts at the actual flames, behind the masonry face, and follows the fireplace's edit pivot. */
 export function addFlameGlow(pivots: Map<string, { pivot: Object3D }>) {
