@@ -10,7 +10,7 @@ import { SectionHero, PanelBand, headCopy } from './SectionHero'
 import { designWork } from '../content/design-work'
 import type { ImageAsset } from './case-study/Media'
 import { caseStudies } from '../content/catalog'
-import { projects, projectGroups } from '../content/projects'
+import { inGroup, projects, projectGroups } from '../content/projects'
 import { CommunityStories } from './ProfileExperiences'
 import { AboutPage } from './AboutPage'
 import type { PanelSelection, PortfolioMedia } from '../content/experiences'
@@ -70,10 +70,10 @@ export function ProjectExplorer({ initialProject }: Pick<ExperienceProps, 'onNav
   if (project) return <CaseStudy project={project} onBack={() => { setSelected(null); route({type:'projects'}); readingPosition.restore(returnTarget.current ?? `project-card-${project.id}`) }} onSelect={id => { route({type:'projects',item:id}); readingPosition.clear(); returnTarget.current = `project-card-${id}`; const target = projects.find(item => item.id === id); if (target) setCategory(target.displayGroup); setSelected(id) }} related={projects} />
   // Owner request: the Projects hero is the ComboCraft team presenting on stage (moved here from the ComboCraft carousel).
   const projectsHero = caseStudies.combocraft.media.find(asset => asset.id === 'combocraft-event/DSC01845.JPG' && asset.kind === 'image') as ImageAsset | undefined
-  const visible = category === 'All projects' ? projects : projects.filter(project => project.displayGroup === category)
+  const visible = category === 'All projects' ? projects : projects.filter(project => inGroup(project, category))
   return <>
     <SectionHero title="Projects" intro={["A mix of first-place hackathon builds, class projects, and a university website that's now live, spanning full-stack web apps, computer vision, robotics, and UI/UX design."]} media={projectsHero && <ResponsiveImage asset={headCopy(projectsHero, 'projects')} eager />} extra={<nav className="panel-categories page-chips" aria-label="Project categories">{['All projects',...projectGroups].map(value => <button key={value} aria-pressed={category === value} onClick={() => setCategory(value)}>{value}</button>)}</nav>} />
-    <ExpandingProjects key={category} items={visible} onOpen={id => { readingPosition.save(); returnTarget.current = `project-card-${id}`; route({type:'projects',item:id}); setSelected(id) }} />
+    <ExpandingProjects key={category} items={visible} group={category === 'All projects' ? undefined : category} onOpen={id => { readingPosition.save(); returnTarget.current = `project-card-${id}`; route({type:'projects',item:id}); setSelected(id) }} />
   </>
 }
 

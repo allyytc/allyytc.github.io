@@ -5,9 +5,9 @@ import ProjectCover from './ProjectCover'
 type ProjectCard = (typeof projects)[number]
 
 /** Projects grouped by type as a plain card grid: every card shows its image, title, highlight, summary and link at once. */
-export default function ExpandingProjects({ items, onOpen }: { items: ProjectCard[]; onOpen: (id: string) => void }) {
-  return <div className="project-grid-groups">{projectGroups.map(label => {
-    const grouped = items.filter(item => item.displayGroup === label)
+export default function ExpandingProjects({ items, group, onOpen }: { items: ProjectCard[]; /** The chosen filter: everything sits under this one heading. */ group?: string; onOpen: (id: string) => void }) {
+  return <div className="project-grid-groups">{(group ? [group] : projectGroups).map(label => {
+    const grouped = group ? items : items.filter(item => item.displayGroup === label)
     if (!grouped.length) return null
     return <section className="project-group" key={label} aria-label={`${label} projects`}>
       <h3 className="project-group-title">{label}</h3>

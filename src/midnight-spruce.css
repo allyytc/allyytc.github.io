@@ -861,7 +861,7 @@ h1, h2, h3, h4 { text-wrap: pretty; }
 .portfolio-dialog .case-hero-carousel .screenshot-carousel-controls > button { align-self: start; margin-top: calc(min(920px, 100cqi - 128px) / 3.4 - 22px); }
 @media (max-width: 600px) { .portfolio-dialog .case-hero-carousel .screenshot-carousel-controls > button { margin-top: calc((100cqi - 96px) / 3.4 - 20px); } }
 /* Owner request: KO.rbit demo video matches the carousel slide width. */
-.portfolio-dialog .case-study:is([data-project-id="korbit"], [data-project-id="er-overwatch"], [data-project-id="combocraft"], [data-project-id="lantern"], [data-project-id="unwrap"], [data-project-id="out-here"]) .case-video { max-width: 920px; margin-inline: auto; }
+.portfolio-dialog .case-study:is([data-project-id="korbit"], [data-project-id="er-overwatch"], [data-project-id="combocraft"], [data-project-id="lantern"], [data-project-id="unwrap"], [data-project-id="out-here"], [data-project-id="family-computer"]) .case-video { max-width: 920px; margin-inline: auto; }
 /* Owner request: project links (GitHub / Devpost / Demo) are pills like the section nav, in the walnut accent colour. */
 .portfolio-dialog .case-header .case-links { gap: 10px 12px; }
 .portfolio-dialog .dialog-body .case-header .case-links a.panel-link { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border: var(--g-line); border-radius: 999px; background: var(--g-accent); color: var(--g-on-accent); font-weight: 800; text-decoration: none; box-shadow: var(--lift-press); }

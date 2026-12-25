@@ -1,7 +1,7 @@
 import { createContext, useContext } from 'react'
 import type { PanelSelection } from './content/experiences'
 // Stable public slugs, independent of Three.js and the lazy content bundle.
-const projectIds=new Set(['impact-studio','cddc','korbit','er-overwatch','combocraft','lantern','sallys-pos','afterlife-metro','dementia','unwrap','out-here'])
+const projectIds=new Set(['impact-studio','cddc','korbit','er-overwatch','combocraft','lantern','sallys-pos','afterlife-metro','dementia','unwrap','out-here','family-computer'])
 // Only events have their own pages; old organization (and #community/<event>) links land on the community board.
 const eventIds=new Set(['beaverhacks2026','innovationJam2026','engineersWeek'])
 const aboutItems=['story','experience','leadership','skills','contact','design-for-america']

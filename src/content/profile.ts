@@ -126,6 +126,64 @@ export const profile: Profile & { media: readonly MediaAsset[] } = {
       }
     },
     {
+      "id": "roblox-game-developer",
+      "group": "work",
+      "title": "Roblox Game Developer",
+      "organization": "Family Computer · Independent",
+      "dates": "December 2026 - Present",
+      "sections": [
+        {
+          "id": "roblox-game-developer-responsibilities",
+          "blocks": [
+            {
+              "kind": "list",
+              "ordered": false,
+              "items": [
+                [
+                  "Designed and published Family Computer, a multiplayer Roblox game with wave combat, base building, pet collecting and lock picking."
+                ],
+                [
+                  "Directed AI-assisted development in Roblox Studio with Claude, turning feature ideas into Luau systems, 3D models and UI, then playtesting and refining them."
+                ],
+                [
+                  "Planned the progression and in-game economy, including rank pacing, ways to earn, and pet and egg pricing."
+                ],
+                [
+                  "Run the game's marketing, including a short-video series and its Instagram account."
+                ]
+              ]
+            }
+          ],
+          "source": {
+            "repository": "allyytc/portfolio",
+            "ref": "owner-requested-2026-12-24",
+            "path": "https://www.roblox.com/games/119694707833769/Family-Computer"
+          }
+        }
+      ],
+      "links": [
+        {
+          "id": "family-computer-play",
+          "label": "Play Family Computer on Roblox",
+          "href": "https://www.roblox.com/games/119694707833769/Family-Computer"
+        }
+      ],
+      "projectIds": [
+        "family-computer"
+      ],
+      "source": {
+        "repository": "allyytc/portfolio",
+        "ref": "owner-requested-2026-12-24",
+        "path": "https://www.roblox.com/games/119694707833769/Family-Computer"
+      },
+      "verification": {
+        "status": "source-preserved",
+        "notes": [
+          "Role added at the owner's request on 2026-12-24."
+        ]
+      }
+    },
+    {
       "id": "lead-esc",
       "group": "leadership",
       "title": "VP of Marketing",

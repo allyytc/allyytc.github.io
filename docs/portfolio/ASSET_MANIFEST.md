@@ -321,3 +321,9 @@ Selected editable nodes `PineTree_1`, `PineTree_3`, `PineTree_5`, with actual ba
 - public/media/bh-merch/jacket-front.webp (1154×1016, sha256 7b2519a6b180bac25ba046aaee0bd8ac4d4bd674780d47e600a528958033228c) and jacket-back.webp (1120×1010, sha256 67ed1868e9f235942de1cfd84653c0f9696121e60bc5f9c00bb899310bf6465e). cwebp -q 85.
 - Originals: assets/source/portfolio-media/bh-merch/jacket-{front,back}.png.
 - Owner's own BeaverHacks merch design mockups; rights: owner-local-rebuild.
+
+## 2026-12-24 — Family Computer screenshots and gameplay
+
+- Captured in Roblox Studio from a filming copy of the owner's game. Full-size originals: the owner's Obsidian vault, `Video Toolkit/Ads`. Web copies: `public/media/family-computer-gal/` (eight WebP at quality 82, 1600x900, and `gameplay.mp4`, 720p). Fights in the video are sped up.
+- SHA-256 values are in `src/content/case-studies/family-computer.ts`.
+- `key-art.webp`: owner-provided thumbnail art (2026-12-24, WebP quality 86, 1600x900). Card picture and first slide.

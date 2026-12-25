@@ -7,6 +7,7 @@ import { project as sallysPos } from './case-studies/sallys-pos'
 import { project as afterlifeMetro } from './case-studies/afterlife-metro'
 import { project as dementia } from './case-studies/dementia'
 import { project as outHere } from './case-studies/out-here'
+import { project as familyComputer } from './case-studies/family-computer'
 import { korbit } from './case-studies/korbit'
 export { korbit } from './case-studies/korbit'
 import type { Project, ProjectCategory } from './schema'
@@ -18,5 +19,5 @@ export const projectCategories: readonly ProjectCategory[] = [
 ]
 export const caseStudies: Readonly<Record<string, Project>> = {
   'impact-studio': impactStudio, cddc, korbit, 'er-overwatch': erOverwatch,
-  combocraft, lantern, 'sallys-pos': sallysPos, 'afterlife-metro': afterlifeMetro, dementia, unwrap, 'out-here': outHere,
+  combocraft, lantern, 'family-computer': familyComputer, 'sallys-pos': sallysPos, 'afterlife-metro': afterlifeMetro, dementia, unwrap, 'out-here': outHere,
 }
